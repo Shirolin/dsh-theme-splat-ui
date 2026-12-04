@@ -44,6 +44,10 @@
   const localizedGroupName = (group) => window.splatSiteI18n?.getGroupName(group) ?? group
   const localizedFixtureTitle = (fixture) => window.splatSiteI18n?.getFixtureTitle(fixture.name, fixture.title) ?? fixture.title
 
+  const topbar = document.getElementById('topbar')
+  const sidebarDrawer = document.getElementById('sidebar-drawer')
+  const mobileControlsBtn = document.getElementById('mobile-controls-btn')
+  const mobileTocBtn = document.getElementById('mobile-toc-btn')
   const sectionsRoot = document.getElementById('sections-root')
   const tocRoot = document.getElementById('toc')
   const statusBar = document.getElementById('status-bar')
@@ -128,6 +132,7 @@
       const next = pickVariant(entry.fixture)
       if (next.src !== entry.activeVariant.src) {
         entry.activeVariant = next
+        entry.stage.classList.add('is-loading')
         entry.iframe.src = next.src
         entry.openRaw.href = next.src
         entry.sizeBadge.textContent = `${next.width}×${next.height}`
@@ -277,7 +282,10 @@
         const a = document.createElement('a')
         a.className = 'toc__link'
         a.href = `#${cardId}`
-        a.addEventListener('click', () => setActiveTocLink(cardId))
+        a.addEventListener('click', () => {
+          setActiveTocLink(cardId)
+          setMobileTocOpen(false)
+        })
         li.append(a)
         tocList.append(li)
 
@@ -333,7 +341,10 @@
         stage.append(viewport)
 
         const entry = { fixture, activeVariant: variant, card, tocItem: li, tocLink: a, titleEl, stage, viewport, iframe, sizeBadge, openRaw }
-        iframe.addEventListener('load', () => postAppearanceToFrame(iframe))
+        iframe.addEventListener('load', () => {
+          stage.classList.remove('is-loading')
+          postAppearanceToFrame(iframe)
+        })
         stageEntries.push(entry)
 
         card.append(header, stage)
@@ -469,7 +480,53 @@
     searchInput.focus()
   })
 
+  function syncTopbarHeight() {
+    if (!topbar) return
+    document.documentElement.style.setProperty('--topbar-h', `${Math.ceil(topbar.offsetHeight)}px`)
+  }
+
+  function setMobileControlsOpen(open) {
+    if (!topbar || !mobileControlsBtn) return
+    topbar.classList.toggle('is-controls-open', open)
+    mobileControlsBtn.classList.toggle('is-active', open)
+    mobileControlsBtn.setAttribute('aria-expanded', String(open))
+    if (open) setMobileTocOpen(false)
+    syncTopbarHeight()
+  }
+
+  function setMobileTocOpen(open) {
+    if (!sidebarDrawer || !mobileTocBtn) return
+    sidebarDrawer.classList.toggle('is-open', open)
+    mobileTocBtn.classList.toggle('is-active', open)
+    mobileTocBtn.setAttribute('aria-expanded', String(open))
+    if (open && topbar?.classList.contains('is-controls-open')) {
+      topbar.classList.remove('is-controls-open')
+      mobileControlsBtn?.classList.remove('is-active')
+      mobileControlsBtn?.setAttribute('aria-expanded', 'false')
+      syncTopbarHeight()
+    }
+  }
+
+  if (mobileControlsBtn) {
+    mobileControlsBtn.addEventListener('click', () => {
+      setMobileControlsOpen(!topbar?.classList.contains('is-controls-open'))
+    })
+  }
+
+  if (mobileTocBtn) {
+    mobileTocBtn.addEventListener('click', () => {
+      setMobileTocOpen(!sidebarDrawer?.classList.contains('is-open'))
+    })
+  }
+
+  if (topbar && typeof ResizeObserver === 'function') {
+    const topbarObserver = new ResizeObserver(syncTopbarHeight)
+    topbarObserver.observe(topbar)
+  }
+  syncTopbarHeight()
+
   window.addEventListener('resize', () => {
+    syncTopbarHeight()
     for (const entry of stageEntries) layoutEntry(entry)
   })
 

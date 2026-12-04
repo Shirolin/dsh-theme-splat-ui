@@ -443,12 +443,12 @@ html[data-dsh-splat-ui-skin] [data-dsh-boot] {
   color: var(--splat-boot-muted);
   background-color: #f6f7ee;
   background-image:
-    var(--splat-decor-splash-pink, none), var(--splat-decor-splash-pink, none), var(--splat-decor-splash-lime, none), var(--splat-decor-halftone, none),
+    var(--splat-decor-splash-pink, none), var(--splat-decor-corner-left, none), var(--splat-decor-splash-lime, none), var(--splat-decor-halftone, none),
     var(--splat-decor-squids-ink-faint, none), radial-gradient(circle, rgba(18, 18, 18, 0.08) 1.1px, transparent 1.4px),
     linear-gradient(180deg, #fbfbf4 0%, #f3f4e9 100%);
   background-position:
     right top,
-    left bottom,
+    left -18px bottom -20px,
     right bottom,
     left top,
     0 0,
@@ -456,7 +456,7 @@ html[data-dsh-splat-ui-skin] [data-dsh-boot] {
     0 0;
   background-size:
     min(720px, 82vw) auto,
-    min(560px, 70vw) auto,
+    min(440px, 56vw) auto,
     min(430px, 56vw) auto,
     240px 240px,
     600px 600px,
@@ -675,13 +675,13 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-dsh-boot] {
   --splat-boot-scrim: rgba(17, 17, 16, 0.92);
   background-color: #101010;
   background-image:
-    var(--splat-decor-splash-pink, none), var(--splat-decor-splash-pink, none), var(--splat-decor-splash-lime, none),
+    var(--splat-decor-splash-pink, none), var(--splat-decor-corner-left, none), var(--splat-decor-splash-lime, none),
     radial-gradient(circle, rgba(255, 255, 255, 0.14) 1.1px, transparent 1.4px),
     radial-gradient(circle, rgba(var(--splat-grain-lime-rgb), 0.16) 1.2px, transparent 1.5px), var(--splat-decor-squids-faint, none),
     linear-gradient(180deg, #171716 0%, #101010 54%, #181016 100%);
   background-position:
     right top,
-    left bottom,
+    left -18px bottom -20px,
     right bottom,
     0 0,
     14px 14px,
@@ -689,7 +689,7 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-dsh-boot] {
     0 0;
   background-size:
     min(720px, 82vw) auto,
-    min(560px, 70vw) auto,
+    min(440px, 56vw) auto,
     min(430px, 56vw) auto,
     22px 22px,
     44px 44px,
@@ -1503,7 +1503,13 @@ html[data-dsh-splat-ui-skin]
 
 /* Send and stop live in the trailing toolbar group. Attachment remove/retry
    buttons and context-meter controls must not inherit the primary disc. */
-html[data-dsh-splat-ui-skin] [data-composer-card] > [data-input-scroll] + div > div + div > button[aria-label]:not([aria-haspopup]):not(:has(span)):has(svg) {
+html[data-dsh-splat-ui-skin]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div
+  + div
+  > button[aria-label]:not([aria-haspopup]):not(:has(span)):has(svg) {
   position: relative;
   flex: none;
   width: 44px;
@@ -1520,12 +1526,28 @@ html[data-dsh-splat-ui-skin] [data-composer-card] > [data-input-scroll] + div > 
   transition:
     transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 150ms ease,
-    background-color 150ms ease;
+    background-color 150ms ease,
+    opacity 150ms ease,
+    filter 150ms ease;
 }
 
 html[data-dsh-splat-ui-skin]
   [data-composer-card]
-  > [data-input-scroll]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div
+  + div
+  > button[aria-label]:not([aria-haspopup]):not(:has(span)):has(svg):disabled {
+  opacity: 0.48;
+  filter: saturate(0.35);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+html[data-dsh-splat-ui-skin]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
   + div
   > div
   + div
@@ -1539,7 +1561,7 @@ html[data-dsh-splat-ui-skin]
 
 html[data-dsh-splat-ui-skin]
   [data-composer-card]
-  > [data-input-scroll]
+  > :is([data-input-scroll], [contenteditable="true"])
   + div
   > div
   + div
@@ -1552,7 +1574,7 @@ html[data-dsh-splat-ui-skin]
 
 html[data-dsh-splat-ui-skin]
   [data-composer-card]
-  > [data-input-scroll]
+  > :is([data-input-scroll], [contenteditable="true"])
   + div
   > div
   + div
@@ -1572,7 +1594,7 @@ html[data-dsh-splat-ui-skin]
 
 html[data-dsh-splat-ui-skin]
   [data-composer-card]
-  > [data-input-scroll]
+  > :is([data-input-scroll], [contenteditable="true"])
   + div
   > div
   + div
@@ -1583,7 +1605,7 @@ html[data-dsh-splat-ui-skin]
 
 html[data-dsh-splat-ui-skin]
   [data-composer-card]
-  > [data-input-scroll]
+  > :is([data-input-scroll], [contenteditable="true"])
   + div
   > div
   + div
@@ -1594,7 +1616,7 @@ html[data-dsh-splat-ui-skin]
 
 html[data-dsh-splat-ui-skin]
   [data-composer-card]
-  > [data-input-scroll]
+  > :is([data-input-scroll], [contenteditable="true"])
   + div
   > div
   + div
@@ -1604,8 +1626,119 @@ html[data-dsh-splat-ui-skin]
   height: 22px;
 }
 
+/* Leading composer tool buttons (e.g. Think toggle) share the same street pill language. */
+html[data-dsh-splat-ui-skin]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div:has(+ div)
+  > button:not([aria-label]):not([aria-haspopup]):not([role]) {
+  height: 32px;
+  padding: 0 12px;
+  border: 1.5px solid color-mix(in srgb, var(--splat-border) 36%, transparent);
+  border-radius: 999px;
+  background: var(--splat-paper-warm);
+  color: var(--splat-ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[data-dsh-splat-ui-skin]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div:has(+ div)
+  > button:not([aria-label]):not([aria-haspopup]):not([role]):hover:not(:disabled) {
+  background: var(--splat-cream);
+  border-color: var(--splat-border);
+}
+
+html[data-dsh-splat-ui-skin]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div:has(+ div)
+  > button:not([aria-label]):not([aria-haspopup]):not([role])[aria-pressed="true"] {
+  background: var(--splat-lime);
+  border-color: var(--splat-border);
+  color: #121212;
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div:has(+ div)
+  > button:not([aria-label]):not([aria-haspopup]):not([role]) {
+  background: #33332f;
+  border-color: rgba(242, 242, 232, 0.24);
+  color: #f4f4ec;
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div:has(+ div)
+  > button:not([aria-label]):not([aria-haspopup]):not([role]):hover:not(:disabled) {
+  background: #40403a;
+  border-color: rgba(242, 242, 232, 0.38);
+}
+
+/* Trailing composer dropdown triggers (e.g. model picker) follow the same dark/light pill surface. */
+html[data-dsh-splat-ui-skin] [data-composer-card] > :is([data-input-scroll], [contenteditable="true"]) + div > div + div button[aria-haspopup] {
+  height: 32px;
+  padding: 0 10px;
+  border: 1.5px solid color-mix(in srgb, var(--splat-border) 28%, transparent);
+  border-radius: 999px;
+  background: var(--splat-paper-warm);
+  color: var(--splat-ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[data-dsh-splat-ui-skin]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div
+  + div
+  button[aria-haspopup]:hover:not(:disabled) {
+  background: var(--splat-cream);
+  border-color: var(--splat-border);
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div
+  + div
+  button[aria-haspopup] {
+  background: #33332f !important;
+  border-color: rgba(242, 242, 232, 0.24) !important;
+  color: #f4f4ec !important;
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div
+  + div
+  button[aria-haspopup]:hover:not(:disabled) {
+  background: #40403a !important;
+  border-color: rgba(242, 242, 232, 0.38) !important;
+}
+
 /* Both command and attachment controls are paper discs in the leading group. */
-html[data-dsh-splat-ui-skin] [data-composer-card] > [data-input-scroll] + div > div:has(> input[type="file"]) > button[aria-label] {
+html[data-dsh-splat-ui-skin] [data-composer-card] > :is([data-input-scroll], [contenteditable="true"]) + div > div:has(+ div) > button[aria-label] {
   width: 36px;
   height: 36px;
   flex: none;
@@ -1617,15 +1750,42 @@ html[data-dsh-splat-ui-skin] [data-composer-card] > [data-input-scroll] + div > 
   box-shadow: none;
 }
 
-html[data-dsh-splat-ui-skin] [data-composer-card] > [data-input-scroll] + div > div:has(> input[type="file"]) > button[aria-label] > svg {
+html[data-dsh-splat-ui-skin] [data-composer-card] > :is([data-input-scroll], [contenteditable="true"]) + div > div:has(+ div) > button[aria-label] > svg {
   width: 18px;
   height: 18px;
 }
 
-html[data-dsh-splat-ui-skin] [data-composer-card] > [data-input-scroll] + div > div:has(> input[type="file"]) > button[aria-label]:hover:not(:disabled) {
+html[data-dsh-splat-ui-skin]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div:has(+ div)
+  > button[aria-label]:hover:not(:disabled) {
   background: var(--splat-cream) !important;
   transform: none;
   box-shadow: none;
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div:has(+ div)
+  > button[aria-label] {
+  background: #33332f !important;
+  border-color: rgba(242, 242, 232, 0.24) !important;
+  color: #f4f4ec !important;
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div:has(+ div)
+  > button[aria-label]:hover:not(:disabled) {
+  background: #40403a !important;
 }
 
 /* The markdown code block is a dark ink island. Radius and background come from
@@ -1633,6 +1793,60 @@ html[data-dsh-splat-ui-skin] [data-composer-card] > [data-input-scroll] + div > 
    document preview deliberately sets 0px for its flat code view. */
 html[data-dsh-splat-ui-skin] [data-tool] {
   --dsw-alias-markdown-code-block: var(--dsw-alias-bg-layer-1);
+}
+
+/* Tool disclosure rows sit directly over the patterned plaza; give the header
+   pill and IO card an opaque paper surface with a crisp street rim so labels
+   never collide with halftone dots or turf bands. */
+html[data-dsh-splat-ui-skin] [data-tool] [role="button"][aria-expanded] {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding: 4px 12px 4px 8px;
+  border: 1.5px solid var(--splat-border);
+  border-radius: 999px;
+  background-color: var(--splat-paper);
+  color: var(--splat-ink);
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(18, 18, 18, 0.16);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+html[data-dsh-splat-ui-skin] [data-tool] [role="button"][aria-expanded]:hover {
+  background-color: var(--splat-cream);
+}
+
+html[data-dsh-splat-ui-skin] [data-tool] > div > div + div > div:has(> div + span + div) {
+  border: 2px solid var(--splat-border) !important;
+  border-radius: 14px !important;
+  background-color: var(--splat-paper) !important;
+  box-shadow: 0 4px 0 rgba(18, 18, 18, 0.18);
+  overflow: hidden;
+}
+
+html[data-dsh-splat-ui-skin] [data-tool] > div > div + div > div:has(> div + span + div) > span + div {
+  padding-bottom: 18px;
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-tool] [role="button"][aria-expanded] {
+  background-color: #262624;
+  border-color: rgba(242, 242, 232, 0.24);
+  color: var(--splat-ink);
+  box-shadow: 0 2px 0 #050505;
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-tool] [role="button"][aria-expanded]:hover {
+  background-color: #30302d;
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-tool] > div > div + div > div:has(> div + span + div) {
+  border-color: rgba(242, 242, 232, 0.24) !important;
+  background-color: #20201e !important;
+  box-shadow: 0 4px 0 #050505;
 }
 
 html[data-dsh-splat-ui-skin] div:has(> [data-code-block-banner]) {
@@ -1709,10 +1923,45 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-message-bubble] {
 }
 
 /* The deliverables review is a FLAT code comparison painted on the light
-   paper surface, not on the dark code island. Its global --shiki-* tokens are
-   the dark code palette, which washes out on paper; restore a light-surface
-   syntax palette inside the diff only. Colours only — the component owns its
-   line, gutter and column geometry. */
+   paper surface, not on the dark code island. Give the enclosing review card
+   an opaque paper surface so the arena stripes and halftone never bleed behind
+   the diff lines, and restore a light-surface syntax palette inside the diff. */
+html[data-dsh-splat-ui-skin] div:has(> [data-review-view]) {
+  border: 2px solid var(--splat-border);
+  border-radius: 14px;
+  background-color: var(--splat-paper-warm) !important;
+  box-shadow: 0 4px 0 rgba(18, 18, 18, 0.2);
+  overflow: hidden;
+}
+
+html[data-dsh-splat-ui-skin] div:has(> [data-review-view]) > div:has(+ [data-review-view]) {
+  background-color: var(--splat-paper-warm);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--splat-border) 24%, transparent);
+  color: var(--splat-ink);
+  font-weight: 800;
+}
+
+html[data-dsh-splat-ui-skin] [data-review-view] {
+  --dsw-alias-bg-base: var(--splat-paper);
+  background-color: var(--splat-paper) !important;
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] div:has(> [data-review-view]) {
+  border-color: rgba(242, 242, 232, 0.24);
+  background-color: #1f1f1d !important;
+  box-shadow: 0 4px 0 #050505;
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] div:has(> [data-review-view]) > div:has(+ [data-review-view]) {
+  background-color: #242422;
+  border-bottom-color: rgba(242, 242, 232, 0.16);
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-review-view] {
+  --dsw-alias-bg-base: #181816;
+  background-color: #181816 !important;
+}
+
 html[data-dsh-splat-ui-skin] body:not([data-ds-dark-theme]) [data-review-view] {
   --shiki-foreground: var(--dsw-alias-label-primary);
   --shiki-token-comment: #6b6b5e;
@@ -3052,8 +3301,26 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance {
   width: min(560px, 100%);
   min-width: 0;
   box-sizing: border-box;
-  padding: 4px 2px 18px;
+  padding: 18px 20px 20px;
+  border: 2px solid var(--splat-border);
+  border-radius: 16px;
+  background-color: var(--splat-paper-warm);
   color: var(--splat-body);
+  box-shadow: 0 5px 0 rgba(18, 18, 18, 0.18);
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance {
+  border-color: rgba(242, 242, 232, 0.24);
+  background-color: #222220;
+  box-shadow: 0 5px 0 #050505;
+}
+
+html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"] .splat-ui-appearance {
+  padding: 4px 2px 18px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance h3 {
@@ -3150,6 +3417,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__preview-tag {
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__preview {
+  border-color: rgba(242, 242, 232, 0.34);
   background-color: #0f0f0e;
   background-image:
     var(--splat-decor-splash-pink, none), var(--splat-decor-squids-faint, none), var(--splat-night-grain-white, none),
@@ -3165,6 +3433,9 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__prev
     18px 18px,
     auto;
   background-repeat: no-repeat, repeat, repeat, no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 3px 0 #050505;
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__preview-sheet {
@@ -3212,6 +3483,21 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset {
     0 3px 0 var(--splat-shadow-button);
 }
 
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset:hover:not(:disabled) {
+  background-color: var(--splat-cream);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    0 4px 0 var(--splat-shadow-button);
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 1px 0 var(--splat-shadow-button);
+}
+
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset small {
   color: var(--splat-muted);
   font-size: 11px;
@@ -3229,14 +3515,57 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset[aria-pressed="true"] {
     2px 2px 0 rgba(18, 18, 18, 0.22);
 }
 
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset[aria-pressed="true"]:hover:not(:disabled) {
+  background-color: var(--splat-lime-hot);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 0 0 2px #121212,
+    2px 3px 0 rgba(18, 18, 18, 0.28);
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset[aria-pressed="true"]:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 0 0 2px #121212,
+    1px 1px 0 rgba(18, 18, 18, 0.22);
+}
+
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset[aria-pressed="true"] small {
   color: var(--splat-preset-sub);
 }
 
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__preset {
+  border-color: rgba(242, 242, 232, 0.28);
+  background: #2c2c29;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 3px 0 #050505;
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__preset:hover:not(:disabled) {
+  border-color: rgba(242, 242, 232, 0.44);
+  background: #353531;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 0 #050505;
+}
+
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__preset[aria-pressed="true"] {
+  border-color: #121212;
   background-color: var(--splat-lime);
   background-image: radial-gradient(circle, rgba(18, 18, 18, 0.18) 1.2px, transparent 1.5px);
   color: #121212;
+  box-shadow:
+    inset 0 0 0 2px #121212,
+    0 3px 0 #050505;
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__preset[aria-pressed="true"]:hover:not(:disabled) {
+  background-color: var(--splat-lime-hot);
+  border-color: #121212;
+  box-shadow:
+    inset 0 0 0 2px #121212,
+    0 4px 0 #050505;
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__preset[aria-pressed="true"] small {
@@ -3337,6 +3666,8 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__custom {
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__custom {
+  border-color: rgba(242, 242, 232, 0.24);
+  background-color: #292926;
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.045) 0.6px, transparent 0.8px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
@@ -3410,6 +3741,33 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__slider input[type="range"]::-
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
     0 3px 0 rgba(18, 18, 18, 0.35);
   appearance: none;
+  transition:
+    transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__slider input[type="range"]:hover::-webkit-slider-thumb {
+  background: #ff4b9c;
+  transform: scale(1.1);
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__slider input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 0 rgba(18, 18, 18, 0.4);
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__slider input[type="range"]::-webkit-slider-runnable-track {
+  border-color: rgba(242, 242, 232, 0.32);
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__slider input[type="range"]::-webkit-slider-thumb {
+  border-color: #f2f2e8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 3px 0 #050505;
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__slider input[type="range"]::-moz-range-track {
@@ -3539,6 +3897,8 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset-card {
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__reset-card {
+  border-color: rgba(242, 242, 232, 0.24);
+  background-color: #292926;
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.045) 0.6px, transparent 0.8px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
@@ -3634,6 +3994,21 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset-copy small {
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset:hover {
   background: var(--splat-lime);
   color: #121212;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 0 var(--splat-shadow-button);
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 1px 0 var(--splat-shadow-button);
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset:hover .splat-ui-appearance__reset-copy small {
+  color: var(--splat-preset-sub);
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset:hover .splat-ui-appearance__reset-icon {
@@ -3727,10 +4102,22 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-icon--kofi {
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-link:hover {
-  color: var(--splat-pink-deep);
-  border-color: var(--splat-border);
+  color: #121212;
+  border-color: #121212;
   background: var(--splat-lime);
   text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 0 var(--splat-shadow-button);
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-link:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-link:focus-visible {
+  outline: 2px solid var(--splat-focus);
+  outline-offset: 2px;
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-link:hover .splat-ui-appearance__about-icon {
@@ -3753,13 +4140,15 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-dot {
     height: 104px;
   }
 
-  html[data-dsh-splat-ui-skin] .splat-ui-appearance__presets {
+  html[data-dsh-splat-ui-skin] .splat-ui-appearance__presets,
+  html[data-dsh-splat-ui-skin] .splat-ui-appearance__green-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
 
   html[data-dsh-splat-ui-skin] .splat-ui-appearance__presets .splat-ui-appearance__preset,
+  html[data-dsh-splat-ui-skin] .splat-ui-appearance__green-options .splat-ui-appearance__preset,
   html[data-dsh-splat-ui-skin] .splat-ui-appearance__diff-options .splat-ui-appearance__preset {
     min-width: 0;
     padding-inline: 9px;
@@ -4302,7 +4691,7 @@ html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > n
 }
 
 html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > nav button[aria-current="true"]:focus-visible {
-  outline-color: #fffef0 !important;
+  outline-color: #121212 !important;
   outline-offset: -2px;
 }
 
@@ -4474,6 +4863,63 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="sett
   border-color: #e8eed430 !important;
 }
 
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] > nav + div > button:hover,
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] > nav + div button:hover:not(:disabled) {
+  background: rgba(242, 242, 232, 0.12);
+  border-color: #e8eed455 !important;
+  color: #f2f3e8;
+}
+
+/* Dark settings secondary buttons, font-size stepper and expander keep the same
+   charcoal-olive surface as dark dropdown triggers instead of falling back to
+   native white ButtonFace. */
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] div:has(> span > button + button) {
+  border: 1px solid #e8eed42c !important;
+  border-radius: 10px;
+  background: #34392f !important;
+  color: #f2f3e8 !important;
+}
+
+html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] div:has(> span > button + button) button {
+  border: 0 !important;
+  background: transparent !important;
+  color: #f2f3e8 !important;
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-shortcut-modal="settings"][role="dialog"]
+  div:has(> span > button + button)
+  button:hover:not(:disabled) {
+  background: rgba(242, 242, 232, 0.14) !important;
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-shortcut-modal="settings"][role="dialog"]
+  > nav
+  + div
+  + div
+  button:not([role]):not([aria-pressed]):not([aria-haspopup]):not(div:has(> span > button + button) button):not(.splat-ui-appearance__reset) {
+  border: 1px solid #e8eed42c !important;
+  border-radius: 9px;
+  background: #34392f !important;
+  color: #f2f3e8 !important;
+}
+
+html[data-dsh-splat-ui-skin]
+  body[data-ds-dark-theme]
+  [data-shortcut-modal="settings"][role="dialog"]
+  > nav
+  + div
+  + div
+  button:not([role]):not([aria-pressed]):not([aria-haspopup]):not(div:has(> span > button + button) button):not(.splat-ui-appearance__reset):hover:not(
+    :disabled
+  ) {
+  border-color: #e8eed455 !important;
+  background: #3f4639 !important;
+}
+
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] > nav + div + div {
   --dsw-alias-border-l1: #e8eed41c;
   --dsw-alias-border-l2: #e8eed42c;
@@ -4617,7 +5063,7 @@ html[data-dsh-splat-ui-skin]
     transform: none;
   }
 
-  html[data-dsh-splat-ui-skin] .splat-ui-hero__scenery *,
+  html[data-dsh-splat-ui-skin] .splat-ui-hero__scene *,
   html[data-dsh-splat-ui-skin] div[class]:has(> span > div > .splat-ui-hero__brand) > span:has(> span + span) {
     animation: none !important;
   }

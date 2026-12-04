@@ -185,17 +185,23 @@ layoutStage()
 if (copyButton) {
   let resetTimer = null
   copyButton.addEventListener('click', async () => {
-    const text = copyButton.closest('.command').querySelector('pre').textContent
+    const pre = copyButton.closest('.command')?.querySelector('pre')
+    const lines = pre ? [...pre.querySelectorAll('code > span')].map((el) => el.textContent.trim()).filter(Boolean) : []
+    const text = lines.length > 0 ? lines.join('\n') : (pre?.textContent?.trim() ?? '')
     const i18n = window.splatSiteI18n
+    copyButton.classList.remove('is-copied', 'is-error')
     try {
       await navigator.clipboard.writeText(text)
       copyButton.textContent = i18n?.t('landing.install.copied') || '已复制'
+      copyButton.classList.add('is-copied')
     } catch {
       copyButton.textContent = i18n?.t('landing.install.copyFailed') || '复制失败，请手动选择'
+      copyButton.classList.add('is-error')
     }
     if (resetTimer !== null) window.clearTimeout(resetTimer)
     resetTimer = window.setTimeout(() => {
       resetTimer = null
+      copyButton.classList.remove('is-copied', 'is-error')
       copyButton.textContent = window.splatSiteI18n?.t('landing.install.copyBtn') || '复制命令'
     }, 1800)
   })
