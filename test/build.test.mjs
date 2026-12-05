@@ -117,6 +117,22 @@ test('client bundle embeds every font face and artwork', async () => {
     'brush-lime.svg',
     'boot-squid.svg',
     'boot-gauge.svg',
+    'splatoon1/s1-arena-bands.svg',
+    'splatoon1/s1-squid-pattern-faint.svg',
+    'splatoon1/s1-paper-tone.svg',
+    'splatoon1/s1-paper-tone-night.svg',
+    'splatoon1/s1-ink-pour-blue.svg',
+    'splatoon1/s1-ink-corner-orange.svg',
+    'splatoon1/s1-ink-drip.svg',
+    'splatoon1/s1-sticker-tag.svg',
+    'splatoon1/s1-brand-squid.svg',
+    'splatoon1/s1-squid-watermark.svg',
+    'splatoon1/s1-sidebar-splat.svg',
+    'splatoon1/s1-settings-selected-ink.svg',
+    'splatoon1/s1-brush-orange.svg',
+    'splatoon1/s1-brush-blue.svg',
+    'splatoon1/s1-boot-squid.svg',
+    'splatoon1/s1-boot-gauge.svg',
   ]
   for (const asset of assets) {
     const uri = `data:image/svg+xml,${encodeURIComponent(await read(`src/client/assets/${asset}`))}`
@@ -124,6 +140,8 @@ test('client bundle embeds every font face and artwork', async () => {
   }
   const cityImage = await readFile(resolve(root, 'src/client/assets/inkopolis-square.png'))
   assert.ok(bundle.includes(`data:image/png;base64,${cityImage.toString('base64')}`), 'square artwork is embedded in lib/client.js')
+  const plazaImage = await readFile(resolve(root, 'src/client/assets/splatoon1/inkopolis-plaza.png'))
+  assert.ok(bundle.includes(`data:image/png;base64,${plazaImage.toString('base64')}`), 'splatoon1 plaza artwork is embedded in lib/client.js')
 })
 
 test('cordis patch and package exports point at shipped artifacts', async () => {
@@ -217,6 +235,108 @@ test('appearance green switching sets data-splat-green, updates ThemeRuntime lay
     assert.equal(activeLayers.has('dsh-theme-splat-ui:appearance'), true)
     while (disposers.length > 0) disposers.pop()()
     assert.equal(html.getAttribute('data-splat-green'), null)
+    assert.equal(activeLayers.has('dsh-theme-splat-ui:appearance'), false)
+  } finally {
+    globalThis.document = prevDocument
+    globalThis.MutationObserver = prevMutationObserver
+    globalThis.localStorage = prevLocalStorage
+    globalThis.__ModuleLoader__ = prevLoader
+    dom.window.close()
+  }
+})
+
+test('appearance edition switching sets data-splat-edition/s1-side, updates ThemeRuntime layer, and cleans up on reset/dispose', async () => {
+  const bundle = await read('lib/client.js')
+  const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', { url: 'https://dsh.local/' })
+  const prevDocument = globalThis.document
+  const prevMutationObserver = globalThis.MutationObserver
+  const prevLocalStorage = globalThis.localStorage
+  const prevLoader = globalThis.__ModuleLoader__
+
+  let loadedModule
+  globalThis.document = dom.window.document
+  globalThis.MutationObserver = dom.window.MutationObserver
+  globalThis.localStorage = dom.window.localStorage
+  globalThis.__ModuleLoader__ = {
+    load(entry) {
+      loadedModule = entry.factory((id) => {
+        if (id === 'react' || id === 'react/jsx-runtime') return {}
+        throw new Error(`Unexpected require: ${id}`)
+      })
+    },
+  }
+
+  try {
+    new Function(bundle)()
+    const activeLayers = new Map()
+    const disposers = []
+    let appearanceStore
+
+    const ctx = {
+      theme: {
+        overrideTokens(source, tokens) {
+          activeLayers.set(source, tokens)
+          return () => {
+            if (activeLayers.get(source) === tokens) activeLayers.delete(source)
+          }
+        },
+        getTheme: () => ({ preference: 'light', active: { colorScheme: 'light' } }),
+      },
+      slots: {
+        inject(_key, callback) {
+          const clean = callback()
+          return typeof clean === 'function' ? clean : () => {}
+        },
+        register(options) {
+          if (options.name === 'settings.plugins.tab' && typeof options.inject === 'function') {
+            appearanceStore = options.inject().appearance
+          }
+          return () => {}
+        },
+      },
+      effect(fn) {
+        const clean = fn()
+        if (typeof clean === 'function') disposers.push(clean)
+      },
+    }
+
+    loadedModule.apply(ctx)
+    const html = dom.window.document.documentElement
+    assert.ok(appearanceStore, 'appearance store should be injected into settings.plugins.tab')
+    assert.equal(html.getAttribute('data-splat-edition'), 'splatoon2')
+    assert.equal(html.getAttribute('data-splat-s1-side'), 'orange')
+    assert.equal(activeLayers.has('dsh-theme-splat-ui:appearance'), false)
+
+    appearanceStore.set({ edition: 'splatoon1' })
+    assert.equal(html.getAttribute('data-splat-edition'), 'splatoon1')
+    assert.equal(html.getAttribute('data-splat-s1-side'), 'orange')
+    const s1OrangeLayer = activeLayers.get('dsh-theme-splat-ui:appearance')
+    assert.ok(s1OrangeLayer, 'splatoon1 should mount the appearance override layer')
+    assert.equal(s1OrangeLayer['--dsw-alias-brand-primary'].light, '#ff8414')
+    assert.equal(s1OrangeLayer['--dsw-alias-bg-base'].light, '#f6f3e8')
+    assert.equal(s1OrangeLayer['--dsw-alias-link'].light, '#1638d8')
+    assert.equal(s1OrangeLayer['--dsw-alias-label-primary-foreground'].light, '#121212')
+
+    appearanceStore.set({ edition: 'splatoon1', s1Side: 'blue' })
+    assert.equal(html.getAttribute('data-splat-edition'), 'splatoon1')
+    assert.equal(html.getAttribute('data-splat-s1-side'), 'blue')
+    const s1BlueLayer = activeLayers.get('dsh-theme-splat-ui:appearance')
+    assert.ok(s1BlueLayer, 'splatoon1 blue side should update the appearance override layer')
+    assert.equal(s1BlueLayer['--dsw-alias-brand-primary'].light, '#2558ff')
+    assert.equal(s1BlueLayer['--dsw-alias-button-primary-fill'].light, '#2558ff')
+    assert.equal(s1BlueLayer['--dsw-alias-label-primary-foreground'].light, '#fffbe7')
+    assert.equal(s1BlueLayer['--dsw-alias-link'].light, '#b84b00')
+
+    appearanceStore.reset()
+    assert.equal(html.getAttribute('data-splat-edition'), 'splatoon2')
+    assert.equal(html.getAttribute('data-splat-s1-side'), 'orange')
+    assert.equal(activeLayers.has('dsh-theme-splat-ui:appearance'), false)
+
+    appearanceStore.set({ edition: 'splatoon1', s1Side: 'blue' })
+    assert.equal(activeLayers.has('dsh-theme-splat-ui:appearance'), true)
+    while (disposers.length > 0) disposers.pop()()
+    assert.equal(html.getAttribute('data-splat-edition'), null)
+    assert.equal(html.getAttribute('data-splat-s1-side'), null)
     assert.equal(activeLayers.has('dsh-theme-splat-ui:appearance'), false)
   } finally {
     globalThis.document = prevDocument

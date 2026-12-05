@@ -23,18 +23,36 @@ if (!existsSync(tokensPath)) {
   console.error('lib/tokens.js is missing — run `pnpm run build` first')
   process.exit(1)
 }
-const { buildTokenOverrides, INK_GREEN_ORDER } = await import(`${pathToFileURL(tokensPath).href}?t=${Date.now()}`)
+const { buildEditionTokenOverrides, buildTokenOverrides, INK_GREEN_ORDER, SPLATOON1_SIDE_ORDER } = await import(
+  `${pathToFileURL(tokensPath).href}?t=${Date.now()}`
+)
 const overrides = buildTokenOverrides()
 const allGreenOverrides = Object.fromEntries(INK_GREEN_ORDER.map((green) => [green, buildTokenOverrides(green)]))
-const greenChangedKeys = Object.keys(overrides).filter((key) =>
-  INK_GREEN_ORDER.some((green) => allGreenOverrides[green][key].light !== overrides[key].light || allGreenOverrides[green][key].dark !== overrides[key].dark),
+const allS1Overrides = Object.fromEntries(SPLATOON1_SIDE_ORDER.map((s1Side) => [s1Side, buildEditionTokenOverrides('splatoon1', { s1Side })]))
+const themeChangedKeys = Object.keys(overrides).filter(
+  (key) =>
+    INK_GREEN_ORDER.some(
+      (green) => allGreenOverrides[green][key].light !== overrides[key].light || allGreenOverrides[green][key].dark !== overrides[key].dark,
+    ) ||
+    SPLATOON1_SIDE_ORDER.some(
+      (s1Side) => allS1Overrides[s1Side][key].light !== overrides[key].light || allS1Overrides[s1Side][key].dark !== overrides[key].dark,
+    ),
 )
 const greenTokenMap = Object.fromEntries(
   INK_GREEN_ORDER.map((green) => [
     green,
     {
-      light: Object.fromEntries(greenChangedKeys.map((key) => [key, allGreenOverrides[green][key].light])),
-      dark: Object.fromEntries(greenChangedKeys.map((key) => [key, allGreenOverrides[green][key].dark])),
+      light: Object.fromEntries(themeChangedKeys.map((key) => [key, allGreenOverrides[green][key].light])),
+      dark: Object.fromEntries(themeChangedKeys.map((key) => [key, allGreenOverrides[green][key].dark])),
+    },
+  ]),
+)
+const s1TokenMap = Object.fromEntries(
+  SPLATOON1_SIDE_ORDER.map((s1Side) => [
+    s1Side,
+    {
+      light: Object.fromEntries(themeChangedKeys.map((key) => [key, allS1Overrides[s1Side][key].light])),
+      dark: Object.fromEntries(themeChangedKeys.map((key) => [key, allS1Overrides[s1Side][key].dark])),
     },
   ]),
 )
@@ -46,8 +64,11 @@ const APPEARANCE_BRIDGE_SCRIPT = `<script>
   const doc = document.documentElement;
   const body = document.body;
   const GREEN_TOKENS = ${JSON.stringify(greenTokenMap)};
-  const GREEN_KEYS = ${JSON.stringify(greenChangedKeys)};
+  const S1_TOKENS = ${JSON.stringify(s1TokenMap)};
+  const THEME_KEYS = ${JSON.stringify(themeChangedKeys)};
   const initial = {
+    edition: doc.getAttribute('data-splat-edition'),
+    s1Side: doc.getAttribute('data-splat-s1-side'),
     decor: doc.getAttribute('data-splat-decor'),
     grain: doc.getAttribute('data-splat-grain'),
     diffSyntax: doc.getAttribute('data-splat-diff-syntax'),
@@ -55,7 +76,7 @@ const APPEARANCE_BRIDGE_SCRIPT = `<script>
     green: doc.getAttribute('data-splat-green'),
     veil: body.style.getPropertyValue('--splat-canvas-veil'),
     fontFamily: body.style.getPropertyValue('--dsw-font-family'),
-    greenTokens: Object.fromEntries(GREEN_KEYS.map((key) => [key, body.style.getPropertyValue(key)])),
+    themeTokens: Object.fromEntries(THEME_KEYS.map((key) => [key, body.style.getPropertyValue(key)])),
   };
   const restoreAttr = (name, value) => {
     if (value === null) doc.removeAttribute(name);
@@ -65,10 +86,23 @@ const APPEARANCE_BRIDGE_SCRIPT = `<script>
     if (value) body.style.setProperty(name, value);
     else body.style.removeProperty(name);
   };
+  const applyThemeTokens = () => {
+    const mode = body.hasAttribute('data-ds-dark-theme') ? 'dark' : 'light';
+    const edition = doc.getAttribute('data-splat-edition') || 'splatoon2';
+    const tokens =
+      edition === 'splatoon1'
+        ? (S1_TOKENS[doc.getAttribute('data-splat-s1-side') || 'orange']?.[mode] ?? S1_TOKENS.orange?.[mode])
+        : (GREEN_TOKENS[doc.getAttribute('data-splat-green') || 'joycon']?.[mode] ?? GREEN_TOKENS.joycon?.[mode]);
+    if (tokens) {
+      for (const [key, value] of Object.entries(tokens)) body.style.setProperty(key, value);
+    }
+  };
   window.addEventListener('message', (event) => {
     const data = event.data;
     if (!data || data.type !== 'splat-ui:appearance') return;
     if (data.reset) {
+      restoreAttr('data-splat-edition', initial.edition);
+      restoreAttr('data-splat-s1-side', initial.s1Side);
       restoreAttr('data-splat-decor', initial.decor);
       restoreAttr('data-splat-grain', initial.grain);
       restoreAttr('data-splat-diff-syntax', initial.diffSyntax);
@@ -76,20 +110,18 @@ const APPEARANCE_BRIDGE_SCRIPT = `<script>
       restoreAttr('data-splat-green', initial.green);
       restoreProp('--splat-canvas-veil', initial.veil);
       restoreProp('--dsw-font-family', initial.fontFamily);
-      for (const key of GREEN_KEYS) restoreProp(key, initial.greenTokens[key]);
+      for (const key of THEME_KEYS) restoreProp(key, initial.themeTokens[key]);
       return;
     }
     const patch = data.patch || {};
+    if (patch.edition !== undefined) doc.setAttribute('data-splat-edition', patch.edition);
+    if (patch.s1Side !== undefined) doc.setAttribute('data-splat-s1-side', patch.s1Side);
     if (patch.decor !== undefined) doc.setAttribute('data-splat-decor', patch.decor);
     if (patch.grain !== undefined) doc.setAttribute('data-splat-grain', patch.grain);
     if (patch.diffSyntax !== undefined) doc.setAttribute('data-splat-diff-syntax', patch.diffSyntax);
-    if (patch.green !== undefined) {
-      doc.setAttribute('data-splat-green', patch.green);
-      const mode = body.hasAttribute('data-ds-dark-theme') ? 'dark' : 'light';
-      const tokens = GREEN_TOKENS[patch.green]?.[mode];
-      if (tokens) {
-        for (const [key, value] of Object.entries(tokens)) body.style.setProperty(key, value);
-      }
+    if (patch.green !== undefined) doc.setAttribute('data-splat-green', patch.green);
+    if (patch.edition !== undefined || patch.s1Side !== undefined || patch.green !== undefined) {
+      applyThemeTokens();
     }
     if (patch.font !== undefined) {
       doc.setAttribute('data-splat-font', patch.font);

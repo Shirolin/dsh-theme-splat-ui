@@ -1,4 +1,4 @@
-import type { InkGreen } from '../types.ts'
+import type { InkGreen, Splatoon1Side, ThemeEdition } from '../types.ts'
 import type { AppearancePreset } from './appearance.ts'
 import type { ClientContextLike, LocaleServiceLike } from './context.ts'
 
@@ -11,6 +11,16 @@ export interface GreenOptionCopy {
   readonly hint: string
 }
 
+export interface EditionOptionCopy {
+  readonly label: string
+  readonly hint: string
+}
+
+export interface SideOptionCopy {
+  readonly label: string
+  readonly hint: string
+}
+
 export interface ClientMessages {
   readonly tabLabel: string
   readonly bootLoading: string
@@ -19,6 +29,13 @@ export interface ClientMessages {
   readonly previewAriaLabel: (ink: number) => string
   readonly previewTagline: string
   readonly previewBadge: string
+  readonly previewTaglineS1: string
+  readonly previewBadgeS1: string
+  readonly editionAriaLabel: string
+  readonly editionTitle: string
+  readonly editionHint: string
+  readonly editionOptionsAriaLabel: string
+  readonly editionOptions: Readonly<Record<ThemeEdition, EditionOptionCopy>>
   readonly presetsAriaLabel: string
   readonly presets: Readonly<Record<NamedAppearancePreset, string>>
   readonly sliderTitle: string
@@ -29,6 +46,11 @@ export interface ClientMessages {
   readonly greenHint: string
   readonly greenOptionsAriaLabel: string
   readonly greenOptions: Readonly<Record<InkGreen, GreenOptionCopy>>
+  readonly s1SideAriaLabel: string
+  readonly s1SideTitle: string
+  readonly s1SideHint: string
+  readonly s1SideOptionsAriaLabel: string
+  readonly s1SideOptions: Readonly<Record<Splatoon1Side, SideOptionCopy>>
   readonly diffAriaLabel: string
   readonly diffTitle: string
   readonly diffHint: string
@@ -76,6 +98,16 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
     previewAriaLabel: (ink) => `画布浓度预览，当前 ${ink}%`,
     previewTagline: '把灵感，涂满全场。',
     previewBadge: '战场预览',
+    previewTaglineS1: '尚兴广场 · 橙蓝开战，涂满街头。',
+    previewBadgeS1: '尚兴 01',
+    editionAriaLabel: '主题样式',
+    editionTitle: '主题样式',
+    editionHint: '切换斯普拉遁世代主题，广场插画、配色与街头细节同步切换。',
+    editionOptionsAriaLabel: '主题样式选项',
+    editionOptions: {
+      splatoon2: { label: '斯普拉遁 2', hint: '潮色广场 · 绿/粉' },
+      splatoon1: { label: '斯普拉遁 1', hint: '尚兴广场 · 橙/蓝' },
+    },
     presetsAriaLabel: '外观预设',
     presets: {
       paper: '纸白',
@@ -93,6 +125,14 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
       lime: { label: '黄绿', hint: '柠檬 Lime' },
       neon: { label: '荧光绿', hint: '霓虹 Neon' },
       joycon: { label: '官方绿', hint: 'Joy-Con' },
+    },
+    s1SideAriaLabel: '对战阵营',
+    s1SideTitle: '对战阵营',
+    s1SideHint: '切换斯普拉遁 1 主场墨色，按钮、泼墨与贴纸即时对调。',
+    s1SideOptionsAriaLabel: '阵营选项',
+    s1SideOptions: {
+      orange: { label: '橙方主场', hint: '活力橙 × 钴蓝' },
+      blue: { label: '蓝方主场', hint: '钴蓝 × 活力橙' },
     },
     diffAriaLabel: 'diff 语法配色',
     diffTitle: 'diff 语法配色',
@@ -136,6 +176,16 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
     previewAriaLabel: (ink) => `Canvas ink density preview, currently ${ink}%`,
     previewTagline: 'Paint the whole plaza with ideas.',
     previewBadge: 'Turf preview',
+    previewTaglineS1: 'Inkopolis Plaza · Orange vs. Blue Turf War.',
+    previewBadgeS1: 'Plaza 01',
+    editionAriaLabel: 'Theme edition',
+    editionTitle: 'Theme Edition',
+    editionHint: 'Switch between Splatoon eras to update the plaza artwork, palette, and street details.',
+    editionOptionsAriaLabel: 'Theme edition options',
+    editionOptions: {
+      splatoon2: { label: 'Splatoon 2', hint: 'Inkopolis Square · Green / Pink' },
+      splatoon1: { label: 'Splatoon 1', hint: 'Inkopolis Plaza · Orange / Blue' },
+    },
     presetsAriaLabel: 'Appearance presets',
     presets: {
       paper: 'Paper',
@@ -153,6 +203,14 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
       lime: { label: 'Lime', hint: 'Citrus Lime' },
       neon: { label: 'Neon', hint: 'Neon Green' },
       joycon: { label: 'Official', hint: 'Joy-Con' },
+    },
+    s1SideAriaLabel: 'Team side',
+    s1SideTitle: 'Team Side',
+    s1SideHint: 'Swap the Splatoon 1 home ink across buttons, splashes, and stickers.',
+    s1SideOptionsAriaLabel: 'Team side options',
+    s1SideOptions: {
+      orange: { label: 'Team Orange', hint: 'Vibrant Orange × Cobalt' },
+      blue: { label: 'Team Blue', hint: 'Cobalt Blue × Orange' },
     },
     diffAriaLabel: 'Diff syntax palette',
     diffTitle: 'Diff Syntax Palette',
@@ -196,6 +254,16 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
     previewAriaLabel: (ink) => `キャンバス濃度のプレビュー（現在 ${ink}%）`,
     previewTagline: 'ひらめきで、フィールドを塗りつくそう。',
     previewBadge: 'ステージプレビュー',
+    previewTaglineS1: 'ハイカラシティで、オレンジ×ブルーのナワバリバトル。',
+    previewBadgeS1: 'ハイカラ 01',
+    editionAriaLabel: 'テーマスタイル',
+    editionTitle: 'テーマスタイル',
+    editionHint: 'スプラトゥーンの世代テーマを切り替え、広場アート・配色・ディテールを連動変更します。',
+    editionOptionsAriaLabel: 'テーマスタイル選択',
+    editionOptions: {
+      splatoon2: { label: 'スプラトゥーン2', hint: 'ハイカラスクエア・緑/ピンク' },
+      splatoon1: { label: 'スプラトゥーン1', hint: 'ハイカラシティ・橙/青' },
+    },
     presetsAriaLabel: '外観プリセット',
     presets: {
       paper: 'ペーパー',
@@ -213,6 +281,14 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
       lime: { label: 'ライム', hint: 'シトラスライム' },
       neon: { label: 'ネオン', hint: 'ネオングリーン' },
       joycon: { label: '公式グリーン', hint: 'Joy-Con' },
+    },
+    s1SideAriaLabel: 'チーム陣営',
+    s1SideTitle: 'チーム陣営',
+    s1SideHint: 'スプラトゥーン1 のメインインクを切り替え、ボタンや飛沫・ステッカーを反転します。',
+    s1SideOptionsAriaLabel: 'チーム陣営オプション',
+    s1SideOptions: {
+      orange: { label: 'オレンジ陣営', hint: 'オレンジ × コバルトブルー' },
+      blue: { label: 'ブルー陣営', hint: 'コバルトブルー × オレンジ' },
     },
     diffAriaLabel: 'Diff シンタックス配色',
     diffTitle: 'Diff シンタックス配色',
@@ -256,6 +332,16 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
     previewAriaLabel: (ink) => `캔버스 잉크 농도 미리보기 (현재 ${ink}%)`,
     previewTagline: '영감으로 스테이지를 가득 칠해보세요.',
     previewBadge: '스테이지 미리보기',
+    previewTaglineS1: '하이칼라 시티에서 오렌지×블루 영역 배틀 개시.',
+    previewBadgeS1: '시티 01',
+    editionAriaLabel: '테마 스타일',
+    editionTitle: '테마 스타일',
+    editionHint: '스플래툰 세대별 테마를 전환해 광장 아트, 배색, 스트리트 디테일을 한 번에 바꿉니다.',
+    editionOptionsAriaLabel: '테마 스타일 옵션',
+    editionOptions: {
+      splatoon2: { label: '스플래툰 2', hint: '하이칼라 스퀘어 · 그린/핑크' },
+      splatoon1: { label: '스플래툰 1', hint: '하이칼라 시티 · 오렌지/블루' },
+    },
     presetsAriaLabel: '외관 프리셋',
     presets: {
       paper: '페이퍼',
@@ -273,6 +359,14 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
       lime: { label: '라임', hint: '시트러스 라임' },
       neon: { label: '네온', hint: '네온 그린' },
       joycon: { label: '오피셜 그린', hint: 'Joy-Con' },
+    },
+    s1SideAriaLabel: '팀 진영',
+    s1SideTitle: '팀 진영',
+    s1SideHint: '스플래툰 1 홈 잉크를 전환해 버튼, 스플래시, 스티커 색상을 즉시 맞바꿉니다.',
+    s1SideOptionsAriaLabel: '팀 진영 옵션',
+    s1SideOptions: {
+      orange: { label: '오렌지 진영', hint: '비비드 오렌지 × 코발트' },
+      blue: { label: '블루 진영', hint: '코발트 블루 × 오렌지' },
     },
     diffAriaLabel: 'Diff 구문 색상',
     diffTitle: 'Diff 구문 색상',

@@ -1,7 +1,10 @@
+import type { HeroBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import { type ComponentType, createElement } from 'react'
+import type { AppearanceStore } from './appearance.ts'
+import { BrandName, HeroBrandMark, SquidMark, type SquidMarkProps } from './components/brand.tsx'
 import type { ClientContextLike, SlotRegistryLike } from './context.ts'
-import { BrandName, HeroBrandMark, SquidMark } from './components/brand.tsx'
-import { registerAppearanceTab } from './install-appearance.ts'
 import type { InstalledSkin } from './install.ts'
+import { registerAppearanceTab } from './install-appearance.ts'
 
 interface PublicSlotInstallation {
   references: number
@@ -14,13 +17,22 @@ function disposeAll(disposers: (() => void)[]): void {
   for (const dispose of disposers.splice(0).reverse()) dispose()
 }
 
-function registerBrandSlots(slots: SlotRegistryLike): () => void {
+function bindAppearance<P extends object>(Component: ComponentType<P & { appearance?: AppearanceStore }>, appearance: AppearanceStore): ComponentType<P> {
+  const bound: ComponentType<P> = (props) => createElement(Component, { ...props, appearance })
+  return bound
+}
+
+function registerBrandSlots(slots: SlotRegistryLike, installedSkin: InstalledSkin): () => void {
+  const { appearance } = installedSkin
+  const squidMark = bindAppearance<SquidMarkProps>(SquidMark, appearance)
+  const brandName = bindAppearance<Record<string, never>>(BrandName, appearance)
+  const heroBrandMark = bindAppearance<HeroBrandMarkOwnerProps>(HeroBrandMark, appearance)
   const disposers: (() => void)[] = []
   try {
     disposers.push(
-      slots.inject('sidebar.brand.mark', () => slots.register({ name: 'sidebar.brand.mark', priority: -100 }, SquidMark)),
-      slots.inject('sidebar.brand.name', () => slots.register({ name: 'sidebar.brand.name', priority: -100 }, BrandName)),
-      slots.inject('conversation.hero.brand.mark', () => slots.register({ name: 'conversation.hero.brand.mark', priority: -100 }, HeroBrandMark)),
+      slots.inject('sidebar.brand.mark', () => slots.register({ name: 'sidebar.brand.mark', priority: -100 }, squidMark)),
+      slots.inject('sidebar.brand.name', () => slots.register({ name: 'sidebar.brand.name', priority: -100 }, brandName)),
+      slots.inject('conversation.hero.brand.mark', () => slots.register({ name: 'conversation.hero.brand.mark', priority: -100 }, heroBrandMark)),
     )
   } catch (error) {
     disposeAll(disposers)
@@ -30,7 +42,7 @@ function registerBrandSlots(slots: SlotRegistryLike): () => void {
 }
 
 function registerPublicSlots(slots: SlotRegistryLike, installedSkin: InstalledSkin): () => void {
-  const disposers = [registerBrandSlots(slots)]
+  const disposers = [registerBrandSlots(slots, installedSkin)]
   try {
     disposers.push(registerAppearanceTab(slots, installedSkin))
   } catch (error) {

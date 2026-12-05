@@ -26,6 +26,10 @@ html[data-dsh-splat-ui-skin] {
   --splat-boot-ring-light: #bfe0bd;
   --splat-pink: #ff2d8a;
   --splat-pink-deep: #ad006c;
+  --splat-secondary: #ff2d8a;
+  --splat-secondary-hot: #ff4b9c;
+  --splat-secondary-rgb: 255, 45, 138;
+  --splat-on-primary: #121212;
   --splat-border: #121212;
   --splat-border-strong: #121212;
   --splat-control-border: #121212;
@@ -62,12 +66,20 @@ html[data-dsh-splat-ui-skin] {
   --splat-decor-settings-selected-ink: url("__SPLAT_SETTINGS_SELECTED_INK__");
   --splat-boot-squid: url("__SPLAT_BOOT_SQUID__");
   --splat-boot-gauge: url("__SPLAT_BOOT_GAUGE__");
+  --splat-boot-tone: url("__SPLAT_TONE__");
+  --splat-boot-kicker: "TURF WAR / DSH";
+  --splat-boot-footer: "SPLAT-STREET / TURF WAR SYSTEM";
+  --splat-brand-squid: url("__SPLAT_BRAND_SQUID__");
+  --splat-sidebar-splat: url("__SPLAT_SIDEBAR_SPLAT__");
+  --splat-composer-radius: 28px;
   --splat-paper-tone: url("__SPLAT_TONE__");
   --splat-ink-drip: url("__SPLAT_DRIP__");
   --splat-brush-pink: url("__SPLAT_BRUSH_PINK__");
   --splat-brush-lime: url("__SPLAT_BRUSH_LIME__");
   --splat-night-grain-white: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1.1px, transparent 1.4px);
   --splat-night-grain-lime: radial-gradient(circle, rgba(var(--splat-grain-lime-rgb), 0.16) 1.2px, transparent 1.5px);
+  --splat-s1-night-grid-x: none;
+  --splat-s1-night-grid-y: none;
   --splat-band-lime: #a9ee9b;
   --splat-band-pink: #fabbd6;
   --splat-band-cream: #f7f6ec;
@@ -285,6 +297,170 @@ html[data-dsh-splat-ui-skin][data-splat-green="lime"] body[data-ds-dark-theme] {
   --splat-focus: #d7ff3a;
 }
 
+/* Splatoon 1 (Inkopolis Plaza, 2015) edition overrides — vibrant orange vs.
+   cobalt blue on warm poster paper (day) and deep Splatfest indigo (night).
+   Placed before `[data-splat-decor="off"]` and `[data-splat-grain="off"]`, and
+   Team Blue uses `:where()` so its specificity stays `(0, 2, 1)` and never
+   blocks decor/grain toggles. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] {
+  --splat-ink: #141412;
+  --splat-body: #262520;
+  --splat-muted: #5e5a50;
+  --splat-paper: #ffffff;
+  --splat-paper-warm: #f6f3e8;
+  --splat-cream: #fff0df;
+  --splat-cream-deep: #ffe0be;
+  --splat-lime: #ff8414;
+  --splat-lime-hot: #ff9b3d;
+  --splat-lime-solid: #ff8414;
+  --splat-lime-dark: #ff9a38;
+  --splat-lime-rgb: 255, 132, 20;
+  --splat-lime-dark-rgb: 255, 154, 56;
+  --splat-grain-lime-rgb: 255, 132, 20;
+  --splat-pink: #1e46ff;
+  --splat-pink-deep: #1638d8;
+  --splat-secondary: #1e46ff;
+  --splat-secondary-hot: #3d62ff;
+  --splat-secondary-rgb: 30, 70, 255;
+  --splat-on-primary: #121212;
+  --splat-preset-sub: #3b1c00;
+  --splat-diff-string: #1638d8;
+  --splat-header-tabs-light: #f5dfc2;
+  --splat-header-tab-ink-light: #2b1d10;
+  --splat-header-tabs-dark: #1a2138;
+  --splat-header-tab-ink-dark: #c5d4ff;
+  --splat-header-border-dark: #2c385e;
+  --splat-boot-ring-light: #f0d7b4;
+  --splat-slider-track: #f2dfc8;
+  --splat-shadow-input: #d9be9e;
+  --splat-band-lime: #ffc98f;
+  --splat-band-pink: #aec8ff;
+  --splat-band-cream: #f6f3e8;
+  --splat-sidebar-fill: rgba(28, 31, 41, 0.98);
+  --splat-composer-radius: 20px;
+  --splat-boot-kicker: "INKOPOLIS / 2015";
+  --splat-boot-footer: "INKOPOLIS PLAZA / TURF WAR 01";
+  --splat-brand-squid: url("__SPLAT_S1_BRAND_SQUID__");
+  --splat-sidebar-splat: url("__SPLAT_S1_SIDEBAR_SPLAT__");
+  --splat-decor-arena: url("__SPLAT_S1_ARENA__");
+  --splat-decor-squids-faint: url("__SPLAT_S1_SQUIDS_FAINT__");
+  --splat-decor-squids-soft: url("__SPLAT_S1_SQUIDS_FAINT__");
+  --splat-decor-squids-ink-soft: none;
+  --splat-decor-squids-ink-faint: url("__SPLAT_S1_SQUIDS_FAINT__");
+  --splat-decor-squid-watermark: url("__SPLAT_S1_SQUID_WATERMARK__");
+  --splat-decor-pour: url("__SPLAT_S1_POUR__");
+  --splat-decor-splash-pink: url("__SPLAT_S1_POUR__");
+  --splat-decor-corner-left: url("__SPLAT_S1_CORNER_LEFT__");
+  --splat-decor-splash-lime: none;
+  --splat-decor-sticker: url("__SPLAT_S1_STICKER__");
+  --splat-decor-settings-selected-ink: url("__SPLAT_S1_SETTINGS_SELECTED_INK__");
+  --splat-paper-tone: url("__SPLAT_S1_TONE__");
+  --splat-boot-tone: url("__SPLAT_S1_TONE__");
+  --splat-ink-drip: url("__SPLAT_S1_DRIP__");
+  --splat-brush-lime: url("__SPLAT_S1_BRUSH_PRIMARY__");
+  --splat-brush-pink: url("__SPLAT_S1_BRUSH_SECONDARY__");
+  --splat-boot-squid: url("__SPLAT_S1_BOOT_SQUID__");
+  --splat-boot-gauge: url("__SPLAT_S1_BOOT_GAUGE__");
+  --splat-s1-night-grid-x: repeating-linear-gradient(90deg, rgba(132, 168, 255, 0.055) 0 1px, transparent 1px 36px);
+  --splat-s1-night-grid-y: repeating-linear-gradient(180deg, rgba(132, 168, 255, 0.055) 0 1px, transparent 1px 36px);
+  --splat-canvas-image: var(--splat-corner-images), var(--splat-decor-arena, none), linear-gradient(180deg, #f6f3e8 0%, #efeadd 100%);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body {
+  --dsw-alias-bg-base: rgba(246, 243, 232, var(--splat-canvas-paper-alpha, 0.24)) !important;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] {
+  --splat-ink: #f5f4ec;
+  --splat-body: #e3e4ed;
+  --splat-muted: #a9adc2;
+  --splat-paper: #1d202e;
+  --splat-paper-warm: #151722;
+  --splat-cream: #25293b;
+  --splat-cream-deep: #0f111a;
+  --splat-lime: #ff9a38;
+  --splat-lime-hot: #ffb15e;
+  --splat-pink: #3d62ff;
+  --splat-pink-deep: #6da4ff;
+  --splat-secondary: #2558ff;
+  --splat-secondary-hot: #4a76ff;
+  --splat-secondary-rgb: 37, 88, 255;
+  --splat-border: rgba(214, 217, 232, 0.18);
+  --splat-border-strong: rgba(214, 217, 232, 0.34);
+  --splat-control-border: rgba(214, 217, 232, 0.26);
+  --splat-slider-track: #2e344b;
+  --splat-focus: #ff9a38;
+  --splat-paper-tone: url("__SPLAT_S1_TONE_NIGHT__");
+  --splat-boot-tone: url("__SPLAT_S1_TONE_NIGHT__");
+  --dsw-alias-bg-base: rgba(21, 23, 34, clamp(0.4, calc(0.5 + (var(--splat-canvas-veil, 0.12) - 0.12) * 0.6), 0.86)) !important;
+  --splat-sidebar-fill: rgba(13, 15, 23, 0.98);
+  --dsw-specific-sidebar-fill: var(--splat-sidebar-fill) !important;
+  --splat-canvas-image:
+    var(--splat-corner-images), var(--splat-decor-squids-faint, none), var(--splat-s1-night-grid-x, none), var(--splat-s1-night-grid-y, none),
+    var(--splat-night-grain-white, none), var(--splat-night-grain-lime, none), linear-gradient(180deg, #1b1f31 0%, #151722 54%, #181a2b 100%);
+  --splat-canvas-position: var(--splat-corner-position), 0 0, 0 0, 0 0, 0 0, 14px 14px, 0 0;
+  --splat-canvas-size: var(--splat-corner-size), 600px 600px, auto, auto, 22px 22px, 44px 44px, auto;
+  --splat-canvas-repeat: var(--splat-corner-repeat), repeat, repeat, repeat, repeat, repeat, no-repeat;
+  background-color: #151722;
+}
+
+/* Splatoon 1 Team Blue home side: cobalt blue primary × vibrant orange rival. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s1-side="blue"]) {
+  --splat-cream: #e8efff;
+  --splat-cream-deep: #d4e2ff;
+  --splat-lime: #2558ff;
+  --splat-lime-hot: #4470ff;
+  --splat-lime-solid: #2558ff;
+  --splat-lime-dark: #5c8aff;
+  --splat-lime-rgb: 37, 88, 255;
+  --splat-lime-dark-rgb: 92, 138, 255;
+  --splat-grain-lime-rgb: 37, 88, 255;
+  --splat-pink: #ff8414;
+  --splat-pink-deep: #b84b00;
+  --splat-secondary: #ff8414;
+  --splat-secondary-hot: #ff9b3d;
+  --splat-secondary-rgb: 255, 132, 20;
+  --splat-on-primary: #fffbe7;
+  --splat-preset-sub: #eef4ff;
+  --splat-diff-string: #b84b00;
+  --splat-header-tabs-light: #d7e3ff;
+  --splat-header-tab-ink-light: #12204a;
+  --splat-header-tabs-dark: #291e18;
+  --splat-header-tab-ink-dark: #ffd7b0;
+  --splat-header-border-dark: #543826;
+  --splat-boot-ring-light: #bfd2ff;
+  --splat-slider-track: #d5e2ff;
+  --splat-shadow-input: #adc2f5;
+  --splat-band-lime: #aec8ff;
+  --splat-band-pink: #ffc98f;
+  --splat-brand-squid: url("__SPLAT_S1_BRAND_SQUID_BLUE__");
+  --splat-decor-arena: url("__SPLAT_S1_ARENA_BLUE__");
+  --splat-decor-pour: url("__SPLAT_S1_POUR_BLUE__");
+  --splat-decor-splash-pink: url("__SPLAT_S1_POUR_BLUE__");
+  --splat-decor-corner-left: url("__SPLAT_S1_CORNER_LEFT_BLUE__");
+  --splat-decor-splash-lime: none;
+  --splat-decor-sticker: url("__SPLAT_S1_STICKER_BLUE__");
+  --splat-decor-settings-selected-ink: url("__SPLAT_S1_SETTINGS_SELECTED_INK_BLUE__");
+  --splat-ink-drip: url("__SPLAT_S1_DRIP_BLUE__");
+  --splat-brush-lime: url("__SPLAT_S1_BRUSH_PRIMARY_BLUE__");
+  --splat-brush-pink: url("__SPLAT_S1_BRUSH_SECONDARY_BLUE__");
+  --splat-boot-squid: url("__SPLAT_S1_BOOT_SQUID_BLUE__");
+  --splat-boot-gauge: url("__SPLAT_S1_BOOT_GAUGE_BLUE__");
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s1-side="blue"]) body[data-ds-dark-theme] {
+  --splat-lime: #5c8aff;
+  --splat-lime-hot: #7aa0ff;
+  --splat-pink: #ff8414;
+  --splat-pink-deep: #ff9a38;
+  --splat-secondary: #ff8414;
+  --splat-secondary-hot: #ff9b3d;
+  --splat-secondary-rgb: 255, 132, 20;
+  --splat-on-primary: #121212;
+  --splat-preset-sub: #0b193d;
+  --splat-focus: #5c8aff;
+}
+
 /* Appearance preferences owned by the skin. These are plugin-owned root
    attributes, not DSH seams, and each rule only removes a decorative layer or
    swaps a font stack — never geometry, spacing or DSH-owned state. */
@@ -313,6 +489,8 @@ html[data-dsh-splat-ui-skin][data-splat-grain="off"] {
   --splat-decor-halftone-ink: none;
   --splat-night-grain-white: none;
   --splat-night-grain-lime: none;
+  --splat-s1-night-grid-x: none;
+  --splat-s1-night-grid-y: none;
 }
 
 @media (max-width: 1100px) {
@@ -360,7 +538,7 @@ html[data-dsh-splat-ui-skin] body:not([data-ds-dark-theme]) [data-open-target] >
 /* The plugin manager uses DSH's standard switch role. Paint the track lime when
    on and keep the ink rim so the control survives the bright plaza. */
 html[data-dsh-splat-ui-skin] button[role="switch"] {
-  background-color: #e9e6d4;
+  background-color: var(--splat-switch-off, #e9e6d4);
   box-shadow:
     inset 0 0 0 1.5px var(--splat-control-border),
     0 1px 2px rgba(18, 18, 18, 0.18);
@@ -505,7 +683,7 @@ html[data-dsh-splat-ui-skin] [data-dsh-boot]:has([data-dsh-boot-spinner]) {
     border-radius: 20px;
     color: var(--splat-boot-muted);
     background-color: var(--splat-boot-paper);
-    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.5), transparent 48%), url("__SPLAT_TONE__");
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.5), transparent 48%), var(--splat-boot-tone);
     background-size:
       auto,
       160px 160px;
@@ -538,7 +716,7 @@ html[data-dsh-splat-ui-skin] [data-dsh-boot]:has([data-dsh-boot-spinner]) {
   }
 
   html[data-dsh-splat-ui-skin] [data-dsh-boot] > *::after {
-    content: "SPLAT-STREET / TURF WAR SYSTEM";
+    content: var(--splat-boot-footer, "SPLAT-STREET / TURF WAR SYSTEM");
     position: absolute;
     right: 22px;
     bottom: 12px;
@@ -554,7 +732,7 @@ html[data-dsh-splat-ui-skin] [data-dsh-boot]:has([data-dsh-boot-spinner]) {
   }
 
   html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-dsh-boot] > * {
-    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.04), transparent 52%), url("__SPLAT_TONE__");
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.04), transparent 52%), var(--splat-boot-tone);
     box-shadow:
       inset 0 2px rgba(255, 255, 255, 0.06),
       0 8px 0 #000000,
@@ -576,7 +754,7 @@ html[data-dsh-splat-ui-skin] [data-dsh-boot]:has([data-dsh-boot-spinner]) {
   }
 
   html[data-dsh-splat-ui-skin] [data-dsh-boot] > * > :not([data-dsh-boot-spinner]):not([data-dsh-boot-spinner] + *)::before {
-    content: "TURF WAR / DSH";
+    content: var(--splat-boot-kicker, "TURF WAR / DSH");
     color: rgba(18, 18, 18, 0.6);
     font-size: 8px;
     font-weight: 900;
@@ -611,7 +789,7 @@ html[data-dsh-splat-ui-skin] [data-dsh-boot-spinner] {
   box-sizing: border-box;
   width: 94px;
   height: 94px;
-  margin: 6px 0 4px;
+  margin: 6px auto 4px;
   border: 2.5px solid var(--splat-boot-border);
   border-radius: 50%;
   clip-path: circle(50%);
@@ -732,26 +910,26 @@ html[data-dsh-splat-ui-skin] :where([role="option"], [role="menuitem"], [role="m
 html[data-dsh-splat-ui-skin] :where([role="option"], [role="menuitem"], [role="menuitemradio"])[aria-selected="true"]:not(:disabled),
 html[data-dsh-splat-ui-skin] [data-menu-material] [role="menuitemradio"][aria-checked="true"] {
   background: var(--splat-lime) !important;
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
 }
 
 html[data-dsh-splat-ui-skin] [data-trigger-menu] [role="option"][aria-selected="true"] :where(span, svg) {
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
 }
 
 html[data-dsh-splat-ui-skin] [data-menu-material] [role="menuitemradio"][aria-checked="true"] :where(span, svg) {
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
 }
 
 html[data-dsh-splat-ui-skin] [role="dialog"] button[aria-current="true"],
 html[data-dsh-splat-ui-skin] [role="dialog"] button[aria-current="true"] :where(span, svg) {
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
 }
 
 /* Only selected/current items take lime ink; hover stays a charcoal wash. */
 html[data-dsh-splat-ui-skin] :where([role="treeitem"][aria-selected="true"], [aria-current="page"]) {
   background-color: var(--splat-lime) !important;
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
   transform: rotate(-0.35deg);
 }
 
@@ -780,14 +958,14 @@ html[data-dsh-splat-ui-skin] div:has(> div > button .splat-ui-brand__mark):not(h
   height: 58px;
   transform: translateY(-50%);
   background: var(--splat-lime);
-  mask: url("__SPLAT_SIDEBAR_SPLAT__") center / contain no-repeat;
+  mask: var(--splat-sidebar-splat) center / contain no-repeat;
   pointer-events: none;
 }
 
 /* DSH paints selected-row metadata with label-tertiary, which the sidebar's
    dark token scope would otherwise turn pale on the lime slab. */
 html[data-dsh-splat-ui-skin] :where([role="treeitem"][aria-selected="true"], [aria-current="page"]) :where(span, svg) {
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
 }
 
 /* The host marks clipped trigger lists. Fade only those lists, so a final
@@ -1139,7 +1317,7 @@ html[data-dsh-splat-ui-skin] [data-composer-card] {
   --splat-composer-divider: rgba(18, 18, 18, 0.3);
   box-sizing: border-box;
   border: 3px solid var(--splat-border-strong) !important;
-  border-radius: 28px !important;
+  border-radius: var(--splat-composer-radius, 28px) !important;
   padding-block: 12px 18px;
   gap: 12px;
   font-size: var(--dsh-content-font-size, 14px);
@@ -1518,7 +1696,7 @@ html[data-dsh-splat-ui-skin]
   border: 2px solid var(--splat-border) !important;
   border-radius: 50% !important;
   background: var(--splat-composer-action, var(--splat-lime)) !important;
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
   transform: none;
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.55),
@@ -1582,7 +1760,7 @@ html[data-dsh-splat-ui-skin]
   content: "";
   position: absolute;
   inset: -5px;
-  border: 2px solid rgba(255, 45, 138, 0.75);
+  border: 2px solid rgba(var(--splat-secondary-rgb), 0.75);
   border-radius: 50%;
   opacity: 0;
   transform: scale(0.82);
@@ -1610,8 +1788,8 @@ html[data-dsh-splat-ui-skin]
   > div
   + div
   > button[aria-label]:not([aria-haspopup]):not(:has(span)):has(svg rect) {
-  --splat-composer-action: var(--splat-pink);
-  --splat-composer-action-hover: #ff6bb0;
+  --splat-composer-action: var(--splat-secondary);
+  --splat-composer-action-hover: var(--splat-secondary-hot);
 }
 
 html[data-dsh-splat-ui-skin]
@@ -1662,7 +1840,7 @@ html[data-dsh-splat-ui-skin]
   > button:not([aria-label]):not([aria-haspopup]):not([role])[aria-pressed="true"] {
   background: var(--splat-lime);
   border-color: var(--splat-border);
-  color: #121212;
+  color: var(--splat-on-primary);
 }
 
 html[data-dsh-splat-ui-skin]
@@ -1958,14 +2136,14 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] div:has(> [data-review-vie
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-review-view] {
-  --dsw-alias-bg-base: #181816;
-  background-color: #181816 !important;
+  --dsw-alias-bg-base: var(--splat-diff-dark-bg, #181816);
+  background-color: var(--splat-diff-dark-bg, #181816) !important;
 }
 
 html[data-dsh-splat-ui-skin] body:not([data-ds-dark-theme]) [data-review-view] {
   --shiki-foreground: var(--dsw-alias-label-primary);
   --shiki-token-comment: #6b6b5e;
-  --shiki-token-keyword: #ad006c;
+  --shiki-token-keyword: var(--splat-pink-deep, #ad006c);
   --shiki-token-string: var(--splat-diff-string);
   --shiki-token-string-expression: var(--splat-diff-string);
   --shiki-token-constant: #8a5d00;
@@ -2231,8 +2409,10 @@ html[data-dsh-splat-ui-skin] div:has(> div > button .splat-ui-brand__mark):not(h
   color: #f4f4ec !important;
   background-color: var(--splat-sidebar-fill) !important;
   background-image:
-    var(--splat-decor-squid-watermark, none), linear-gradient(rgba(36, 36, 36, 0.4), rgba(36, 36, 36, 0.4)), var(--splat-decor-squids-faint, none),
-    var(--splat-decor-squids-faint, none), radial-gradient(circle at 88% 78%, rgba(var(--splat-grain-lime-rgb), 0.08), transparent 44%),
+    var(--splat-decor-squid-watermark, none),
+    linear-gradient(var(--splat-sidebar-scrim, rgba(36, 36, 36, 0.4)), var(--splat-sidebar-scrim, rgba(36, 36, 36, 0.4))),
+    var(--splat-decor-squids-faint, none), var(--splat-decor-squids-faint, none),
+    radial-gradient(circle at 88% 78%, rgba(var(--splat-grain-lime-rgb), 0.08), transparent 44%),
     radial-gradient(circle, rgba(255, 255, 255, 0.055) 1px, transparent 1.3px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 26%, rgba(0, 0, 0, 0.08) 100%);
   background-position:
@@ -2356,7 +2536,7 @@ html[data-dsh-splat-ui-skin] div:has(> div > button .splat-ui-brand__name):not(h
 
 html[data-dsh-splat-ui-skin] div:has(> div > button .splat-ui-brand__mark):not(header *) nav[aria-label] [aria-current="page"] {
   background: var(--splat-lime) !important;
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
   transform: none;
 }
 
@@ -2444,8 +2624,10 @@ html[data-dsh-splat-ui-skin]
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] div:has(> div > button .splat-ui-brand__mark):not(header *) {
   background-image:
-    var(--splat-decor-squid-watermark, none), linear-gradient(rgba(20, 20, 21, 0.4), rgba(20, 20, 21, 0.4)), var(--splat-decor-squids-faint, none),
-    var(--splat-decor-squids-faint, none), radial-gradient(circle at 88% 78%, rgba(var(--splat-grain-lime-rgb), 0.06), transparent 44%),
+    var(--splat-decor-squid-watermark, none),
+    linear-gradient(var(--splat-sidebar-scrim-dark, rgba(20, 20, 21, 0.4)), var(--splat-sidebar-scrim-dark, rgba(20, 20, 21, 0.4))),
+    var(--splat-decor-squids-faint, none), var(--splat-decor-squids-faint, none),
+    radial-gradient(circle at 88% 78%, rgba(var(--splat-grain-lime-rgb), 0.06), transparent 44%),
     radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1.3px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 26%, rgba(0, 0, 0, 0.1) 100%);
   background-position:
@@ -2605,7 +2787,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-new-session {
   padding: 0 14px;
   border: 1.5px solid #121212;
   border-radius: 999px;
-  background: #ff2d8a;
+  background: var(--splat-secondary);
   color: #ffffff !important;
   font-size: 14px;
   font-weight: 700;
@@ -2638,7 +2820,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-new-session svg {
 html[data-dsh-splat-ui-skin] div:has(> :is(button, span) .splat-ui-brand__name) + button:not(:disabled):hover,
 html[data-dsh-splat-ui-skin] div:has(> :is(button, span) .splat-ui-brand__name) + div:not(:has([role="tree"], nav, input)) > div > button:not(:disabled):hover,
 html[data-dsh-splat-ui-skin] .splat-ui-new-session:not(:disabled):hover {
-  background: #ff4b9c;
+  background: var(--splat-secondary-hot);
   transform: translateY(-1px);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.3),
@@ -2666,7 +2848,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-new-session:focus-visible {
   flex: none;
   align-items: center;
   overflow: visible;
-  background: url("__SPLAT_BRAND_SQUID__") center / contain no-repeat;
+  background: var(--splat-brand-squid) center / contain no-repeat;
   filter: drop-shadow(0 2px 0 rgba(18, 18, 18, 0.16));
   transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -2845,6 +3027,11 @@ html[data-dsh-splat-ui-skin] .splat-ui-hero__billboard-text {
   font-family: var(--splat-font-family);
   font-size: 38px;
   font-weight: 900;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-hero__billboard-text--s1 {
+  font-size: 21px;
+  letter-spacing: 0.08em;
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-hero__speed {
@@ -3110,7 +3297,7 @@ html[data-dsh-splat-ui-skin] [role="dialog"] :where(button:not([aria-pressed]), 
    its own surface step and a hairline rim; selection alone carries lime. */
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"] button[aria-haspopup="menu"]:not([aria-pressed]) {
   border: 1px solid rgba(242, 242, 232, 0.14) !important;
-  background-color: #2c2c29 !important;
+  background-color: var(--splat-settings-dark-btn, #2c2c29) !important;
   color: var(--splat-ink) !important;
 }
 
@@ -3120,7 +3307,7 @@ html[data-dsh-splat-ui-skin]
   button[aria-pressed]:not([role="switch"]):not(li[data-agent-preset-id] *):not(.splat-ui-appearance__preset) {
   border-width: 1px !important;
   border-color: rgba(242, 242, 232, 0.16) !important;
-  background-color: #262624 !important;
+  background-color: var(--splat-settings-dark-card, #262624) !important;
 }
 
 /* Theme cubes keep their own preview artwork; the rim marks the selection. */
@@ -3136,7 +3323,7 @@ html[data-dsh-splat-ui-skin]
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"] button[aria-haspopup="menu"]:not([aria-pressed]):hover {
   border-color: rgba(242, 242, 232, 0.3) !important;
-  background-color: #34342f !important;
+  background-color: var(--splat-settings-dark-btn-hover, #34342f) !important;
 }
 
 html[data-dsh-splat-ui-skin]
@@ -3144,19 +3331,19 @@ html[data-dsh-splat-ui-skin]
   [data-shortcut-modal="settings"]
   button[aria-pressed="false"]:not([role="switch"]):not(li[data-agent-preset-id] *):not(.splat-ui-appearance__preset):hover {
   border-color: rgba(242, 242, 232, 0.34) !important;
-  background-color: #2e2e2b !important;
+  background-color: var(--splat-settings-dark-card-hover, #2e2e2b) !important;
   box-shadow: 0 0 0 2px rgba(242, 242, 232, 0.1) !important;
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"] li[data-agent-preset-id] {
   border: 1px solid rgba(242, 242, 232, 0.16) !important;
-  background-color: #262624 !important;
+  background-color: var(--splat-settings-dark-card, #262624) !important;
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"] li[data-agent-preset-id]:has(button[aria-pressed="true"]) {
   border-color: var(--splat-lime) !important;
   background-color: var(--splat-lime) !important;
-  color: #121212 !important;
+  color: var(--splat-on-primary, #121212) !important;
 }
 
 html[data-dsh-splat-ui-skin]
@@ -3164,7 +3351,7 @@ html[data-dsh-splat-ui-skin]
   [data-shortcut-modal="settings"]
   li[data-agent-preset-id]:has(button[aria-pressed="true"])
   :where(h3, p, span, svg, button, code) {
-  color: #121212 !important;
+  color: var(--splat-on-primary, #121212) !important;
 }
 
 html[data-dsh-splat-ui-skin]
@@ -3287,7 +3474,7 @@ html[data-dsh-splat-ui-skin] ::selection {
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] ::selection {
-  background: rgba(255, 45, 138, 0.55);
+  background: rgba(var(--splat-secondary-rgb), 0.55);
   color: #ffffff;
 }
 
@@ -3410,7 +3597,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__preview-tag {
   border: 1.5px solid #121212;
   border-radius: 4px;
   background: var(--splat-lime);
-  color: #121212;
+  color: var(--splat-on-primary);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -3450,6 +3637,64 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__prev
   border-color: #f2f2e8;
   background: var(--splat-pink);
   color: #ffffff;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__edition {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 2px 0 10px;
+  border: 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--splat-ink) 22%, transparent);
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__edition-title {
+  padding: 0;
+  color: var(--splat-ink);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__edition-hint {
+  max-width: 52ch;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__edition-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__edition-card {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 4px;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__edition-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__swatch-pair {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+html[data-dsh-splat-ui-skin] .splat-ui-appearance__swatch-pair .splat-ui-appearance__swatch + .splat-ui-appearance__swatch {
+  margin-left: -4px;
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__presets {
@@ -3509,7 +3754,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__preset[aria-pressed="true"] {
   background-color: var(--splat-lime);
   background-image: radial-gradient(circle, rgba(18, 18, 18, 0.16) 1.2px, transparent 1.5px);
   background-size: 10px 10px;
-  color: #121212;
+  color: var(--splat-on-primary);
   box-shadow:
     inset 0 0 0 2px #121212,
     2px 2px 0 rgba(18, 18, 18, 0.22);
@@ -3554,7 +3799,7 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] .splat-ui-appearance__pres
   border-color: #121212;
   background-color: var(--splat-lime);
   background-image: radial-gradient(circle, rgba(18, 18, 18, 0.18) 1.2px, transparent 1.5px);
-  color: #121212;
+  color: var(--splat-on-primary);
   box-shadow:
     inset 0 0 0 2px #121212,
     0 3px 0 #050505;
@@ -3748,7 +3993,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__slider input[type="range"]::-
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__slider input[type="range"]:hover::-webkit-slider-thumb {
-  background: #ff4b9c;
+  background: var(--splat-secondary-hot);
   transform: scale(1.1);
 }
 
@@ -3959,7 +4204,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset-icon {
   border: 1.5px solid #121212;
   border-radius: 50%;
   background: var(--splat-lime);
-  color: #121212;
+  color: var(--splat-on-primary);
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset-icon svg {
@@ -3993,7 +4238,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset-copy small {
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__reset:hover {
   background: var(--splat-lime);
-  color: #121212;
+  color: var(--splat-on-primary);
   transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
@@ -4102,7 +4347,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-icon--kofi {
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-link:hover {
-  color: #121212;
+  color: var(--splat-on-primary);
   border-color: #121212;
   background: var(--splat-lime);
   text-decoration: none;
@@ -4149,6 +4394,7 @@ html[data-dsh-splat-ui-skin] .splat-ui-appearance__about-dot {
 
   html[data-dsh-splat-ui-skin] .splat-ui-appearance__presets .splat-ui-appearance__preset,
   html[data-dsh-splat-ui-skin] .splat-ui-appearance__green-options .splat-ui-appearance__preset,
+  html[data-dsh-splat-ui-skin] .splat-ui-appearance__edition-options .splat-ui-appearance__preset,
   html[data-dsh-splat-ui-skin] .splat-ui-appearance__diff-options .splat-ui-appearance__preset {
     min-width: 0;
     padding-inline: 9px;
@@ -4211,7 +4457,7 @@ html[data-dsh-splat-ui-skin] [role="toolbar"][aria-label="轨迹工具栏"] butt
 
 html[data-dsh-splat-ui-skin] [role="toolbar"][aria-label="轨迹工具栏"] button[aria-pressed="true"] {
   background: var(--splat-lime) !important;
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
 }
 
 html[data-dsh-splat-ui-skin] [role="toolbar"][aria-label="轨迹工具栏"] div:has(> input[type="search"]) {
@@ -4493,7 +4739,7 @@ html[data-dsh-splat-ui-skin]
    tabs keep their underline instead. */
 html[data-dsh-splat-ui-skin] [data-global-panel] section :is([role="tab"][aria-selected="true"], button[aria-pressed="true"]):not(aside *) {
   background: var(--splat-lime) !important;
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
   box-shadow: inset 0 0 0 1.5px #121212;
 }
 
@@ -4672,12 +4918,12 @@ html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > n
   background: var(--splat-decor-settings-selected-ink) center / 100% 100% no-repeat !important;
   box-shadow: none;
   filter: drop-shadow(0 1px 0 #10110e);
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
   font-weight: 800;
 }
 
 html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > nav button[aria-current="true"] :where(span, svg) {
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
 }
 
 html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > nav button:not([aria-current="true"]):hover {
@@ -4716,7 +4962,7 @@ html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > n
 }
 
 html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > nav + div > button:hover {
-  background: #f0f2e6;
+  background: var(--splat-settings-light-control, #f0f2e6);
 }
 
 html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > nav + div button:not(:has(> svg)) {
@@ -4736,14 +4982,14 @@ html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > n
   --dsw-alias-border-l2: #20221f28;
   padding: 10px 28px 28px;
   background: var(--splat-settings-paper);
-  scrollbar-color: #c5c8b9 transparent;
+  scrollbar-color: var(--splat-settings-light-scroll, #c5c8b9) transparent;
 }
 
 html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] button[aria-haspopup="menu"] {
   min-height: 36px;
   border: 1px solid #20221f24 !important;
   border-radius: 11px;
-  background: #f0f2e6 !important;
+  background: var(--splat-settings-light-control, #f0f2e6) !important;
   box-shadow: 0 1px 0 #20221f12;
   font-size: 14px;
   font-weight: 700;
@@ -4751,7 +4997,7 @@ html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] but
 
 html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] button[aria-haspopup="menu"]:hover {
   border-color: #20221f65 !important;
-  background: #e9eed7 !important;
+  background: var(--splat-settings-light-control-hover, #e9eed7) !important;
 }
 
 html[data-dsh-splat-ui-skin]
@@ -4774,6 +5020,7 @@ html[data-dsh-splat-ui-skin]
   > button[aria-pressed="true"] {
   border: 1.5px solid #20221f !important;
   background: var(--splat-lime-solid) !important;
+  color: var(--splat-on-primary) !important;
   box-shadow: 0 3px 0 #20221f !important;
 }
 
@@ -4848,6 +5095,11 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="sett
   --splat-settings-ink: #f2f3e8;
   --splat-settings-rail: #191b18;
   --splat-settings-tab-active: var(--splat-lime);
+  --splat-settings-control: #34392f;
+  --splat-settings-control-hover: #3f4639;
+  --splat-settings-control-muted: #30352b;
+  --splat-settings-control-border: #e8eed42c;
+  --splat-settings-control-border-hover: #e8eed455;
   border-color: #10110e !important;
 }
 
@@ -4871,12 +5123,12 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="sett
 }
 
 /* Dark settings secondary buttons, font-size stepper and expander keep the same
-   charcoal-olive surface as dark dropdown triggers instead of falling back to
+   themed control surface as dark dropdown triggers instead of falling back to
    native white ButtonFace. */
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] div:has(> span > button + button) {
-  border: 1px solid #e8eed42c !important;
+  border: 1px solid var(--splat-settings-control-border) !important;
   border-radius: 10px;
-  background: #34392f !important;
+  background: var(--splat-settings-control) !important;
   color: #f2f3e8 !important;
 }
 
@@ -4901,9 +5153,9 @@ html[data-dsh-splat-ui-skin]
   + div
   + div
   button:not([role]):not([aria-pressed]):not([aria-haspopup]):not(div:has(> span > button + button) button):not(.splat-ui-appearance__reset) {
-  border: 1px solid #e8eed42c !important;
+  border: 1px solid var(--splat-settings-control-border) !important;
   border-radius: 9px;
-  background: #34392f !important;
+  background: var(--splat-settings-control) !important;
   color: #f2f3e8 !important;
 }
 
@@ -4916,19 +5168,19 @@ html[data-dsh-splat-ui-skin]
   button:not([role]):not([aria-pressed]):not([aria-haspopup]):not(div:has(> span > button + button) button):not(.splat-ui-appearance__reset):hover:not(
     :disabled
   ) {
-  border-color: #e8eed455 !important;
-  background: #3f4639 !important;
+  border-color: var(--splat-settings-control-border-hover) !important;
+  background: var(--splat-settings-control-hover) !important;
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] > nav + div + div {
   --dsw-alias-border-l1: #e8eed41c;
-  --dsw-alias-border-l2: #e8eed42c;
+  --dsw-alias-border-l2: var(--splat-settings-control-border);
   scrollbar-color: #606956 transparent;
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] button[aria-haspopup="menu"] {
-  border-color: #e8eed42c !important;
-  background: #34392f !important;
+  border-color: var(--splat-settings-control-border) !important;
+  background: var(--splat-settings-control) !important;
 }
 
 html[data-dsh-splat-ui-skin]
@@ -4936,8 +5188,8 @@ html[data-dsh-splat-ui-skin]
   [data-shortcut-modal="settings"][role="dialog"]
   div:has(> button[aria-pressed] + button[aria-pressed] + button[aria-pressed])
   > button[aria-pressed="false"] {
-  border-color: #e8eed42c !important;
-  background: #30352b !important;
+  border-color: var(--splat-settings-control-border) !important;
+  background: var(--splat-settings-control-muted) !important;
   color: #f2f3e8 !important;
 }
 
@@ -4952,7 +5204,7 @@ html[data-dsh-splat-ui-skin]
   div:has(> button[aria-pressed] + button[aria-pressed] + button[aria-pressed])
   > button[aria-pressed="true"]
   :where(span, svg) {
-  color: #121212 !important;
+  color: var(--splat-settings-solid-ink, #121212) !important;
 }
 
 @media (max-width: 767px) {
@@ -5023,6 +5275,450 @@ html[data-dsh-splat-ui-skin]
   html[data-dsh-splat-ui-skin] [data-shortcut-modal="settings"][role="dialog"] > div:has(+ nav)::after {
     width: 25px;
     height: 7px;
+  }
+}
+
+/* Splatoon 1 (Inkopolis Plaza) era-distinctive craft overrides.
+   Everything below is scoped to `[data-splat-edition="splatoon1"]` so Splatoon 2
+   remains pixel-identical. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-dsh-boot] {
+  --splat-boot-paper: #faf7ee;
+  background-color: #f6f3e8;
+  background-image:
+    var(--splat-decor-splash-pink, none), var(--splat-decor-corner-left, none), var(--splat-decor-sticker, none), var(--splat-decor-halftone, none),
+    var(--splat-decor-squids-ink-faint, none), radial-gradient(circle, rgba(20, 20, 18, 0.08) 1.1px, transparent 1.4px),
+    linear-gradient(180deg, #f6f3e8 0%, #ede7d8 100%);
+  background-position:
+    right top,
+    left -18px bottom -20px,
+    right -12px bottom 14px,
+    left top,
+    0 0,
+    0 0,
+    0 0;
+  background-size:
+    min(720px, 82vw) auto,
+    min(440px, 56vw) auto,
+    clamp(210px, 22vw, 300px) auto,
+    240px 240px,
+    600px 600px,
+    26px 26px,
+    auto;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-dsh-boot] {
+  --splat-boot-paper: #191d2b;
+  --splat-boot-ink: #f5f4ec;
+  --splat-boot-muted: #a9adc2;
+  --splat-boot-border: #d6d9e8;
+  --splat-boot-ring: #2c334a;
+  --splat-boot-scrim: rgba(15, 17, 26, 0.92);
+  background-color: #0f111a;
+  background-image:
+    var(--splat-decor-splash-pink, none), var(--splat-decor-corner-left, none), var(--splat-decor-sticker, none), var(--splat-s1-night-grid-x, none),
+    var(--splat-s1-night-grid-y, none), var(--splat-decor-squids-faint, none), linear-gradient(180deg, #191d2e 0%, #0f111a 56%, #161829 100%);
+  background-position:
+    right top,
+    left -18px bottom -20px,
+    right -12px bottom 14px,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-size:
+    min(720px, 82vw) auto,
+    min(440px, 56vw) auto,
+    clamp(210px, 22vw, 300px) auto,
+    auto,
+    auto,
+    600px 600px,
+    auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, repeat, no-repeat;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] header:has([data-conversation-header-corner]):has(nav[aria-label]) {
+  --splat-header-fill: #1c1f29;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] header:has([data-conversation-header-corner]) {
+  --splat-header-fill: #0d0f17;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] header:has([data-conversation-header-corner]) [role="tab"][aria-selected="true"] {
+  color: var(--splat-lime-hot);
+  background: #1c2135;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s1-side="blue"])
+  header:has([data-conversation-header-corner])
+  [role="tab"][aria-selected="true"] {
+  color: #93b5ff;
+  background: #141a30;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]
+  body[data-ds-dark-theme]
+  header:has([data-conversation-header-corner])
+  [role="tab"][aria-selected="true"] {
+  color: var(--splat-on-primary);
+  background: var(--splat-lime);
+}
+
+/* Splatoon 1 sidebar: dark slate-blue masthead tile, dual orange/blue stripes,
+   and orange-black-blue hazard chevron at the bottom edge. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] :is(button, a):has(.splat-ui-brand__name) > span > span:has(.splat-ui-brand__mark) {
+  background: #272b3a;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] .splat-ui-brand__stripes::before {
+  background: var(--splat-lime-solid);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] .splat-ui-brand__stripes::after {
+  background: var(--splat-secondary);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div:has(> div > button .splat-ui-brand__name):not(header *)::after {
+  background: repeating-linear-gradient(135deg, var(--splat-lime-solid) 0 10px, #121212 10px 16px, var(--splat-secondary) 16px 26px, #121212 26px 32px);
+}
+
+/* Splatoon 1 composer: tighter 20px corners, punchier 5px 7px ink shadow, and
+   a subtle retro dashed inner keyline. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-composer-card] {
+  --splat-composer-rule: rgba(20, 20, 18, 0.8);
+  box-shadow:
+    inset 0 0 0 4px var(--splat-paper),
+    inset 0 0 0 6px var(--splat-composer-rule),
+    5px 7px 0 var(--splat-composer-shadow),
+    0 14px 24px rgba(18, 18, 18, 0.14) !important;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-composer-card]:not(:focus-within) {
+  outline: 1.5px dashed rgba(20, 20, 18, 0.32);
+  outline-offset: -9px;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-composer-card]:focus-within {
+  box-shadow:
+    inset 0 0 0 4px var(--splat-paper),
+    inset 0 0 0 6px var(--splat-composer-rule),
+    0 0 0 3px var(--splat-lime),
+    5px 7px 0 var(--splat-composer-shadow),
+    0 14px 24px rgba(18, 18, 18, 0.14) !important;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-composer-card] {
+  --splat-composer-rule: rgba(214, 217, 232, 0.32);
+  background-color: #1d202e !important;
+  border-color: rgba(214, 217, 232, 0.24) !important;
+  box-shadow:
+    inset 0 0 0 4px #1d202e,
+    inset 0 0 0 6px var(--splat-composer-rule),
+    5px 7px 0 #05060a,
+    0 14px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-composer-card]:not(:focus-within) {
+  outline: 1.5px dashed rgba(214, 217, 232, 0.24);
+  outline-offset: -9px;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-composer-card]:focus-within {
+  box-shadow:
+    inset 0 0 0 4px #1d202e,
+    inset 0 0 0 6px var(--splat-composer-rule),
+    0 0 0 3px var(--splat-lime),
+    5px 7px 0 #05060a,
+    0 14px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]
+  [data-composer-card]
+  > :is([data-input-scroll], [contenteditable="true"])
+  + div
+  > div
+  + div
+  > button[aria-label]:not([aria-haspopup]):not(:has(span)):has(svg rect) {
+  color: #ffffff !important;
+}
+
+/* Splatoon 1 hero: warm poster backdrop, rugged torn-poster title scrap, and
+   an orange-and-black skewed "GO!!" Super Jump sticker on the trailing side. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div[class]:has(> span > div > .splat-ui-hero__brand)::before {
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(246, 243, 232, 0.88) 0%, rgba(246, 243, 232, 0.72) 45%, transparent 100%);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] div[class]:has(> span > div > .splat-ui-hero__brand)::before {
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(21, 23, 34, 0.9) 0%, rgba(21, 23, 34, 0.74) 45%, transparent 100%);
+}
+
+/* Shift the Splatoon 1 title down slightly so Inkopolis Tower's central "01"
+   billboard and orange/blue Turf War gauge stay completely clear above the
+   torn poster scrap. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div[class]:has(> span > div > .splat-ui-hero__brand) > span:has(> span + span) {
+  padding-top: clamp(116px, calc(31.5cqw + 12px), 318px);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div[class]:has(> span > div > .splat-ui-hero__brand) > span:has(> span + span)::after {
+  content: "GO!!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 72px;
+  height: 28px;
+  padding: 0 22px 0 9px;
+  border: 2px solid #121212;
+  border-radius: 3px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M2 7h11m-4-5 5 5-5 5' fill='none' stroke='%23121212' stroke-width='2.8' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E")
+    right 5px center / 14px 11px no-repeat,
+    var(--splat-lime-solid);
+  color: var(--splat-on-primary);
+  font-family: var(--splat-font-family);
+  font-size: 13px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  box-shadow: 3px 4px 0 #121212;
+  transform: skewX(-12deg) rotate(-4deg);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s1-side="blue"])
+  div[class]:has(> span > div > .splat-ui-hero__brand)
+  > span:has(> span + span)::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M2 7h11m-4-5 5 5-5 5' fill='none' stroke='%23fffbe7' stroke-width='2.8' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E")
+    right 5px center / 14px 11px no-repeat,
+    var(--splat-lime-solid);
+  color: #fffbe7;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]
+  div[class]:has(> span > div > .splat-ui-hero__brand)
+  > span:has(> span + span)
+  > span:first-of-type::before {
+  background: #f6f3e8;
+  clip-path: polygon(
+    0 18%,
+    3% 6%,
+    9% 12%,
+    14% 2%,
+    22% 9%,
+    30% 0,
+    39% 8%,
+    49% 1%,
+    59% 8%,
+    69% 0,
+    79% 9%,
+    89% 2%,
+    97% 10%,
+    100% 24%,
+    97% 39%,
+    100% 56%,
+    97% 72%,
+    100% 88%,
+    94% 98%,
+    85% 91%,
+    75% 100%,
+    64% 92%,
+    53% 100%,
+    42% 91%,
+    31% 100%,
+    20% 92%,
+    10% 99%,
+    2% 90%,
+    4% 74%,
+    0 58%,
+    3% 40%,
+    0 26%
+  );
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]
+  body[data-ds-dark-theme]
+  div[class]:has(> span > div > .splat-ui-hero__brand)
+  > span:has(> span + span)
+  > span:first-of-type::before {
+  background: #151722;
+}
+
+/* Splatoon 1 settings dialog: warm poster sheet, deep slate rail, retro dashed
+   inner border, and orange/blue title stripes. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-shortcut-modal="settings"][role="dialog"] {
+  --splat-settings-paper: #faf7ee;
+  --splat-settings-ink: #1a1b1f;
+  --splat-settings-rail: #1c1f29;
+  --splat-settings-light-control: #f3ece0;
+  --splat-settings-light-control-hover: #ebe1cf;
+  --splat-settings-light-scroll: #cfc6b4;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] {
+  --splat-diff-dark-bg: #121520;
+  --splat-sidebar-scrim: rgba(28, 31, 41, 0.42);
+  --splat-sidebar-scrim-dark: rgba(13, 15, 23, 0.44);
+  --splat-switch-off: #e7e1d5;
+  --splat-settings-dark-btn: #262b3d;
+  --splat-settings-dark-btn-hover: #313850;
+  --splat-settings-dark-card: #222637;
+  --splat-settings-dark-card-hover: #2b3146;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-shortcut-modal="settings"][role="dialog"]::before {
+  border: 1.5px dashed rgba(var(--splat-secondary-rgb), 0.36);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-shortcut-modal="settings"][role="dialog"] > div:has(+ nav)::after {
+  background: linear-gradient(to right, var(--splat-lime-solid) 0 36%, transparent 36% 64%, var(--splat-secondary) 64%);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"] {
+  --splat-settings-paper: #1d202e;
+  --splat-settings-ink: #f5f4ec;
+  --splat-settings-rail: #121420;
+  --splat-settings-tab-active: var(--splat-lime);
+  --splat-settings-control: #262b3d;
+  --splat-settings-control-hover: #313850;
+  --splat-settings-control-muted: #222637;
+  --splat-settings-control-border: rgba(214, 217, 232, 0.22);
+  --splat-settings-control-border-hover: rgba(214, 217, 232, 0.42);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s1-side="blue"]) [data-shortcut-modal="settings"][role="dialog"] {
+  --splat-settings-solid-ink: #fffbe7;
+  --splat-settings-light-control: #e8efff;
+  --splat-settings-light-control-hover: #dce7ff;
+  --splat-settings-light-scroll: #b4c2df;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"]::before {
+  border: 1.5px dashed rgba(109, 164, 255, 0.28);
+}
+
+/* Team Blue uses a deep cobalt SVG stripe (`#2558ff`) in settings nav in both
+   light and dark modes, so keep its active label warm white for >= 5:1 contrast. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s1-side="blue"])
+  [data-shortcut-modal="settings"][role="dialog"]
+  > nav
+  button[aria-current="true"],
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s1-side="blue"])
+  [data-shortcut-modal="settings"][role="dialog"]
+  > nav
+  button[aria-current="true"]
+  :where(span, svg) {
+  color: #fffbe7 !important;
+}
+
+/* Splatoon 1 appearance preview card (warm paper day / Splatfest indigo night). */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] .splat-ui-appearance__preview-sheet {
+  background-color: rgba(246, 243, 232, clamp(0, calc(var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) * 2), 0.84));
+  background-image: linear-gradient(
+    rgba(246, 243, 232, clamp(0, calc(var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) * 2), 0.84)),
+    rgba(246, 243, 232, clamp(0, calc(var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) * 2), 0.84))
+  );
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] .splat-ui-appearance__preview {
+  border-color: rgba(214, 217, 232, 0.36);
+  background-color: #121523;
+  background-image:
+    var(--splat-decor-splash-pink, none), var(--splat-decor-corner-left, none), var(--splat-decor-squids-faint, none), var(--splat-s1-night-grid-x, none),
+    var(--splat-s1-night-grid-y, none), linear-gradient(180deg, #1b1f31 0%, #151722 56%, #181a2b 100%);
+  background-position:
+    right -16px top -10px,
+    left -20px bottom -22px,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-size:
+    210px auto,
+    176px auto,
+    220px 220px,
+    auto,
+    auto,
+    auto;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, no-repeat;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] .splat-ui-appearance__preview-sheet {
+  background-color: rgba(21, 23, 34, clamp(0.4, calc(0.5 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.6), 0.86));
+  background-image: linear-gradient(
+    rgba(21, 23, 34, clamp(0.4, calc(0.5 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.6), 0.86)),
+    rgba(21, 23, 34, clamp(0.4, calc(0.5 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.6), 0.86))
+  );
+}
+
+/* Keep Splatoon 1 dark appearance controls and tool cards in the same
+   Splatfest indigo-slate family as the settings shell and night plaza. */
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] .splat-ui-appearance {
+  background: #1a1e2b;
+  border-color: rgba(214, 217, 232, 0.22);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] .splat-ui-appearance__preset:not([aria-pressed="true"]) {
+  border-color: rgba(214, 217, 232, 0.24);
+  background: #24293b;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]
+  body[data-ds-dark-theme]
+  .splat-ui-appearance__preset:not([aria-pressed="true"]):hover:not(:disabled) {
+  border-color: rgba(214, 217, 232, 0.42);
+  background: #2e354d;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] .splat-ui-appearance__custom {
+  border-color: rgba(214, 217, 232, 0.22);
+  background: #1f2435;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] .splat-ui-appearance__reset-card {
+  border-color: rgba(214, 217, 232, 0.22);
+  background: #222738;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-tool] [role="button"][aria-expanded] {
+  background-color: #222637;
+  border-color: rgba(214, 217, 232, 0.24);
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-tool] [role="button"][aria-expanded]:hover {
+  background-color: #2c3248;
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-tool] > div > div + div > div:has(> div + span + div) {
+  border-color: rgba(214, 217, 232, 0.24) !important;
+  background-color: #181b27 !important;
+}
+
+@container (max-width: 520px) {
+  html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div[class]:has(> span > div > .splat-ui-hero__brand) > span:has(> span + span)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Shift the Splatoon 1 title down slightly so Inkopolis Tower's central "01"
+   billboard and orange/blue Turf War gauge stay completely clear above the
+   torn poster scrap. */
+  html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div[class]:has(> span > div > .splat-ui-hero__brand) > span:has(> span + span) {
+    padding-top: clamp(116px, calc(31.5cqw + 12px), 318px);
+  }
+
+  html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div[class]:has(> span > div > .splat-ui-hero__brand) > span:has(> span + span)::after {
+    width: 60px;
+    height: 24px;
+    padding: 0 18px 0 7px;
+    font-size: 11px;
+    background-size:
+      11px 9px,
+      auto;
   }
 }
 

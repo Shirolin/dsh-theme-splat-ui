@@ -1,5 +1,7 @@
 export type Mode = 'light' | 'dark'
 export type InkGreen = 'lime' | 'neon' | 'joycon'
+export type ThemeEdition = 'splatoon2' | 'splatoon1'
+export type Splatoon1Side = 'orange' | 'blue'
 
 interface CodePalette {
   bg: string

@@ -32,6 +32,22 @@ const assetPlaceholders = {
   __SPLAT_BRUSH_LIME__: 'brush-lime.svg',
   __SPLAT_BOOT_SQUID__: 'boot-squid.svg',
   __SPLAT_BOOT_GAUGE__: 'boot-gauge.svg',
+  __SPLAT_S1_ARENA__: 'splatoon1/s1-arena-bands.svg',
+  __SPLAT_S1_SQUIDS_FAINT__: 'splatoon1/s1-squid-pattern-faint.svg',
+  __SPLAT_S1_TONE__: 'splatoon1/s1-paper-tone.svg',
+  __SPLAT_S1_TONE_NIGHT__: 'splatoon1/s1-paper-tone-night.svg',
+  __SPLAT_S1_POUR__: 'splatoon1/s1-ink-pour-blue.svg',
+  __SPLAT_S1_CORNER_LEFT__: 'splatoon1/s1-ink-corner-orange.svg',
+  __SPLAT_S1_DRIP__: 'splatoon1/s1-ink-drip.svg',
+  __SPLAT_S1_STICKER__: 'splatoon1/s1-sticker-tag.svg',
+  __SPLAT_S1_BRAND_SQUID__: 'splatoon1/s1-brand-squid.svg',
+  __SPLAT_S1_SQUID_WATERMARK__: 'splatoon1/s1-squid-watermark.svg',
+  __SPLAT_S1_SIDEBAR_SPLAT__: 'splatoon1/s1-sidebar-splat.svg',
+  __SPLAT_S1_SETTINGS_SELECTED_INK__: 'splatoon1/s1-settings-selected-ink.svg',
+  __SPLAT_S1_BRUSH_PRIMARY__: 'splatoon1/s1-brush-orange.svg',
+  __SPLAT_S1_BRUSH_SECONDARY__: 'splatoon1/s1-brush-blue.svg',
+  __SPLAT_S1_BOOT_SQUID__: 'splatoon1/s1-boot-squid.svg',
+  __SPLAT_S1_BOOT_GAUGE__: 'splatoon1/s1-boot-gauge.svg',
 }
 
 const greenSvgKeys = new Set([
@@ -60,6 +76,39 @@ const greenSvgVariants = {
     [/#147506/gi, '#487d08'],
   ],
 }
+
+const s1BlueSvgKeys = new Set([
+  '__SPLAT_S1_ARENA__',
+  '__SPLAT_S1_POUR__',
+  '__SPLAT_S1_CORNER_LEFT__',
+  '__SPLAT_S1_DRIP__',
+  '__SPLAT_S1_STICKER__',
+  '__SPLAT_S1_BRAND_SQUID__',
+  '__SPLAT_S1_SETTINGS_SELECTED_INK__',
+  '__SPLAT_S1_BRUSH_PRIMARY__',
+  '__SPLAT_S1_BRUSH_SECONDARY__',
+  '__SPLAT_S1_BOOT_SQUID__',
+  '__SPLAT_S1_BOOT_GAUGE__',
+])
+
+const s1BlueSvgReplacements = [
+  [/#ff8414/gi, '__S1_SWAP_ORANGE__'],
+  [/#1e46ff/gi, '__S1_SWAP_BLUE__'],
+  [/#cc5200/gi, '__S1_SWAP_ORANGE_DEEP__'],
+  [/#0c24a8/gi, '__S1_SWAP_BLUE_DEEP__'],
+  [/#ffc98f/gi, '__S1_SWAP_ORANGE_PALE__'],
+  [/#aec8ff/gi, '__S1_SWAP_BLUE_PALE__'],
+  [/#ffd199/gi, '__S1_SWAP_ORANGE_HILITE__'],
+  [/#8fb3ff/gi, '__S1_SWAP_BLUE_HILITE__'],
+  ['__S1_SWAP_ORANGE__', '#2558ff'],
+  ['__S1_SWAP_BLUE__', '#ff8414'],
+  ['__S1_SWAP_ORANGE_DEEP__', '#0c24a8'],
+  ['__S1_SWAP_BLUE_DEEP__', '#cc5200'],
+  ['__S1_SWAP_ORANGE_PALE__', '#aec8ff'],
+  ['__S1_SWAP_BLUE_PALE__', '#ffc98f'],
+  ['__S1_SWAP_ORANGE_HILITE__', '#8fb3ff'],
+  ['__S1_SWAP_BLUE_HILITE__', '#ffd199'],
+]
 
 function recolorSvg(svg, replacements) {
   let result = svg
@@ -93,6 +142,11 @@ async function buildAssetReplacements() {
           const variantSvg = recolorSvg(svg, replacements)
           pairs.push([`${stem}_${variant}__`, `data:image/svg+xml,${encodeURIComponent(variantSvg)}`])
         }
+      }
+      if (s1BlueSvgKeys.has(placeholder)) {
+        const stem = placeholder.slice(0, -2)
+        const blueSvg = recolorSvg(svg, s1BlueSvgReplacements)
+        pairs.push([`${stem}_BLUE__`, `data:image/svg+xml,${encodeURIComponent(blueSvg)}`])
       }
       return pairs
     }),

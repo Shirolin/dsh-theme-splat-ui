@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Night 45-degree retro screen tone + fine spray dots -->
+  <g stroke="#f6f3e8" stroke-width="0.9" opacity="0.068">
+    <path d="M-16 16L16 -16M-16 32L32 -16M-16 48L48 -16M-16 64L64 -16M-16 80L80 -16M-16 96L96 -16M-16 112L112 -16M-16 128L128 -16M-16 144L144 -16M-16 160L160 -16M0 160L160 0M16 160L160 16M32 160L160 32M48 160L160 48M64 160L160 64M80 160L160 80M96 160L160 96M112 160L160 112M128 160L160 128M144 160L160 144"/>
+  </g>
+  <g fill="#f6f3e8" opacity="0.1">
+    <circle cx="11" cy="19" r="0.9"/>
+    <circle cx="37" cy="9" r="0.7"/>
+    <circle cx="62" cy="27" r="1.1"/>
+    <circle cx="94" cy="14" r="0.8"/>
+    <circle cx="129" cy="23" r="0.95"/>
+    <circle cx="151" cy="8" r="0.7"/>
+    <circle cx="23" cy="54" r="1.05"/>
+    <circle cx="51" cy="68" r="0.75"/>
+    <circle cx="83" cy="49" r="0.9"/>
+    <circle cx="117" cy="61" r="1.1"/>
+    <circle cx="143" cy="52" r="0.75"/>
+    <circle cx="14" cy="95" r="0.8"/>
+    <circle cx="44" cy="108" r="1"/>
+    <circle cx="76" cy="91" r="0.7"/>
+    <circle cx="105" cy="103" r="0.95"/>
+    <circle cx="136" cy="94" r="0.8"/>
+    <circle cx="29" cy="136" r="0.9"/>
+    <circle cx="67" cy="147" r="1.05"/>
+    <circle cx="98" cy="132" r="0.75"/>
+    <circle cx="126" cy="149" r="0.9"/>
+    <circle cx="154" cy="134" r="0.8"/>
+  </g>
+</svg>

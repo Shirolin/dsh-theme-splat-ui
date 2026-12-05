@@ -1,21 +1,51 @@
 import type { HeroBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import { useSyncExternalStore } from 'react'
+import type { ThemeEdition } from '../../types.ts'
+import type { AppearanceStore } from '../appearance.ts'
 import cityImage from '../assets/inkopolis-square.png'
+import { HeroSceneSplatoon1 } from './hero-splatoon1.tsx'
 
-interface SquidMarkProps {
+export interface SquidMarkProps {
   size: number
   className?: string
+  appearance?: AppearanceStore
+}
+
+export interface BrandNameProps {
+  appearance?: AppearanceStore
+}
+
+export interface HeroBrandMarkProps extends HeroBrandMarkOwnerProps {
+  appearance?: AppearanceStore
+}
+
+const noopSubscribe = () => () => {}
+
+function readFallbackEdition(): ThemeEdition {
+  if (typeof document !== 'undefined' && document.documentElement.getAttribute('data-splat-edition') === 'splatoon1') {
+    return 'splatoon1'
+  }
+  return 'splatoon2'
+}
+
+function useActiveEdition(appearance?: AppearanceStore): ThemeEdition {
+  const subscribe = appearance ? appearance.subscribe : noopSubscribe
+  const getSnapshot = appearance ? () => appearance.getSnapshot().edition : readFallbackEdition
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
 }
 
 export function SquidMark({ size, className }: SquidMarkProps): React.JSX.Element {
   return <svg aria-hidden="true" className={`splat-ui-brand__mark ${className ?? ''}`.trim()} width={size} height={size} />
 }
 
-export function BrandName(): React.JSX.Element {
+export function BrandName(props: BrandNameProps): React.JSX.Element {
+  const edition = useActiveEdition(props?.appearance)
+  const subtitle = edition === 'splatoon1' ? 'INKOPOLIS · 01' : 'DSH THEME'
   return (
     <span className="splat-ui-brand__name">
       <strong>SPLAT-STREET</strong>
       <small>
-        <span>DSH THEME</span>
+        <span>{subtitle}</span>
         <i className="splat-ui-brand__stripes" aria-hidden="true" />
       </small>
     </span>
@@ -119,10 +149,7 @@ function HeroScene(): React.JSX.Element {
   )
 }
 
-export function HeroBrandMark(_props: HeroBrandMarkOwnerProps): React.JSX.Element {
-  return (
-    <span className="splat-ui-hero__brand">
-      <HeroScene />
-    </span>
-  )
+export function HeroBrandMark({ appearance }: HeroBrandMarkProps): React.JSX.Element {
+  const edition = useActiveEdition(appearance)
+  return <span className="splat-ui-hero__brand">{edition === 'splatoon1' ? <HeroSceneSplatoon1 /> : <HeroScene />}</span>
 }

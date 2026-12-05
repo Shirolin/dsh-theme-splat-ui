@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <!-- Splatoon 1 Wii U chunky 12-segment Special Gauge ring -->
+  <path fill-rule="evenodd" d="M48 0a48 48 0 1 0 0 96 48 48 0 0 0 0-96Zm0 8.5a39.5 39.5 0 1 1 0 79 39.5 39.5 0 0 1 0-79Z" fill="#141412"/>
+  <g fill="#141412">
+    <rect x="45.2" y="6" width="5.6" height="19"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(30 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(60 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(90 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(120 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(150 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(180 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(210 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(240 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(270 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(300 48 48)"/>
+    <rect x="45.2" y="6" width="5.6" height="19" transform="rotate(330 48 48)"/>
+  </g>
+  <!-- Center special medallion: Splatoon 1 Inkstrike missile + target reticle -->
+  <circle cx="48" cy="48" r="25.5" fill="#141412" stroke="#0b0b0a" stroke-width="1.6"/>
+  <circle cx="48" cy="48" r="20.5" stroke="#1e46ff" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <path d="M48 25v6M48 65v6M25 48h6M65 48h6" stroke="#ffe119" stroke-width="2.4" stroke-linecap="square"/>
+  <g transform="translate(48 48) rotate(32)">
+    <!-- Inkstrike exhaust burst -->
+    <path d="M-4.5 11L0 20L4.5 11Z" fill="#ffe119"/>
+    <path d="M-2.6 11L0 16.5L2.6 11Z" fill="#ff8414"/>
+    <!-- Rocket fins -->
+    <path d="M-5.5 3L-11 10.5L-5 10.5Z M5.5 3L11 10.5L5 10.5Z" fill="#ff8414"/>
+    <!-- Rocket fuselage -->
+    <path d="M0 -18C4.5 -13 6 -6 6 2V11H-6V2C-6 -6 -4.5 -13 0 -18Z" fill="#f6f3e8" stroke="#141412" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Nose cone & stripe -->
+    <path d="M0 -18C3 -14.5 4.7 -10.5 5.4 -6H-5.4C-4.7 -10.5 -3 -14.5 0 -18Z" fill="#ff8414"/>
+    <rect x="-5.4" y="-1.5" width="10.8" height="4.2" fill="#1e46ff"/>
+    <circle cx="0" cy="-9" r="1.7" fill="#ffe119"/>
+  </g>
+  <!-- Top-left Wii U GamePad R-stick press badge -->
+  <circle cx="22.5" cy="22.5" r="10.2" fill="#ffe119" stroke="#141412" stroke-width="2.4"/>
+  <path d="M18.8 18.2h4.2c2 0 3.2 1 3.2 2.7 0 1.2-.6 2.1-1.7 2.5l2 3.4h-2.5l-1.7-3h-1.3v3h-2.2v-8.6Zm2.2 1.8v2h1.7c.8 0 1.2-.4 1.2-1s-.4-1-1.2-1H21Z" fill="#141412"/>
+</svg>

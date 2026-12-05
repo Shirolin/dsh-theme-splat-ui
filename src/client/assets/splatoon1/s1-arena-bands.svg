@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <!-- Splatoon 1 chunky Inkling squid silhouette (no octopus) -->
+    <symbol id="s1-squid" viewBox="0 0 256 256">
+      <path fill="currentColor" fill-rule="evenodd" d="M128 24C112 24 94 34 78 52C60 72 44 102 40 124C37 140 46 150 61 151C69 151 73 148 75 153C77 158 72 172 76 184C80 195 92 201 102 197C107 195 109 191 112 193C115 195 113 207 120 212C126 216 136 214 140 207C143 201 141 193 145 192C149 191 152 199 161 200C173 201 183 190 184 176C185 164 179 156 182 152C185 148 193 152 202 150C214 147 220 136 216 121C210 98 195 70 177 51C162 34 144 24 128 24Z M98 224C98 216 105 210 113 211C121 212 125 219 123 227C121 234 113 238 106 236C100 234 98 229 98 224Z M156 208C163 205 172 208 175 215C178 222 174 230 166 232C159 234 152 229 151 222C150 216 152 210 156 208Z M80 116C80 96 96 84 114 87C121 88 125 93 128 93C131 93 135 88 142 87C160 84 176 96 176 116C176 135 161 148 143 146C135 145 131 139 128 139C125 139 121 145 113 146C95 148 80 135 80 116Z M90 116C90 129 100 138 112 137C120 136 124 130 128 130C132 130 136 136 144 137C156 138 166 129 166 116C166 103 156 95 144 96C136 97 132 103 128 103C124 103 120 97 112 96C100 95 90 103 90 116Z M109 105A10 11 0 1 1 109 127A10 11 0 1 1 109 105Z M147 105A10 11 0 1 1 147 127A10 11 0 1 1 147 105Z"/>
+    </symbol>
+    <!-- Wii U GamePad Super Jump tactical crosshair marker -->
+    <symbol id="s1-jump-mark" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="3.6"/>
+      <path d="M32 6v12M32 46v12M6 32h12M46 32h12" stroke="currentColor" stroke-width="3.6" stroke-linecap="square"/>
+      <path d="M32 14l4 6h-8Z" fill="currentColor"/>
+      <circle cx="32" cy="32" r="3.4" fill="currentColor"/>
+    </symbol>
+    <pattern id="s1-tile-paper" width="210" height="210" patternUnits="userSpaceOnUse">
+      <g color="#e4dec9" fill="currentColor">
+        <use href="#s1-squid" x="14" y="12" width="76" height="76" transform="rotate(-11 52 50)"/>
+        <use href="#s1-squid" x="116" y="108" width="68" height="68" transform="rotate(14 150 142)"/>
+        <use href="#s1-jump-mark" x="144" y="20" width="38" height="38" opacity="0.72"/>
+        <use href="#s1-jump-mark" x="28" y="142" width="32" height="32" opacity="0.64"/>
+        <circle cx="110" cy="48" r="3.2" opacity="0.55"/>
+        <circle cx="92" cy="186" r="2.6" opacity="0.5"/>
+      </g>
+    </pattern>
+    <pattern id="s1-tile-white" width="210" height="210" patternUnits="userSpaceOnUse">
+      <g color="#ffffff" fill="currentColor">
+        <use href="#s1-squid" x="14" y="12" width="76" height="76" opacity="0.56" transform="rotate(-11 52 50)"/>
+        <use href="#s1-squid" x="116" y="108" width="68" height="68" opacity="0.5" transform="rotate(14 150 142)"/>
+        <use href="#s1-jump-mark" x="144" y="20" width="38" height="38" opacity="0.62"/>
+        <use href="#s1-jump-mark" x="28" y="142" width="32" height="32" opacity="0.54"/>
+        <circle cx="110" cy="48" r="3.2" opacity="0.45"/>
+        <circle cx="92" cy="186" r="2.6" opacity="0.4"/>
+      </g>
+    </pattern>
+    <!-- Roller-jagged diagonal band silhouettes -->
+    <clipPath id="s1-orange-band">
+      <path d="M0 0H1600V62L1534 74L1546 84L1448 100L1462 110L1354 128L1364 137L1256 155L1270 165L1142 186L1154 195L1032 215L1044 225L916 246L930 256L794 278L806 288L674 309L688 319L556 340L568 349L434 371L448 381L314 402L326 411L190 433L204 443L76 464L88 473L0 488Z"/>
+    </clipPath>
+    <clipPath id="s1-blue-band">
+      <path d="M0 868L114 846L102 836L234 810L220 800L358 773L344 763L482 736L470 726L612 698L598 688L738 661L724 651L866 623L854 613L998 585L984 575L1128 547L1116 537L1264 508L1250 498L1398 469L1386 459L1534 430L1522 420L1600 404V1000H0Z"/>
+    </clipPath>
+  </defs>
+  <rect width="1600" height="1000" fill="#f6f3e8"/>
+  <rect width="1600" height="1000" fill="url(#s1-tile-paper)"/>
+  <path d="M0 0H1600V62L1534 74L1546 84L1448 100L1462 110L1354 128L1364 137L1256 155L1270 165L1142 186L1154 195L1032 215L1044 225L916 246L930 256L794 278L806 288L674 309L688 319L556 340L568 349L434 371L448 381L314 402L326 411L190 433L204 443L76 464L88 473L0 488Z" fill="#ffc98f"/>
+  <rect width="1600" height="1000" fill="url(#s1-tile-white)" clip-path="url(#s1-orange-band)"/>
+  <path d="M0 868L114 846L102 836L234 810L220 800L358 773L344 763L482 736L470 726L612 698L598 688L738 661L724 651L866 623L854 613L998 585L984 575L1128 547L1116 537L1264 508L1250 498L1398 469L1386 459L1534 430L1522 420L1600 404V1000H0Z" fill="#aec8ff"/>
+  <rect width="1600" height="1000" fill="url(#s1-tile-white)" clip-path="url(#s1-blue-band)"/>
+</svg>

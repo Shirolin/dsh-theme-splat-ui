@@ -5,6 +5,7 @@ import { isDshRuntime } from './dsh-runtime.mjs'
 import { prepareDshRuntime } from './prepare-dsh-runtime.mjs'
 
 let heroCityImageDataUri
+let heroPlazaImageDataUri
 
 function getHeroCityImageDataUri() {
   if (!heroCityImageDataUri) {
@@ -12,6 +13,14 @@ function getHeroCityImageDataUri() {
     heroCityImageDataUri = `data:image/png;base64,${readFileSync(file).toString('base64')}`
   }
   return heroCityImageDataUri
+}
+
+function getHeroPlazaImageDataUri() {
+  if (!heroPlazaImageDataUri) {
+    const file = new URL('../src/client/assets/splatoon1/inkopolis-plaza.png', import.meta.url)
+    heroPlazaImageDataUri = `data:image/png;base64,${readFileSync(file).toString('base64')}`
+  }
+  return heroPlazaImageDataUri
 }
 
 /**
@@ -63,8 +72,8 @@ export function formatTokenVars(overrides, mode) {
 }
 
 /** Substitute fixture placeholders with inline `<style>` or external `<link>` tags. */
-export function renderFixturePage(body, { dshCss, themeBaseCss, pluginCss, skinCss, tokens, dark, bodyStyle, tail = '' }) {
-  const rendered = body
+export function renderFixturePage(body, { dshCss, themeBaseCss, pluginCss, skinCss, tokens, dark, bodyStyle, edition, s1Side, tail = '' }) {
+  let rendered = body
     .replaceAll('<!--{{DSH_CSS}}-->', dshCss)
     .replaceAll('<!--{{THEME_BASE_CSS}}-->', themeBaseCss)
     .replaceAll('<!--{{PLUGIN_CSS}}-->', pluginCss)
@@ -73,5 +82,24 @@ export function renderFixturePage(body, { dshCss, themeBaseCss, pluginCss, skinC
     .replaceAll('{{BODY_ATTRIBUTES}}', dark ? ' data-ds-dark-theme=""' : '')
     .replaceAll('{{BODY_STYLE}}', bodyStyle ?? '')
     .replace('</body>', tail ? `${tail}\n</body>` : '</body>')
-  return rendered.includes('{{HERO_CITY_IMAGE}}') ? rendered.replaceAll('{{HERO_CITY_IMAGE}}', getHeroCityImageDataUri()) : rendered
+
+  const htmlAttrs = []
+  if (edition) htmlAttrs.push(`data-splat-edition="${edition}"`)
+  if (s1Side) htmlAttrs.push(`data-splat-s1-side="${s1Side}"`)
+  if (htmlAttrs.length > 0) {
+    rendered = rendered.replace(/<html\b([^>]*)>/i, (_tag, attrs) => {
+      let nextAttrs = attrs
+      if (edition) nextAttrs = nextAttrs.replace(/\s+data-splat-edition=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '')
+      if (s1Side) nextAttrs = nextAttrs.replace(/\s+data-splat-s1-side=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '')
+      return `<html${nextAttrs} ${htmlAttrs.join(' ')}>`
+    })
+  }
+
+  if (rendered.includes('{{HERO_CITY_IMAGE}}')) {
+    rendered = rendered.replaceAll('{{HERO_CITY_IMAGE}}', getHeroCityImageDataUri())
+  }
+  if (rendered.includes('{{HERO_PLAZA_IMAGE}}')) {
+    rendered = rendered.replaceAll('{{HERO_PLAZA_IMAGE}}', getHeroPlazaImageDataUri())
+  }
+  return rendered
 }

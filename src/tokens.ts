@@ -1,5 +1,15 @@
-import type { InkGreen, Mode, Palette, TokenMap, TokenPairs } from './types.ts'
-import { getSplatPalettes, INK_GREEN_ORDER, SPLAT_UI_GREEN_PALETTES, SPLAT_UI_PALETTES } from './palette.ts'
+import {
+  getEditionPalettes,
+  getSplatPalettes,
+  INK_GREEN_ORDER,
+  SPLAT_1_PALETTES,
+  SPLAT_1_SIDE_PALETTES,
+  SPLAT_UI_GREEN_PALETTES,
+  SPLAT_UI_PALETTES,
+  SPLATOON1_SIDE_ORDER,
+  THEME_EDITION_ORDER,
+} from './palette.ts'
+import type { InkGreen, Mode, Palette, Splatoon1Side, ThemeEdition, TokenMap, TokenPairs } from './types.ts'
 
 interface Rgb {
   r: number
@@ -80,6 +90,17 @@ function lift(base: string, foreground: string, amount: number): string {
   return mix(base, foreground, amount)
 }
 
+function legibleStaticBrandOnLight(palette: Palette): string {
+  if (palette.accent === '#d3f510') return '#3c5200'
+  if (palette.accent === '#1edc00' || palette.accent === '#9ae528') return mix(palette.success, '#121212', 0.25)
+  if (contrastRatio(palette.accent, palette.bg) >= 4.5) return palette.accent
+  for (let step = 1; step <= 20; step += 1) {
+    const candidate = mix(palette.accent, '#121212', step / 20)
+    if (contrastRatio(candidate, palette.bg) >= 4.5) return candidate
+  }
+  return '#121212'
+}
+
 export function buildTokens(palette: Palette, mode: Mode): TokenMap {
   const dark = mode === 'dark'
   const code = palette.code
@@ -97,7 +118,7 @@ export function buildTokens(palette: Palette, mode: Mode): TokenMap {
   const primaryButtonHover = palette.primaryButtonHover
   const infoFill = legibleFill(palette.info, bg)
   const tooltipBg = dark ? lift(surface, fg, 0.18) : mix(fg, bg, 0.1)
-  // Lime is bright in both palettes, so button labels are always ink black.
+  // Pick ink black on bright accents (lime/orange) and warm white on deep cobalt.
   const primaryFg = readable(primaryButton, '#fffbe7', '#121212')
 
   return {
@@ -172,7 +193,13 @@ export function buildTokens(palette: Palette, mode: Mode): TokenMap {
     '--dsw-alias-markdown-code-block-banner': lift(code.bg, code.fg, 0.06),
     '--dsw-alias-markdown-code-segment-selected': lift(code.bg, code.fg, 0.11),
     '--dsw-alias-markdown-code-segment-unselected': code.bg,
-    '--dsw-alias-markdown-inline-code': dark ? '#2a2a26' : surfaceAlt === '#f4f7e2' ? '#eef3d5' : mix(surfaceAlt, palette.surfaceDeep, 0.5),
+    '--dsw-alias-markdown-inline-code': dark
+      ? surface === '#232321'
+        ? '#2a2a26'
+        : lift(surface, fg, 0.06)
+      : surfaceAlt === '#f4f7e2'
+        ? '#eef3d5'
+        : mix(surfaceAlt, palette.surfaceDeep, 0.5),
     '--dsw-alias-markdown-citation': lift(surface, fg, 0.07),
     '--dsw-alias-markdown-placeholder': lift(bg, fg, 0.04),
     '--dsw-alias-markdown-tag': lift(surface, fg, 0.05),
@@ -201,7 +228,7 @@ export function buildTokens(palette: Palette, mode: Mode): TokenMap {
     '--dsw-specific-bubble-highlight': mix(palette.bubble, accent, 0.3),
     '--dsw-specific-input-major': surface,
     '--dsw-specific-login-input': lift(bg, fg, 0.03),
-    '--dsw-specific-menu': dark ? '#282826' : surface,
+    '--dsw-specific-menu': dark ? (surface === '#232321' ? '#282826' : palette.overlay) : surface,
     '--dsw-specific-selector': lift(surface, fg, 0.05),
     '--dsw-specific-sidebar-fill': palette.sidebar,
     '--dsw-specific-sidebar-nav-item-hover': palette.sidebarHover,
@@ -210,7 +237,7 @@ export function buildTokens(palette: Palette, mode: Mode): TokenMap {
     '--dsw-specific-tip': lift(surface, fg, 0.05),
 
     // A small set of current DSH consumers reads raw ramp slots directly.
-    '--dsw-static-deepseek-500': dark ? accent : accent === '#d3f510' ? '#3c5200' : mix(palette.success, '#121212', 0.25),
+    '--dsw-static-deepseek-500': dark ? accent : legibleStaticBrandOnLight(palette),
     '--dsw-static-deepseek-200': mix(accent, bg, 0.6),
     '--dsw-static-blue-500': accentText,
     '--dsw-static-blue-450': accentHover,
@@ -246,9 +273,7 @@ export function buildTokens(palette: Palette, mode: Mode): TokenMap {
   }
 }
 
-/** Build the exact payload accepted by ctx.theme.overrideTokens(). */
-export function buildTokenOverrides(green: InkGreen = 'joycon'): TokenPairs {
-  const palettes = getSplatPalettes(green)
+function pairTokens(palettes: { readonly light: Palette; readonly dark: Palette }): TokenPairs {
   const light = buildTokens(palettes.light, 'light')
   const dark = buildTokens(palettes.dark, 'dark')
   const names = new Set([...Object.keys(light), ...Object.keys(dark)])
@@ -267,5 +292,25 @@ export function buildTokenOverrides(green: InkGreen = 'joycon'): TokenPairs {
   return pairs
 }
 
-export { getSplatPalettes, INK_GREEN_ORDER, SPLAT_UI_GREEN_PALETTES, SPLAT_UI_PALETTES }
-export type { InkGreen }
+/** Build the exact payload accepted by ctx.theme.overrideTokens(). */
+export function buildTokenOverrides(green: InkGreen = 'joycon'): TokenPairs {
+  return pairTokens(getSplatPalettes(green))
+}
+
+/** Build light/dark token overrides for any theme edition and accent variant. */
+export function buildEditionTokenOverrides(edition: ThemeEdition = 'splatoon2', options?: { green?: InkGreen; s1Side?: Splatoon1Side }): TokenPairs {
+  return pairTokens(getEditionPalettes(edition, options))
+}
+
+export type { InkGreen, Splatoon1Side, ThemeEdition }
+export {
+  getEditionPalettes,
+  getSplatPalettes,
+  INK_GREEN_ORDER,
+  SPLAT_1_PALETTES,
+  SPLAT_1_SIDE_PALETTES,
+  SPLAT_UI_GREEN_PALETTES,
+  SPLAT_UI_PALETTES,
+  SPLATOON1_SIDE_ORDER,
+  THEME_EDITION_ORDER,
+}

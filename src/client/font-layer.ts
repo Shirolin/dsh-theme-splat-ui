@@ -1,14 +1,13 @@
-import { buildTokenOverrides, type InkGreen } from '../tokens.ts'
+import { buildEditionTokenOverrides, type InkGreen, type Splatoon1Side, type ThemeEdition } from '../tokens.ts'
 import type { TokenPairs } from '../types.ts'
 import type { AppearanceFontLayer } from './appearance.ts'
 import type { ThemeRuntimeLike } from './context.ts'
 
 /**
- * The interface-font override lives in its own Token layer instead of a CSS
- * `!important` rule on `--dsw-font-family`: the value is static, so the
- * ThemeRuntime is the correct owner. The layer is registered after the palette
- * layer and removed when the user goes back to the bundled face, leaving every
- * other token untouched.
+ * The interface-font and non-default edition/accent overrides live in their own
+ * Token layer instead of CSS `!important` rules: these values are static, so
+ * the ThemeRuntime is the correct owner. The layer is registered after the base
+ * palette layer and removed when every axis returns to the shipped default.
  */
 export const FONT_LAYER_SOURCE = 'dsh-theme-splat-ui:appearance'
 
@@ -27,10 +26,13 @@ const SYSTEM_FONT_PAIR = {
 export function createFontLayer(theme: ThemeRuntimeLike | undefined): AppearanceFontLayer {
   let disposeLayer: (() => void) | undefined
   let fontEnabled = false
+  let currentEdition: ThemeEdition = 'splatoon2'
   let currentGreen: InkGreen = 'joycon'
+  let currentS1Side: Splatoon1Side = 'orange'
 
   const syncLayer = (): boolean => {
-    if (!fontEnabled && currentGreen === 'joycon') {
+    const needsPaletteOverride = currentEdition !== 'splatoon2' || currentGreen !== 'joycon'
+    if (!fontEnabled && !needsPaletteOverride) {
       if (disposeLayer === undefined) return true
       disposeLayer()
       disposeLayer = undefined
@@ -38,7 +40,7 @@ export function createFontLayer(theme: ThemeRuntimeLike | undefined): Appearance
     }
     if (theme === undefined || typeof theme.overrideTokens !== 'function') return false
 
-    const payload: TokenPairs = currentGreen === 'joycon' ? {} : { ...buildTokenOverrides(currentGreen) }
+    const payload: TokenPairs = needsPaletteOverride ? { ...buildEditionTokenOverrides(currentEdition, { green: currentGreen, s1Side: currentS1Side }) } : {}
     if (fontEnabled) {
       payload['--dsw-font-family'] = SYSTEM_FONT_PAIR
     }
@@ -66,6 +68,19 @@ export function createFontLayer(theme: ThemeRuntimeLike | undefined): Appearance
       fontEnabled = previous
       return false
     },
+    setTheme(next) {
+      const prevEdition = currentEdition
+      const prevGreen = currentGreen
+      const prevS1Side = currentS1Side
+      currentEdition = next.edition
+      currentGreen = next.green
+      currentS1Side = next.s1Side
+      if (syncLayer()) return true
+      currentEdition = prevEdition
+      currentGreen = prevGreen
+      currentS1Side = prevS1Side
+      return false
+    },
     setGreen(green) {
       const previous = currentGreen
       currentGreen = green
@@ -77,7 +92,9 @@ export function createFontLayer(theme: ThemeRuntimeLike | undefined): Appearance
       disposeLayer?.()
       disposeLayer = undefined
       fontEnabled = false
+      currentEdition = 'splatoon2'
       currentGreen = 'joycon'
+      currentS1Side = 'orange'
     },
   }
 }

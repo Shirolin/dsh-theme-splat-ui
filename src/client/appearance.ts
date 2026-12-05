@@ -1,4 +1,4 @@
-import type { InkGreen } from '../types.ts'
+import type { InkGreen, Splatoon1Side, ThemeEdition } from '../types.ts'
 
 /**
  * Canvas appearance preferences for the SPLAT-STREET skin.
@@ -27,16 +27,26 @@ export type DiffSyntax = 'neon' | 'native'
  */
 export type InterfaceFont = 'theme' | 'system'
 
+export interface AppearanceThemeOverride {
+  edition: ThemeEdition
+  green: InkGreen
+  s1Side: Splatoon1Side
+}
+
 /** The place where a font override layer is registered, kept apart from the palette. */
 export interface AppearanceFontLayer {
   /** Register or remove the system-font token layer. Returns whether the desired state is active. */
   set(enabled: boolean): boolean
+  /** Apply or clear the token overrides for a non-default edition or accent variant. */
+  setTheme?(next: AppearanceThemeOverride): boolean
   /** Apply or clear the token overrides for a non-default ink green preset. */
   setGreen?(green: InkGreen): boolean
   dispose(): void
 }
 
-interface AppearanceState {
+export interface AppearanceState {
+  edition: ThemeEdition
+  s1Side: Splatoon1Side
   preset: AppearancePreset
   veil: number
   diffSyntax: DiffSyntax
@@ -46,7 +56,7 @@ interface AppearanceState {
   green: InkGreen
 }
 
-export type { InkGreen }
+export type { InkGreen, Splatoon1Side, ThemeEdition }
 
 export interface AppearanceStore {
   getSnapshot(): AppearanceState
@@ -71,6 +81,8 @@ export const APPEARANCE_INK_PRESETS = {
 } as const
 
 export const APPEARANCE_DEFAULTS = {
+  edition: 'splatoon2',
+  s1Side: 'orange',
   preset: 'balanced',
   veil: APPEARANCE_PRESETS.balanced,
   diffSyntax: 'neon',
@@ -118,6 +130,8 @@ export function inkToVeil(ink: number): number {
 }
 
 const DEFAULT_STATE: AppearanceState = {
+  edition: APPEARANCE_DEFAULTS.edition,
+  s1Side: APPEARANCE_DEFAULTS.s1Side,
   preset: APPEARANCE_DEFAULTS.preset,
   veil: APPEARANCE_DEFAULTS.veil,
   diffSyntax: APPEARANCE_DEFAULTS.diffSyntax,
@@ -135,6 +149,8 @@ const STORAGE_KEY = 'dsh-theme-splat-ui:appearance'
  * an HMR cycle can never leak a stale appearance onto the page.
  */
 const ROOT_ATTRIBUTES = [
+  'data-splat-edition',
+  'data-splat-s1-side',
   'data-splat-appearance',
   'data-splat-diff-syntax',
   'data-splat-decor',
@@ -161,8 +177,18 @@ function isInkGreen(value: unknown): value is InkGreen {
   return value === 'lime' || value === 'neon' || value === 'joycon'
 }
 
+function isThemeEdition(value: unknown): value is ThemeEdition {
+  return value === 'splatoon2' || value === 'splatoon1'
+}
+
+function isSplatoon1Side(value: unknown): value is Splatoon1Side {
+  return value === 'orange' || value === 'blue'
+}
+
 function normalizeAppearance(input: unknown): AppearanceState {
   const raw = input !== null && typeof input === 'object' ? (input as Partial<AppearanceState>) : {}
+  const edition = isThemeEdition(raw.edition) ? raw.edition : APPEARANCE_DEFAULTS.edition
+  const s1Side = isSplatoon1Side(raw.s1Side) ? raw.s1Side : APPEARANCE_DEFAULTS.s1Side
   const preset = isPreset(raw.preset) ? raw.preset : APPEARANCE_DEFAULTS.preset
   const fallback = preset === 'custom' ? APPEARANCE_DEFAULTS.veil : APPEARANCE_PRESETS[preset]
   const rawVeil = typeof raw.veil === 'number' && Number.isFinite(raw.veil) ? raw.veil : fallback
@@ -172,7 +198,7 @@ function normalizeAppearance(input: unknown): AppearanceState {
   const grain = typeof raw.grain === 'boolean' ? raw.grain : APPEARANCE_DEFAULTS.grain
   const font = isInterfaceFont(raw.font) ? raw.font : APPEARANCE_DEFAULTS.font
   const green = isInkGreen(raw.green) ? raw.green : APPEARANCE_DEFAULTS.green
-  return { preset, veil: Math.round(veil * 1000) / 1000, diffSyntax, decor, grain, font, green }
+  return { edition, s1Side, preset, veil: Math.round(veil * 1000) / 1000, diffSyntax, decor, grain, font, green }
 }
 
 function readStorage(): StorageLike | undefined {
@@ -203,6 +229,8 @@ function writeAppearance(state: AppearanceState, target: StorageLike | undefined
 
 function paintAppearance(state: AppearanceState, root: HTMLElement): void {
   root.style.setProperty('--splat-canvas-veil', String(state.veil))
+  root.setAttribute('data-splat-edition', state.edition)
+  root.setAttribute('data-splat-s1-side', state.s1Side)
   root.setAttribute('data-splat-appearance', state.preset)
   root.setAttribute('data-splat-diff-syntax', state.diffSyntax)
   root.setAttribute('data-splat-decor', state.decor ? 'on' : 'off')
@@ -237,14 +265,23 @@ export function createAppearanceStore(root: HTMLElement, fontLayer?: AppearanceF
   let active = true
   let current = readAppearance()
 
-  // A saved system-font or green preference is only valid while its token layer
-  // can be installed; a missing ThemeRuntime falls back to the shipped default
-  // instead of leaving the UI claiming an override the page is not using.
+  // A saved system-font, edition, or accent preference is only valid while its
+  // token layer can be installed; a missing ThemeRuntime falls back to the
+  // shipped default instead of leaving the UI claiming an override the page is
+  // not using.
   if (current.font === 'system' && !fontLayer?.set(true)) {
     current = { ...current, font: 'theme' }
     writeAppearance(current)
   }
-  if (current.green !== 'joycon' && fontLayer?.setGreen !== undefined && !fontLayer.setGreen(current.green)) {
+  if (fontLayer?.setTheme !== undefined) {
+    if (
+      (current.edition !== 'splatoon2' || current.green !== 'joycon' || current.s1Side !== 'orange') &&
+      !fontLayer.setTheme({ edition: current.edition, green: current.green, s1Side: current.s1Side })
+    ) {
+      current = { ...current, edition: 'splatoon2', green: 'joycon' }
+      writeAppearance(current)
+    }
+  } else if (current.green !== 'joycon' && fontLayer?.setGreen !== undefined && !fontLayer.setGreen(current.green)) {
     current = { ...current, green: 'joycon' }
     writeAppearance(current)
   }
@@ -270,13 +307,22 @@ export function createAppearanceStore(root: HTMLElement, fontLayer?: AppearanceF
         fontLayer?.set(false)
       }
     }
-    if (candidate.green !== current.green) {
-      if (candidate.green !== 'joycon') {
-        if (fontLayer?.setGreen !== undefined && fontLayer.setGreen(candidate.green) !== true) {
-          candidate.green = 'joycon'
+    const themeChanged = candidate.edition !== current.edition || candidate.green !== current.green || candidate.s1Side !== current.s1Side
+    if (themeChanged) {
+      if (fontLayer?.setTheme !== undefined) {
+        if (fontLayer.setTheme({ edition: candidate.edition, green: candidate.green, s1Side: candidate.s1Side }) !== true) {
+          candidate.edition = current.edition
+          candidate.green = current.green
+          candidate.s1Side = current.s1Side
         }
-      } else {
-        fontLayer?.setGreen?.('joycon')
+      } else if (candidate.green !== current.green) {
+        if (candidate.green !== 'joycon') {
+          if (fontLayer?.setGreen !== undefined && fontLayer.setGreen(candidate.green) !== true) {
+            candidate.green = 'joycon'
+          }
+        } else {
+          fontLayer?.setGreen?.('joycon')
+        }
       }
     }
     current = candidate

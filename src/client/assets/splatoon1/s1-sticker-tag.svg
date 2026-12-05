@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+  <!-- Street hazard tape ribbon (black & Inkopolis lemon-yellow) -->
+  <g transform="rotate(-11 190 112)">
+    <path d="M18 88H342L334 99L340 109L332 120H20L27 109L21 99Z" fill="#141412"/>
+    <g fill="#ffe119">
+      <path d="M36 92h22l-12 24H24Z"/>
+      <path d="M78 92h22l-12 24H66Z"/>
+      <path d="M120 92h22l-12 24h-22Z"/>
+      <path d="M162 92h22l-12 24h-22Z"/>
+      <path d="M204 92h22l-12 24h-22Z"/>
+      <path d="M246 92h22l-12 24h-22Z"/>
+      <path d="M288 92h22l-12 24h-22Z"/>
+    </g>
+  </g>
+  <!-- Roller paint streaks behind the sticker card -->
+  <path d="M34 196L314 134L324 146L308 153L326 158L304 170L48 224L32 214L44 206Z" fill="#ff8414"/>
+  <path d="M62 214L330 162L338 172L318 180L330 186L76 234L58 225Z" fill="#1e46ff"/>
+  <!-- Die-cut Turf War 01 sticker card -->
+  <g transform="rotate(-14 184 166)">
+    <rect x="48" y="132" width="246" height="82" rx="6" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+    <rect x="48" y="132" width="246" height="82" rx="6" fill="#f6f3e8" stroke="#141412" stroke-width="4"/>
+    <!-- Top header bar: TURF WAR // 01 -->
+    <rect x="54" y="138" width="166" height="24" fill="#141412"/>
+    <text x="64" y="155" fill="#ffe119" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="13.5" letter-spacing="1.2">TURF WAR // 01</text>
+    <!-- Orange vs Blue turf battle meter -->
+    <rect x="54" y="168" width="96" height="16" fill="#ff8414" stroke="#141412" stroke-width="2.4"/>
+    <rect x="150" y="168" width="70" height="16" fill="#1e46ff" stroke="#141412" stroke-width="2.4"/>
+    <path d="M144 164l12 24" stroke="#141412" stroke-width="3.2"/>
+    <!-- Retro registration ticks & barcode blocks -->
+    <g fill="#141412">
+      <rect x="54" y="191" width="12" height="14"/>
+      <rect x="70" y="191" width="4" height="14"/>
+      <rect x="78" y="191" width="8" height="14"/>
+      <rect x="90" y="191" width="3" height="14"/>
+      <rect x="97" y="191" width="14" height="14"/>
+      <rect x="115" y="191" width="4" height="14"/>
+      <rect x="123" y="191" width="9" height="14"/>
+      <rect x="136" y="191" width="5" height="14"/>
+      <rect x="146" y="194" width="74" height="8"/>
+    </g>
+    <!-- Chunky Splatoon 1 Inkling squid stamp on right -->
+    <g transform="translate(218 130) scale(0.32)">
+      <path d="M128 24C112 24 94 34 78 52C60 72 44 102 40 124C37 140 46 150 61 151C69 151 73 148 75 153C77 158 72 172 76 184C80 195 92 201 102 197C107 195 109 191 112 193C115 195 113 207 120 212C126 216 136 214 140 207C143 201 141 193 145 192C149 191 152 199 161 200C173 201 183 190 184 176C185 164 179 156 182 152C185 148 193 152 202 150C214 147 220 136 216 121C210 98 195 70 177 51C162 34 144 24 128 24Z" fill="#ffffff" stroke="#ffffff" stroke-width="26" stroke-linejoin="round"/>
+      <path d="M128 24C112 24 94 34 78 52C60 72 44 102 40 124C37 140 46 150 61 151C69 151 73 148 75 153C77 158 72 172 76 184C80 195 92 201 102 197C107 195 109 191 112 193C115 195 113 207 120 212C126 216 136 214 140 207C143 201 141 193 145 192C149 191 152 199 161 200C173 201 183 190 184 176C185 164 179 156 182 152C185 148 193 152 202 150C214 147 220 136 216 121C210 98 195 70 177 51C162 34 144 24 128 24Z" fill="#ff8414" stroke="#141412" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M82 116C82 97 97 86 113 89C120 90 124 96 128 96C132 96 136 90 143 89C159 86 174 97 174 116C174 134 160 145 143 143C136 142 132 135 128 135C124 135 120 142 113 143C96 145 82 134 82 116Z" fill="#fffef9" stroke="#141412" stroke-width="10" stroke-linejoin="round"/>
+      <ellipse cx="109" cy="116" rx="10" ry="12.5" fill="#141412"/>
+      <ellipse cx="147" cy="116" rx="10" ry="12.5" fill="#141412"/>
+      <circle cx="105" cy="111" r="3.6" fill="#ffffff"/>
+      <circle cx="143" cy="111" r="3.6" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

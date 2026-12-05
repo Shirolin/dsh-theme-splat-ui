@@ -1,4 +1,4 @@
-import type { InkGreen, Palette } from './types.ts'
+import type { InkGreen, Palette, Splatoon1Side, ThemeEdition } from './types.ts'
 
 /**
  * Splatoon-inspired ink palette translated to DSH semantic surfaces.
@@ -169,4 +169,133 @@ export function getSplatPalettes(green: InkGreen = 'joycon'): { readonly light: 
   return SPLAT_UI_GREEN_PALETTES[green]
 }
 
-export type { InkGreen }
+export const THEME_EDITION_ORDER: readonly ThemeEdition[] = ['splatoon2', 'splatoon1']
+export const SPLATOON1_SIDE_ORDER: readonly Splatoon1Side[] = ['orange', 'blue']
+
+/**
+ * Splatoon 1 (Inkopolis Plaza) palette: warm poster paper paired with vibrant
+ * orange ink and cobalt blue accents, plus a Splatfest deep-indigo night theme.
+ */
+export const SPLAT_1_LIGHT: Palette = {
+  bg: '#f6f3e8',
+  surface: '#ffffff',
+  surfaceAlt: '#fff0df',
+  surfaceDeep: '#ffe0be',
+  overlay: '#ffffff',
+  fg: '#141412',
+  body: '#262520',
+  muted: '#5e5a50',
+  caption: '#6d685c',
+  faint: '#9e9788',
+  border: '#161614',
+  accent: '#ff8414',
+  accentText: '#1638d8',
+  accentHover: '#ff9b3d',
+  primaryButton: '#ff8414',
+  primaryButtonHover: '#ff9b3d',
+  info: '#1638d8',
+  error: '#d62038',
+  success: '#1c7c32',
+  warn: '#9a5800',
+  sidebar: '#1c1f29',
+  sidebarHover: '#272b38',
+  sidebarActive: '#ff8414',
+  bubble: '#ffedd9',
+  code: {
+    bg: '#0e111a',
+    fg: '#f3f4fa',
+    comment: '#858ca3',
+    keyword: '#ff8a2b',
+    string: '#58b4ff',
+    constant: '#ffe14d',
+    function: '#3de8c5',
+    parameter: '#ff6ea8',
+    punctuation: '#c7cde0',
+    link: '#58b4ff',
+  },
+}
+
+export const SPLAT_1_DARK: Palette = {
+  bg: '#151722',
+  surface: '#1d202e',
+  surfaceAlt: '#25293b',
+  surfaceDeep: '#0f111a',
+  overlay: '#25293b',
+  fg: '#f5f4ec',
+  body: '#e3e4ed',
+  muted: '#a9adc2',
+  caption: '#8f94ab',
+  faint: '#676c82',
+  border: '#d6d9e8',
+  accent: '#ff9a38',
+  accentText: '#6da4ff',
+  accentHover: '#ffb15e',
+  primaryButton: '#ff8414',
+  primaryButtonHover: '#ff9b3d',
+  info: '#6da4ff',
+  error: '#ff6378',
+  success: '#4cd97b',
+  warn: '#ffd447',
+  sidebar: '#0d0f17',
+  sidebarHover: '#181c29',
+  sidebarActive: '#ff8414',
+  bubble: '#2c2016',
+  code: {
+    bg: '#090b12',
+    fg: '#f5f6fc',
+    comment: '#7a8199',
+    keyword: '#ff9b47',
+    string: '#6bc0ff',
+    constant: '#ffe666',
+    function: '#52f0d0',
+    parameter: '#ff85b7',
+    punctuation: '#cfd5e8',
+    link: '#6bc0ff',
+  },
+}
+
+export const SPLAT_1_PALETTES = {
+  light: SPLAT_1_LIGHT,
+  dark: SPLAT_1_DARK,
+} as const
+
+export const SPLAT_1_SIDE_PALETTES: Record<Splatoon1Side, { readonly light: Palette; readonly dark: Palette }> = {
+  orange: SPLAT_1_PALETTES,
+  blue: {
+    light: {
+      ...SPLAT_1_LIGHT,
+      surfaceAlt: '#e8efff',
+      surfaceDeep: '#d4e2ff',
+      accent: '#2558ff',
+      accentText: '#b84b00',
+      accentHover: '#4470ff',
+      primaryButton: '#2558ff',
+      primaryButtonHover: '#4470ff',
+      sidebarActive: '#2558ff',
+      bubble: '#e3ecff',
+    },
+    dark: {
+      ...SPLAT_1_DARK,
+      accent: '#5c8aff',
+      accentText: '#ff9a38',
+      accentHover: '#7da2ff',
+      primaryButton: '#2558ff',
+      primaryButtonHover: '#4470ff',
+      sidebarActive: '#2558ff',
+      bubble: '#17223d',
+    },
+  },
+}
+
+/** Return the light/dark palette pair for a given theme edition and variant. */
+export function getEditionPalettes(
+  edition: ThemeEdition = 'splatoon2',
+  options?: { green?: InkGreen; s1Side?: Splatoon1Side },
+): { readonly light: Palette; readonly dark: Palette } {
+  if (edition === 'splatoon1') {
+    return SPLAT_1_SIDE_PALETTES[options?.s1Side ?? 'orange']
+  }
+  return getSplatPalettes(options?.green ?? 'joycon')
+}
+
+export type { InkGreen, Splatoon1Side, ThemeEdition }

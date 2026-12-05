@@ -1,7 +1,17 @@
 // Reviewed SPLAT-STREET seams. Required markers probe the locked UI packages.
 // Optional desktop/newer-client seams degrade by selector mismatch.
 export const PLUGIN_ROOT_ATTRIBUTE = 'dsh-splat-ui-skin'
-export const PLUGIN_OWNED_DATA_ATTRIBUTES = ['splat-appearance', 'splat-diff-syntax', 'splat-decor', 'splat-grain', 'splat-font', 'splat-green', 'splat-build']
+export const PLUGIN_OWNED_DATA_ATTRIBUTES = [
+  'splat-edition',
+  'splat-s1-side',
+  'splat-appearance',
+  'splat-diff-syntax',
+  'splat-decor',
+  'splat-grain',
+  'splat-font',
+  'splat-green',
+  'splat-build',
+]
 const source = (shortName, marker, file = 'lib/client.js') => ({
   kind: 'dsh-source',
   package: `@deepseek-ai/dsh-client-ui-${shortName}`,

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="40" viewBox="0 0 720 40" preserveAspectRatio="none">
+  <defs>
+    <mask id="s1-brush-dry">
+      <rect width="720" height="40" fill="#ffffff"/>
+      <g fill="#000000">
+        <path d="M58 24c16-2 32-3 46-2-10 3-26 4-48 4Z"/>
+        <path d="M214 11c18-2 36-3 52-1-12 2-32 3-54 2Z"/>
+        <path d="M396 27c20-2 42-3 60-2-14 3-36 4-62 4Z"/>
+        <path d="M572 13c16-2 30-3 44-1-10 2-26 3-46 2Z"/>
+      </g>
+    </mask>
+  </defs>
+  <!-- Splatoon 1 fluid street-roller horizontal stroke (orange) -->
+  <g fill="#ff8414" mask="url(#s1-brush-dry)">
+    <path d="M8 22c14-6 34-9 56-11 46-4 94-4 142-5 58-2 116-3 174-3 64 0 128-1 192-1 44 0 88-1 128 2 10 1 16 4 14 8-2 5-12 7-20 8 10 2 16 6 12 10-5 5-20 4-34 5-56 3-112 2-168 3-72 1-144 0-216 1-62 1-124 0-186 1-28 0-56 1-82-3-10-1-15-5-11-9 3-3 12-4 20-5-10-1-24 2-21-1Z"/>
+    <ellipse cx="14" cy="11" rx="6" ry="2.2" transform="rotate(-12 14 11)"/>
+    <ellipse cx="704" cy="34" rx="7" ry="2.4" transform="rotate(-8 704 34)"/>
+    <circle cx="9" cy="35" r="2.2"/>
+    <circle cx="712" cy="7" r="2.4"/>
+  </g>
+</svg>

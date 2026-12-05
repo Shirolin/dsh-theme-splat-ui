@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="320" viewBox="-64 0 384 320">
+  <defs>
+    <!-- 45-degree skate-zine diagonal hatch fading out from left -->
+    <pattern id="s1-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#ffffff" stroke-width="2.2" opacity="0.22"/>
+    </pattern>
+    <radialGradient id="s1-wm-fade" gradientUnits="userSpaceOnUse" cx="-46" cy="176" r="142">
+      <stop offset="0.1" stop-color="#ffffff"/>
+      <stop offset="0.65" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="s1-hatch-mask" maskUnits="userSpaceOnUse" x="-64" y="54" width="160" height="220">
+      <rect x="-64" y="54" width="160" height="220" fill="url(#s1-wm-fade)"/>
+    </mask>
+    <symbol id="s1-wm-squid" viewBox="0 0 256 256">
+      <path fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" d="M128 24C112 24 94 34 78 52C60 72 44 102 40 124C37 140 46 150 61 151C69 151 73 148 75 153C77 158 72 172 76 184C80 195 92 201 102 197C107 195 109 191 112 193C115 195 113 207 120 212C126 216 136 214 140 207C143 201 141 193 145 192C149 191 152 199 161 200C173 201 183 190 184 176C185 164 179 156 182 152C185 148 193 152 202 150C214 147 220 136 216 121C210 98 195 70 177 51C162 34 144 24 128 24Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round" d="M84 116C84 99 98 89 113 91C120 92 124 97 128 97C132 97 136 92 143 91C158 89 172 99 172 116C172 132 159 143 143 141C136 140 132 134 128 134C124 134 120 140 113 141C97 143 84 132 84 116Z"/>
+      <ellipse cx="109" cy="116" rx="9" ry="11" fill="currentColor"/>
+      <ellipse cx="147" cy="116" rx="9" ry="11" fill="currentColor"/>
+      <circle cx="110" cy="224" r="9.5" fill="none" stroke="currentColor" stroke-width="7.5"/>
+      <circle cx="164" cy="220" r="8.5" fill="none" stroke="currentColor" stroke-width="7.5"/>
+    </symbol>
+  </defs>
+  <rect x="-64" y="54" width="160" height="220" fill="url(#s1-hatch)" mask="url(#s1-hatch-mask)"/>
+  <!-- Spray-paint concentric target ring watermark -->
+  <g stroke="#ffffff" fill="none" opacity="0.095">
+    <circle cx="152" cy="164" r="118" stroke-width="4" stroke-dasharray="22 10 8 10"/>
+    <circle cx="152" cy="164" r="92" stroke-width="2" stroke-dasharray="10 8"/>
+    <path d="M152 26v24M152 278v24M14 164h24M266 164h24" stroke-width="3"/>
+  </g>
+  <!-- Tilted chunky Splatoon 1 Inkling squid watermark -->
+  <use href="#s1-wm-squid" x="28" y="30" width="248" height="248" transform="rotate(-18 152 154)" color="#ffffff" opacity="0.115"/>
+</svg>

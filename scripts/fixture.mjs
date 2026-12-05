@@ -164,6 +164,7 @@ for (const variant of config.variants) {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
         timeout: 60000,
+        maxBuffer: 16 * 1024 * 1024,
       })
       const meta = new JSDOM(dom).window.document.querySelector('meta[name="dsh-fixture-result"]')
       if (meta === null) throw new Error(`${name}/${variant.id}: assertion result is missing`)

@@ -12,6 +12,8 @@ test('owned skin CSS resolves every asset and keeps accessibility fallbacks', as
   assert.match(css, /\[aria-current="page"\]/)
   assert.match(css, /\[data-splat-green=["']?neon["']?\]/)
   assert.match(css, /\[data-splat-green=["']?lime["']?\]/)
+  assert.match(css, /\[data-splat-edition=["']?splatoon1["']?\]/)
+  assert.match(css, /\[data-splat-s1-side=["']?blue["']?\]/)
   assert.doesNotMatch(css, /__SPLAT_[A-Z0-9_]+__/)
 })
 

@@ -1,12 +1,12 @@
 # SPLAT-STREET 设计映射
 
-斯普拉遁 2 的视觉语言：近黑侧栏、官方绿/奶油/洋红三色条纹画布、官方绿与洋红泼溅、黑色粗描边、网点纸面、硬边偏移阴影，以及昼夜两套「战场」配色。
+支持多世代主题样式的 Splatoon 街头视觉皮肤：默认提供 **斯普拉遁 2（潮色广场）** 的近黑侧栏、官方绿/奶油/洋红三色条纹画布与圆润网点纸面，同时内置 **斯普拉遁 1（尚兴广场，2015）** 的活力橙 × 电光钴蓝、90 年代滑板杂志斜网线与滚筒干刷质感，两套样式均提供昼夜两套「战场」配色。
 
-## 三层架构
+## 三层架构与多样式扩展
 
-1. **ThemeRuntime Token** — `src/tokens.ts` 把色板映射到 DSH 的 `--dsw-*` 与 `--shiki-*`：背景、表面、边框、文字、状态色、按钮、链接、侧栏、阴影、代码块。明暗由 DSH 自身解析，插件只提供 `{ light, dark }` 对。
-2. **自有 Skin CSS** — `src/client/skin.css` 负责画布、网点、墨点、侧栏、品牌区、Hero、Composer、对话框、代码块与外观面板。根属性与 `<style>` 由 `src/client/install.ts` 成对安装和清理。
-3. **公开 Slot** — 保留 DSH 原生 Sidebar / Conversation 的行为，只注入 `sidebar.brand.mark`、`sidebar.brand.name`、`conversation.hero.brand.mark` 与 `settings.plugins.tab`。
+1. **ThemeRuntime Token** — `src/tokens.ts` 把色板映射到 DSH 的 `--dsw-*` 与 `--shiki-*`：背景、表面、边框、文字、状态色、按钮、链接、侧栏、阴影、代码块。明暗由 DSH 自身解析，插件提供 `{ light, dark }` 对；`buildEditionTokenOverrides(edition, { green, s1Side })` 在用户切换到非默认世代、主墨色或阵营时，由 `dsh-theme-splat-ui:appearance` 层统一覆写。
+2. **自有 Skin CSS** — `src/client/skin.css` 负责画布、网点、墨点、侧栏、品牌区、Hero、Composer、对话框、代码块与外观面板。根属性（`data-dsh-splat-ui-skin`、`data-splat-edition`、`data-splat-s1-side` 等）与 `<style>` 由 `src/client/install.ts` 及 `src/client/appearance.ts` 成对安装与还原；所有世代覆写位于 `[data-splat-decor="off"]` 与 `[data-splat-grain="off"]` 之前（蓝方主场使用 `:where()` 保持同等优先级），保证装饰/网点开关在各世代均有效。
+3. **公开 Slot** — 保留 DSH 原生 Sidebar / Conversation 的行为，只注入 `sidebar.brand.mark`、`sidebar.brand.name`、`conversation.hero.brand.mark` 与 `settings.plugins.tab`。`registerBrandSlots(slots, installedSkin)` 将 `appearance` 状态透传给品牌与 Hero 组件，使侧栏副标与广场场景随 `edition` 实时切换。
 
 ## Light 色板（日间涂地，默认官方绿 Joy-Con）
 
@@ -75,7 +75,20 @@ Dark 不是 Light 的反相，而是同一套霓虹墨色换到夜间广场：
 ### 启动页与外观面板
 
 - **启动页**：与工作区同一张三色条纹画布（泼溅、网点、鱿鱼纹）+ 白贴纸卡 + 鱿鱼徽章；进度环直接读取 `--dsh-boot-arc`，仅在 `[data-dsh-boot-spinner]` 存在时启用。
-- **外观面板**：`settings.plugins.tab` 自有页面，提供「纸白 20% / 均衡 50% / 涂地 100%」三档、`0%–100%` 画布墨度滑杆、三档主墨色（默认官方绿 `#1edc00` / 荧光绿 `#9ae528` / 黄绿 `#d3f510`）、diff 语法（霓虹/中性）、装饰/网纹/字体开关、重置与关于链接。预览小卡复用全宽三色条纹画布、泼溅与网点。
+- **外观面板**：`settings.plugins.tab` 自有页面，提供「主题样式」（斯普拉遁 2 · 潮色广场 / 斯普拉遁 1 · 尚兴广场）、「纸白 20% / 均衡 50% / 涂地 100%」三档、`0%–100%` 画布墨度滑杆、随样式动态切换的主墨色/对战阵营选择（2 代三档绿；1 代橙方/蓝方主场）、diff 语法（霓虹/中性）、装饰/网纹/字体开关、重置与关于链接。预览小卡实时跟随当前世代与画布浓度。
+
+## 斯普拉遁 1（尚兴广场）8 维设计规范
+
+当 `data-splat-edition="splatoon1"` 激活时，皮肤切换到 Wii U 初代尚兴广场（Inkopolis Plaza, 2015）视觉语言，与 2 代拉开鲜明的世代质感差异，并支持通过 `data-splat-s1-side="orange" | "blue"` 即时切换橙方/蓝方主场：
+
+1. **色板与阵营对调**：日间以暖海报纸 `#f6f3e8` 托底，默认橙方主场采用活力橙 `#ff8414`（主色，墨黑字 `#121212`）× 电光钴蓝 `#1e46ff`（副色、深钴蓝链接 `#1638d8`）与尚兴塔柠黄 `#ffe119`；夜间切为深靛蓝祭典夜空 `#151722` + `#1d202e` 卡片与 `#0d0f17` 侧栏。蓝方主场将电光钴蓝 `#2558ff`（日间配暖白字 `#fffbe7`，对比度 ≥ 5.1:1；夜间亮天蓝 `#5c8aff` 配黑字）与活力橙 `#ff8414` 无损对调。
+2. **画布与网点**：日间采用浅纸橙 `#ffc98f` / 暖海报纸 `#f6f3e8` / 浅纸蓝 `#aec8ff` 斜切条纹与滚筒锯齿分界，叠初代纯 Inkling 鱿鱼（不含章鱼）、GamePad 超级跳十字标与 45° 斜网线复古纸纹；夜间叠加极淡 Wii U GamePad 战术坐标虚线网格（受 `data-splat-grain="off"` 控制关闭）。
+3. **Hero 尚兴广场**：`HeroSceneSplatoon1` 嵌入尚兴广场 3:1 黑白粗漫画线稿（尚兴塔、塔顶巨型电鳗、Booyah Base 与鱿鱼姐妹演播室），塔底中央广告屏叠加复古 `01` 橙蓝涂地占比条（Turf Bar），左上角为带双色封边的撕裂黑胶带 `INKOPOLIS PLAZA`，左右以滚筒干刷飞溅、45° 斜纹补丁与超级跳准星围合；标题背板具更粗犷的手撕海报锯齿感，右侧速度块改为斜切黑框 `GO!!` 超级跳贴纸。所有色彩走 CSS 变量，蓝方主场同步换色。
+4. **侧栏与品牌头**：日间暗蓝灰 `#1c1f29`、夜间 `#0d0f17`；品牌方块底板为暗蓝灰 `#272b3a`，承载粗黑描边初代鱿鱼与 `INKOPOLIS · 01` 副标，双斜杠为左主色右副色双色条；底部危险条纹升级为橙黑蓝交错斜纹；选中行右侧拖尾换为滚筒干刷锯齿 mask。
+5. **顶栏与标签页**：深蓝灰标题栏配日间暖杏橙 `#f5dfc2` / 夜间深靛蓝 `#1a2138` 标签栏（蓝方为冰蓝 / 暖褐），选中标签深靛底配亮主色字，保持高可读性。
+6. **Composer 与交互控件**：圆角收紧至 `20px`，配更扎实的 `5px 7px 0` 硬偏移黑阴影与复古内虚线装饰；右上角滴墨替换为粗糙喷漆飞溅与黑色锯齿斜贴胶带。
+7. **设置弹窗与外观面板**：设置页采用暖海报纸 `#faf7ee` 与暗蓝灰导航条 `#1c1f29`，内衬细框改为复古虚线，标题旁双斜杠左主色右副色，导航选中条采用右端滚筒干刷锯齿 SVG；外观面板支持样式卡片选择与橙/蓝阵营即时对调。
+8. **启动页**：顶部徽章为初代鱿鱼章，进度环换为 12 格 Wii U 粗刻度大招环 + 超级龙卷风（Inkstrike）准星剪影，印字切换为 `INKOPOLIS / 2015` 与 `INKOPOLIS PLAZA / TURF WAR 01`。
 
 ## 动效与无障碍
 

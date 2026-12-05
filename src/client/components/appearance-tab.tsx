@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { INK_GREEN_ORDER } from '../../palette.ts'
+import { type CSSProperties, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { INK_GREEN_ORDER, SPLATOON1_SIDE_ORDER, THEME_EDITION_ORDER } from '../../palette.ts'
+import type { Splatoon1Side, ThemeEdition } from '../../types.ts'
 import {
   APPEARANCE_DEFAULTS,
   APPEARANCE_INK_PRESETS,
   APPEARANCE_PRESETS,
-  inkToVeil,
-  veilToInk,
   type AppearancePreset,
   type AppearanceStore,
   type InkGreen,
+  inkToVeil,
+  veilToInk,
 } from '../appearance.ts'
-import { getClientMessages, resolveFallbackLocale, type ClientLocaleStore } from '../i18n.ts'
+import { type ClientLocaleStore, getClientMessages, resolveFallbackLocale } from '../i18n.ts'
 import { BUILD_LABEL } from '../install.ts'
 
 type NamedPreset = Exclude<AppearancePreset, 'custom'>
@@ -21,6 +22,16 @@ const GREEN_SWATCHES: Record<InkGreen, string> = {
   lime: '#d3f510',
   neon: '#9ae528',
   joycon: '#1edc00',
+}
+
+const EDITION_SWATCHES: Record<ThemeEdition, readonly [primary: string, secondary: string]> = {
+  splatoon2: ['#1edc00', '#ff2d8a'],
+  splatoon1: ['#ff8414', '#1e46ff'],
+}
+
+const S1_SIDE_SWATCHES: Record<Splatoon1Side, readonly [primary: string, secondary: string]> = {
+  orange: ['#ff8414', '#1e46ff'],
+  blue: ['#2558ff', '#ff8414'],
 }
 
 const noopSubscribe = () => () => {}
@@ -123,22 +134,53 @@ export function AppearanceTab({ appearance, locale }: AppearanceTabProps): React
     reset()
   }
 
+  const isSplatoon1 = state.edition === 'splatoon1'
+
   return (
     <section className="splat-ui-appearance" style={panelStyle}>
       <h3>{copy.heading}</h3>
       <p>{copy.subtitle}</p>
 
       {/* Settings itself is an opaque paper card, so the canvas behind it is hidden
-          while this tab is open. This swatch mirrors the real canvas (lime/cream/
-          pink bands, pink pour, halftone and squid watermarks) so the slider shows
-          its effect instantly. */}
+          while this tab is open. This swatch mirrors the real canvas (arena bands,
+          corner pour, halftone and squid watermarks) so edition & slider changes
+          reflect immediately. */}
       <div className="splat-ui-appearance__preview" role="img" aria-label={copy.previewAriaLabel(draftInk)}>
         <div className="splat-ui-appearance__preview-sheet">
           <strong>SPLAT-STREET</strong>
-          <span>{copy.previewTagline}</span>
+          <span>{isSplatoon1 ? copy.previewTaglineS1 : copy.previewTagline}</span>
         </div>
-        <small className="splat-ui-appearance__preview-tag">{copy.previewBadge}</small>
+        <small className="splat-ui-appearance__preview-tag">{isSplatoon1 ? copy.previewBadgeS1 : copy.previewBadge}</small>
       </div>
+
+      <fieldset className="splat-ui-appearance__edition" aria-label={copy.editionAriaLabel}>
+        <span className="splat-ui-appearance__edition-title">{copy.editionTitle}</span>
+        <p className="splat-ui-appearance__edition-hint">{copy.editionHint}</p>
+        <fieldset className="splat-ui-appearance__edition-options" aria-label={copy.editionOptionsAriaLabel}>
+          {THEME_EDITION_ORDER.map((edition) => {
+            const option = copy.editionOptions[edition]
+            const [primarySwatch, secondarySwatch] = EDITION_SWATCHES[edition]
+            return (
+              <button
+                key={edition}
+                type="button"
+                className="splat-ui-appearance__preset splat-ui-appearance__edition-card"
+                aria-pressed={state.edition === edition}
+                onClick={() => set({ edition })}
+              >
+                <span className="splat-ui-appearance__edition-head">
+                  <span className="splat-ui-appearance__swatch-pair" aria-hidden="true">
+                    <i className="splat-ui-appearance__swatch" style={{ background: primarySwatch }} />
+                    <i className="splat-ui-appearance__swatch" style={{ background: secondarySwatch }} />
+                  </span>
+                  {option.label}
+                </span>
+                <small>{option.hint}</small>
+              </button>
+            )
+          })}
+        </fieldset>
+      </fieldset>
 
       <fieldset className="splat-ui-appearance__presets" aria-label={copy.presetsAriaLabel}>
         {PRESET_ORDER.map((preset) => (
@@ -178,24 +220,55 @@ export function AppearanceTab({ appearance, locale }: AppearanceTabProps): React
         <span className="splat-ui-appearance__custom-hint">{copy.sliderHint}</span>
       </div>
 
-      <fieldset className="splat-ui-appearance__green" aria-label={copy.greenAriaLabel}>
-        <span className="splat-ui-appearance__green-title">{copy.greenTitle}</span>
-        <p className="splat-ui-appearance__green-hint">{copy.greenHint}</p>
-        <fieldset className="splat-ui-appearance__green-options" aria-label={copy.greenOptionsAriaLabel}>
-          {INK_GREEN_ORDER.map((green) => {
-            const option = copy.greenOptions[green]
-            return (
-              <button key={green} type="button" className="splat-ui-appearance__preset" aria-pressed={state.green === green} onClick={() => set({ green })}>
-                <span className="splat-ui-appearance__green-head">
-                  <i className="splat-ui-appearance__swatch" style={{ background: GREEN_SWATCHES[green] }} aria-hidden="true" />
-                  {option.label}
-                </span>
-                <small>{option.hint}</small>
-              </button>
-            )
-          })}
+      {isSplatoon1 ? (
+        <fieldset className="splat-ui-appearance__green" aria-label={copy.s1SideAriaLabel}>
+          <span className="splat-ui-appearance__green-title">{copy.s1SideTitle}</span>
+          <p className="splat-ui-appearance__green-hint">{copy.s1SideHint}</p>
+          <fieldset className="splat-ui-appearance__edition-options" aria-label={copy.s1SideOptionsAriaLabel}>
+            {SPLATOON1_SIDE_ORDER.map((side) => {
+              const option = copy.s1SideOptions[side]
+              const [primarySwatch, secondarySwatch] = S1_SIDE_SWATCHES[side]
+              return (
+                <button
+                  key={side}
+                  type="button"
+                  className="splat-ui-appearance__preset splat-ui-appearance__edition-card"
+                  aria-pressed={state.s1Side === side}
+                  onClick={() => set({ s1Side: side })}
+                >
+                  <span className="splat-ui-appearance__edition-head">
+                    <span className="splat-ui-appearance__swatch-pair" aria-hidden="true">
+                      <i className="splat-ui-appearance__swatch" style={{ background: primarySwatch }} />
+                      <i className="splat-ui-appearance__swatch" style={{ background: secondarySwatch }} />
+                    </span>
+                    {option.label}
+                  </span>
+                  <small>{option.hint}</small>
+                </button>
+              )
+            })}
+          </fieldset>
         </fieldset>
-      </fieldset>
+      ) : (
+        <fieldset className="splat-ui-appearance__green" aria-label={copy.greenAriaLabel}>
+          <span className="splat-ui-appearance__green-title">{copy.greenTitle}</span>
+          <p className="splat-ui-appearance__green-hint">{copy.greenHint}</p>
+          <fieldset className="splat-ui-appearance__green-options" aria-label={copy.greenOptionsAriaLabel}>
+            {INK_GREEN_ORDER.map((green) => {
+              const option = copy.greenOptions[green]
+              return (
+                <button key={green} type="button" className="splat-ui-appearance__preset" aria-pressed={state.green === green} onClick={() => set({ green })}>
+                  <span className="splat-ui-appearance__green-head">
+                    <i className="splat-ui-appearance__swatch" style={{ background: GREEN_SWATCHES[green] }} aria-hidden="true" />
+                    {option.label}
+                  </span>
+                  <small>{option.hint}</small>
+                </button>
+              )
+            })}
+          </fieldset>
+        </fieldset>
+      )}
 
       <fieldset className="splat-ui-appearance__diff" aria-label={copy.diffAriaLabel}>
         <span className="splat-ui-appearance__diff-title">{copy.diffTitle}</span>
