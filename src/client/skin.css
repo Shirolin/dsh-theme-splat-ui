@@ -392,7 +392,7 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-t
   --splat-focus: #ff9a38;
   --splat-paper-tone: url("__SPLAT_S1_TONE_NIGHT__");
   --splat-boot-tone: url("__SPLAT_S1_TONE_NIGHT__");
-  --dsw-alias-bg-base: rgba(21, 23, 34, clamp(0.4, calc(0.5 + (var(--splat-canvas-veil, 0.12) - 0.12) * 0.6), 0.86)) !important;
+  --dsw-alias-bg-base: rgba(21, 23, 34, clamp(0.2, calc(0.26 + (var(--splat-canvas-veil, 0.12) - 0.12) * 0.72), 0.84)) !important;
   --splat-sidebar-fill: rgba(13, 15, 23, 0.98);
   --dsw-specific-sidebar-fill: var(--splat-sidebar-fill) !important;
   --splat-canvas-image:
@@ -425,9 +425,9 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s
   --splat-diff-string: #b84b00;
   --splat-header-tabs-light: #d7e3ff;
   --splat-header-tab-ink-light: #12204a;
-  --splat-header-tabs-dark: #291e18;
-  --splat-header-tab-ink-dark: #ffd7b0;
-  --splat-header-border-dark: #543826;
+  --splat-header-tabs-dark: #182038;
+  --splat-header-tab-ink-dark: #d4e2ff;
+  --splat-header-border-dark: #2d3f70;
   --splat-boot-ring-light: #bfd2ff;
   --splat-slider-track: #d5e2ff;
   --splat-shadow-input: #adc2f5;
@@ -3030,8 +3030,10 @@ html[data-dsh-splat-ui-skin] .splat-ui-hero__billboard-text {
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-hero__billboard-text--s1 {
-  font-size: 21px;
-  letter-spacing: 0.08em;
+  font-size: 27px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.04em;
 }
 
 html[data-dsh-splat-ui-skin] .splat-ui-hero__speed {
@@ -5385,51 +5387,41 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div:has(> div > but
   background: repeating-linear-gradient(135deg, var(--splat-lime-solid) 0 10px, #121212 10px 16px, var(--splat-secondary) 16px 26px, #121212 26px 32px);
 }
 
-/* Splatoon 1 composer: tighter 20px corners, punchier 5px 7px ink shadow, and
-   a subtle retro dashed inner keyline. */
+/* Splatoon 1 composer: tighter 20px corners, crisp double-frame ink border, and
+   punchier 5px 7px street shadow. */
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-composer-card] {
-  --splat-composer-rule: rgba(20, 20, 18, 0.8);
+  --splat-composer-rule: rgba(20, 20, 18, 0.78);
   box-shadow:
     inset 0 0 0 4px var(--splat-paper),
-    inset 0 0 0 6px var(--splat-composer-rule),
+    inset 0 0 0 5.5px var(--splat-composer-rule),
     5px 7px 0 var(--splat-composer-shadow),
     0 14px 24px rgba(18, 18, 18, 0.14) !important;
-}
-
-html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-composer-card]:not(:focus-within) {
-  outline: 1.5px dashed rgba(20, 20, 18, 0.32);
-  outline-offset: -9px;
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-composer-card]:focus-within {
   box-shadow:
     inset 0 0 0 4px var(--splat-paper),
-    inset 0 0 0 6px var(--splat-composer-rule),
+    inset 0 0 0 5.5px var(--splat-composer-rule),
     0 0 0 3px var(--splat-lime),
     5px 7px 0 var(--splat-composer-shadow),
     0 14px 24px rgba(18, 18, 18, 0.14) !important;
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-composer-card] {
-  --splat-composer-rule: rgba(214, 217, 232, 0.32);
+  --splat-composer-rule: rgba(214, 217, 232, 0.22);
   background-color: #1d202e !important;
-  border-color: rgba(214, 217, 232, 0.24) !important;
+  border-color: rgba(214, 217, 232, 0.26) !important;
   box-shadow:
     inset 0 0 0 4px #1d202e,
-    inset 0 0 0 6px var(--splat-composer-rule),
+    inset 0 0 0 5.5px var(--splat-composer-rule),
     5px 7px 0 #05060a,
     0 14px 28px rgba(0, 0, 0, 0.5) !important;
-}
-
-html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-composer-card]:not(:focus-within) {
-  outline: 1.5px dashed rgba(214, 217, 232, 0.24);
-  outline-offset: -9px;
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-composer-card]:focus-within {
   box-shadow:
     inset 0 0 0 4px #1d202e,
-    inset 0 0 0 6px var(--splat-composer-rule),
+    inset 0 0 0 5.5px var(--splat-composer-rule),
     0 0 0 3px var(--splat-lime),
     5px 7px 0 #05060a,
     0 14px 24px rgba(0, 0, 0, 0.5) !important;
@@ -5457,13 +5449,16 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-t
 
 /* Shift the Splatoon 1 title down slightly so Inkopolis Tower's central "01"
    billboard and orange/blue Turf War gauge stay completely clear above the
-   torn poster scrap. */
+   torn poster scrap, while tightening the brush-to-subtitle rhythm. */
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div[class]:has(> span > div > .splat-ui-hero__brand) > span:has(> span + span) {
+  gap: 24px;
   padding-top: clamp(116px, calc(31.5cqw + 12px), 318px);
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] div[class]:has(> span > div > .splat-ui-hero__brand) > span:has(> span + span)::after {
   content: "GO!!";
+  left: calc(100% + 6px);
+  bottom: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
@@ -5504,39 +5499,42 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]
   > span:first-of-type::before {
   background: #f6f3e8;
   clip-path: polygon(
-    0 18%,
-    3% 6%,
-    9% 12%,
-    14% 2%,
-    22% 9%,
-    30% 0,
-    39% 8%,
-    49% 1%,
-    59% 8%,
-    69% 0,
-    79% 9%,
-    89% 2%,
-    97% 10%,
-    100% 24%,
-    97% 39%,
-    100% 56%,
-    97% 72%,
-    100% 88%,
-    94% 98%,
-    85% 91%,
-    75% 100%,
-    64% 92%,
-    53% 100%,
-    42% 91%,
-    31% 100%,
-    20% 92%,
-    10% 99%,
-    2% 90%,
-    4% 74%,
-    0 58%,
-    3% 40%,
-    0 26%
+    0 16%,
+    2% 7%,
+    9% 9%,
+    17% 2%,
+    27% 6%,
+    38% 1%,
+    51% 5%,
+    63% 0,
+    76% 5%,
+    88% 2%,
+    98% 6%,
+    99% 20%,
+    100% 36%,
+    98% 52%,
+    100% 69%,
+    98% 84%,
+    97% 95%,
+    85% 92%,
+    73% 98%,
+    58% 94%,
+    43% 99%,
+    27% 93%,
+    12% 97%,
+    2% 92%,
+    1% 88%,
+    2% 72%,
+    0 56%,
+    2% 38%
   );
+}
+
+html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]
+  div[class]:has(> span > div > .splat-ui-hero__brand)
+  > span:has(> span + span)
+  > span:first-of-type::after {
+  background-image: var(--splat-brush-lime), var(--splat-brush-pink);
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]
@@ -5570,7 +5568,7 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] {
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-shortcut-modal="settings"][role="dialog"]::before {
-  border: 1.5px dashed rgba(var(--splat-secondary-rgb), 0.36);
+  border: 1.5px dashed rgba(20, 20, 18, 0.14);
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-shortcut-modal="settings"][role="dialog"] > div:has(+ nav)::after {
@@ -5597,7 +5595,7 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] [data-shortcut-modal="settings"][role="dialog"]::before {
-  border: 1.5px dashed rgba(109, 164, 255, 0.28);
+  border: 1.5px dashed rgba(214, 217, 232, 0.16);
 }
 
 /* Team Blue uses a deep cobalt SVG stripe (`#2558ff`) in settings nav in both
@@ -5647,10 +5645,10 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-t
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] body[data-ds-dark-theme] .splat-ui-appearance__preview-sheet {
-  background-color: rgba(21, 23, 34, clamp(0.4, calc(0.5 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.6), 0.86));
+  background-color: rgba(21, 23, 34, clamp(0.2, calc(0.26 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.72), 0.84));
   background-image: linear-gradient(
-    rgba(21, 23, 34, clamp(0.4, calc(0.5 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.6), 0.86)),
-    rgba(21, 23, 34, clamp(0.4, calc(0.5 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.6), 0.86))
+    rgba(21, 23, 34, clamp(0.2, calc(0.26 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.72), 0.84)),
+    rgba(21, 23, 34, clamp(0.2, calc(0.26 + (var(--splat-appearance-draft, var(--splat-canvas-veil, 0.12)) - 0.12) * 0.72), 0.84))
   );
 }
 
