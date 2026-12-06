@@ -88,7 +88,21 @@
           <output id="veil-output" for="veil-slider">50%</output>
         </div>
 
-        <div class="ctrl-group" title="切换全局主墨色（官方绿 / 荧光绿 / 黄绿）" data-i18n-attr="title:showcase.greenGroupTitle">
+        <div class="ctrl-group" id="ctrl-edition-group" title="切换斯普拉遁世代主题（斯普拉遁 2 绿粉 / 斯普拉遁 1 橙蓝）" data-i18n-attr="title:showcase.editionGroupTitle">
+          <span class="ctrl-label" data-i18n="showcase.editionLabel">主题样式</span>
+          <div class="preset-group" role="group" aria-label="主题样式预设" data-i18n-attr="aria-label:showcase.editionPresetsAria">
+            <button type="button" class="pill-btn is-active" data-edition-preset="splatoon2" aria-pressed="true">
+              <span class="ink-swatch" style="background: linear-gradient(135deg, #1edc00 0 50%, #ff2d8a 50%)" aria-hidden="true"></span>
+              <span data-i18n="showcase.editionS2">斯普拉遁 2</span>
+            </button>
+            <button type="button" class="pill-btn" data-edition-preset="splatoon1" aria-pressed="false">
+              <span class="ink-swatch" style="background: linear-gradient(135deg, #ff8414 0 50%, #1e46ff 50%)" aria-hidden="true"></span>
+              <span data-i18n="showcase.editionS1">斯普拉遁 1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl-group" id="ctrl-green-group" title="切换全局主墨色（官方绿 / 荧光绿 / 黄绿）" data-i18n-attr="title:showcase.greenGroupTitle">
           <span class="ctrl-label" data-i18n="showcase.greenLabel">主墨色</span>
           <div class="preset-group" role="group" aria-label="主墨色预设" data-i18n-attr="aria-label:showcase.greenPresetsAria">
             <button type="button" class="pill-btn is-active" data-green-preset="joycon" aria-pressed="true">
@@ -102,6 +116,20 @@
             <button type="button" class="pill-btn" data-green-preset="lime" aria-pressed="false">
               <span class="ink-swatch" style="background: #d3f510" aria-hidden="true"></span>
               <span data-i18n="showcase.greenLime">黄绿</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl-group" id="ctrl-s1-side-group" hidden title="切换斯普拉遁 1 主场墨色（橙方主场 / 蓝方主场）" data-i18n-attr="title:showcase.s1SideGroupTitle">
+          <span class="ctrl-label" data-i18n="showcase.s1SideLabel">对战阵营</span>
+          <div class="preset-group" role="group" aria-label="对战阵营预设" data-i18n-attr="aria-label:showcase.s1SidePresetsAria">
+            <button type="button" class="pill-btn is-active" data-s1-side-preset="orange" aria-pressed="true">
+              <span class="ink-swatch" style="background: #ff8414" aria-hidden="true"></span>
+              <span data-i18n="showcase.s1SideOrange">橙方</span>
+            </button>
+            <button type="button" class="pill-btn" data-s1-side-preset="blue" aria-pressed="false">
+              <span class="ink-swatch" style="background: #2558ff" aria-hidden="true"></span>
+              <span data-i18n="showcase.s1SideBlue">蓝方</span>
             </button>
           </div>
         </div>

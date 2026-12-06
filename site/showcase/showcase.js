@@ -25,6 +25,8 @@
     dirty: new Set(),
     ink: 50,
     appearance: {
+      edition: 'splatoon2',
+      s1Side: 'orange',
       veil: 0.12,
       decor: 'on',
       grain: 'on',
@@ -65,7 +67,11 @@
   const resetBtn = document.getElementById('reset-btn')
   const modeButtons = [...document.querySelectorAll('[data-mode]')]
   const inkPresets = [...document.querySelectorAll('[data-ink-preset]')]
+  const editionPresets = [...document.querySelectorAll('[data-edition-preset]')]
   const greenPresets = [...document.querySelectorAll('[data-green-preset]')]
+  const s1SidePresets = [...document.querySelectorAll('[data-s1-side-preset]')]
+  const greenGroup = document.getElementById('ctrl-green-group')
+  const s1SideGroup = document.getElementById('ctrl-s1-side-group')
 
   function currentPatch() {
     if (state.dirty.size === 0) return null
@@ -215,6 +221,22 @@
       btn.classList.toggle('is-active', active)
       btn.setAttribute('aria-pressed', String(active))
     }
+  }
+
+  function updateEditionControls() {
+    const isS1 = state.appearance.edition === 'splatoon1'
+    for (const btn of editionPresets) {
+      const active = state.appearance.edition === btn.dataset.editionPreset
+      btn.classList.toggle('is-active', active)
+      btn.setAttribute('aria-pressed', String(active))
+    }
+    for (const btn of s1SidePresets) {
+      const active = state.appearance.s1Side === btn.dataset.s1SidePreset
+      btn.classList.toggle('is-active', active)
+      btn.setAttribute('aria-pressed', String(active))
+    }
+    if (greenGroup) greenGroup.hidden = isS1
+    if (s1SideGroup) s1SideGroup.hidden = !isS1
   }
 
   function syncLocalizedManifest() {
@@ -385,6 +407,17 @@
     })
   }
 
+  for (const btn of editionPresets) {
+    btn.addEventListener('click', () => {
+      const edition = btn.dataset.editionPreset
+      if (!edition || edition === state.appearance.edition) return
+      state.appearance.edition = edition
+      state.dirty.add('edition')
+      updateEditionControls()
+      broadcastAppearance()
+    })
+  }
+
   for (const btn of greenPresets) {
     btn.addEventListener('click', () => {
       const green = btn.dataset.greenPreset
@@ -392,6 +425,17 @@
       state.appearance.green = green
       state.dirty.add('green')
       updateGreenButtons()
+      broadcastAppearance()
+    })
+  }
+
+  for (const btn of s1SidePresets) {
+    btn.addEventListener('click', () => {
+      const s1Side = btn.dataset.s1SidePreset
+      if (!s1Side || s1Side === state.appearance.s1Side) return
+      state.appearance.s1Side = s1Side
+      state.dirty.add('s1Side')
+      updateEditionControls()
       broadcastAppearance()
     })
   }
@@ -433,6 +477,8 @@
   resetBtn.addEventListener('click', () => {
     state.dirty.clear()
     state.ink = 50
+    state.appearance.edition = 'splatoon2'
+    state.appearance.s1Side = 'orange'
     state.appearance.veil = 0.12
     state.appearance.decor = 'on'
     state.appearance.grain = 'on'
@@ -447,6 +493,7 @@
     toggleFont.checked = false
     updatePresetButtons()
     updateGreenButtons()
+    updateEditionControls()
     broadcastAppearance(true)
   })
 

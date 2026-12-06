@@ -442,6 +442,32 @@ button {
   line-height: 1.7;
 }
 
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.crumbs nav {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+.crumbs button {
+  border: 0;
+  background: none;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.crumbs .crumb-sep {
+  opacity: 0.45;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: stretch;
@@ -498,32 +524,6 @@ body[data-ds-dark-theme] .theme-toggle button + button {
 body[data-ds-dark-theme] .theme-toggle button[aria-pressed="true"] {
   background: var(--splat-lime);
   color: #121212;
-}
-
-.crumbs {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.crumbs nav {
-  display: flex;
-  align-items: center;
-  min-height: 30px;
-}
-
-.crumbs button {
-  border: 0;
-  background: none;
-  padding: 0 6px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.crumbs .crumb-sep {
-  opacity: 0.45;
 }
 
 .hero-zone {
@@ -653,16 +653,16 @@ body[data-ds-dark-theme] .meta-pill--quiet {
   pointer-events: none;
 }
 
-.composer-input:not(:empty) + .composer-placeholder {
-  display: none;
-}
-
 body[data-ds-dark-theme] .composer-input {
   color: #e8e8df;
 }
 
 body[data-ds-dark-theme] .composer-placeholder {
   color: #a6a69c;
+}
+
+.composer-input:not(:empty) + .composer-placeholder {
+  display: none;
 }
 
 .composer-toolbar {
@@ -689,6 +689,26 @@ body[data-ds-dark-theme] .composer-placeholder {
   margin-left: auto;
 }
 
+.tool-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool-button svg {
+  width: 16px;
+  height: 16px;
+}
+
 .tool-button > span {
   min-width: 0;
 }
@@ -713,26 +733,6 @@ body[data-ds-dark-theme] .composer-placeholder {
 
 .model-picker .tool-button {
   max-width: min(360px, 45cqw);
-}
-
-.tool-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.tool-button svg {
-  width: 16px;
-  height: 16px;
 }
 
 .icon-button {

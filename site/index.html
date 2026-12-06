@@ -158,6 +158,23 @@
 
         <div class="density">
           <div class="density__head">
+            <span data-i18n="landing.showcase.editionLabel">主题样式</span>
+            <output id="edition-value">Splatoon 2</output>
+          </div>
+          <div class="ink-presets" role="group" aria-label="主题样式预设" data-i18n-attr="aria-label:landing.showcase.editionAria">
+            <button type="button" class="ink-preset is-active" data-edition-preset="splatoon2" aria-pressed="true">
+              <span class="ink-swatch" style="background:linear-gradient(135deg,#1edc00 0 50%,#ff2d8a 50%)" aria-hidden="true"></span>
+              <span data-i18n="landing.showcase.editionS2">斯普拉遁 2</span>
+            </button>
+            <button type="button" class="ink-preset" data-edition-preset="splatoon1" aria-pressed="false">
+              <span class="ink-swatch" style="background:linear-gradient(135deg,#ff8414 0 50%,#1e46ff 50%)" aria-hidden="true"></span>
+              <span data-i18n="landing.showcase.editionS1">斯普拉遁 1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="density" id="landing-green-panel">
+          <div class="density__head">
             <span data-i18n="landing.showcase.greenLabel">主墨色</span>
             <output id="green-value">#1EDC00</output>
           </div>
@@ -173,6 +190,23 @@
             <button type="button" class="ink-preset" data-green-preset="lime" aria-pressed="false">
               <span class="ink-swatch" style="background:#d3f510" aria-hidden="true"></span>
               <span data-i18n="landing.showcase.greenLime">黄绿</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="density" id="landing-s1-side-panel" hidden>
+          <div class="density__head">
+            <span data-i18n="landing.showcase.s1SideLabel">对战阵营</span>
+            <output id="s1-side-value">#FF8414</output>
+          </div>
+          <div class="ink-presets" role="group" aria-label="对战阵营预设" data-i18n-attr="aria-label:landing.showcase.s1SideAria">
+            <button type="button" class="ink-preset is-active" data-s1-side-preset="orange" aria-pressed="true">
+              <span class="ink-swatch" style="background:#ff8414" aria-hidden="true"></span>
+              <span data-i18n="landing.showcase.s1SideOrange">橙方</span>
+            </button>
+            <button type="button" class="ink-preset" data-s1-side-preset="blue" aria-pressed="false">
+              <span class="ink-swatch" style="background:#2558ff" aria-hidden="true"></span>
+              <span data-i18n="landing.showcase.s1SideBlue">蓝方</span>
             </button>
           </div>
         </div>

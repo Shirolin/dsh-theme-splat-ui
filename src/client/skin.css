@@ -449,16 +449,17 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s
 }
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"]:where([data-splat-s1-side="blue"]) body[data-ds-dark-theme] {
-  --splat-lime: #5c8aff;
-  --splat-lime-hot: #7aa0ff;
+  --splat-lime: #2b5eff;
+  --splat-lime-hot: #4674ff;
   --splat-pink: #ff8414;
   --splat-pink-deep: #ff9a38;
   --splat-secondary: #ff8414;
   --splat-secondary-hot: #ff9b3d;
   --splat-secondary-rgb: 255, 132, 20;
-  --splat-on-primary: #121212;
-  --splat-preset-sub: #0b193d;
-  --splat-focus: #5c8aff;
+  --splat-on-primary: #fffbe7;
+  --splat-preset-sub: #dce7ff;
+  --splat-focus: #6e98ff;
+  --splat-settings-tab-active: #7da4ff;
 }
 
 /* Appearance preferences owned by the skin. These are plugin-owned root
@@ -559,7 +560,7 @@ html[data-dsh-splat-ui-skin] button[role="switch"] > span {
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] button[role="switch"] {
-  background-color: #3a3a36;
+  background-color: var(--splat-switch-dark-off, #3a3a36);
   box-shadow:
     inset 0 0 0 1.5px rgba(242, 242, 232, 0.18),
     0 1px 2px rgba(0, 0, 0, 0.4);
@@ -588,7 +589,7 @@ html[data-dsh-splat-ui-skin] body:not([data-ds-dark-theme]) button[role="switch"
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] button[role="switch"]:not([aria-checked="true"]):hover:not(:disabled) {
-  background-color: #45453f;
+  background-color: var(--splat-switch-dark-off-hover, #45453f);
   box-shadow:
     inset 0 0 0 1.5px rgba(242, 242, 232, 0.32),
     0 1px 2px rgba(0, 0, 0, 0.4);
@@ -1149,7 +1150,7 @@ html[data-dsh-splat-ui-skin]
   :where([data-composer-card], [role="dialog"], [role="menu"])
   :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select, [contenteditable="true"]) {
   border-width: 1px;
-  background: #282826;
+  background: var(--splat-dark-input-bg, #282826);
   color: var(--splat-ink);
   box-shadow: 0 2px 0 #050505;
 }
@@ -1159,7 +1160,7 @@ html[data-dsh-splat-ui-skin]
   :where([role="dialog"], [role="menu"])
   span:has(> input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])) {
   border-width: 1px;
-  background: #282826;
+  background: var(--splat-dark-input-bg, #282826);
   box-shadow: 0 2px 0 #050505;
 }
 
@@ -2125,14 +2126,14 @@ html[data-dsh-splat-ui-skin] [data-review-view] {
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] div:has(> [data-review-view]) {
-  border-color: rgba(242, 242, 232, 0.24);
-  background-color: #1f1f1d !important;
+  border-color: var(--splat-diff-dark-border, rgba(242, 242, 232, 0.24));
+  background-color: var(--splat-diff-dark-frame, #1f1f1d) !important;
   box-shadow: 0 4px 0 #050505;
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] div:has(> [data-review-view]) > div:has(+ [data-review-view]) {
-  background-color: #242422;
-  border-bottom-color: rgba(242, 242, 232, 0.16);
+  background-color: var(--splat-diff-dark-header, #242422);
+  border-bottom-color: var(--splat-diff-dark-divider, rgba(242, 242, 232, 0.16));
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-review-view] {
@@ -3381,7 +3382,7 @@ html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="sett
    have no such surface and must keep light ink in the dark theme. */
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"] [role="tablist"]:has(> span[aria-hidden]) {
   border: 1px solid rgba(242, 242, 232, 0.12) !important;
-  background-color: #242422 !important;
+  background-color: var(--splat-settings-dark-card, #242422) !important;
 }
 
 html[data-dsh-splat-ui-skin] body[data-ds-dark-theme] [data-shortcut-modal="settings"] [role="tablist"] > span[aria-hidden] {
@@ -3400,7 +3401,7 @@ html[data-dsh-splat-ui-skin]
   [role="tablist"]:has(> span[aria-hidden])
   > [role="tab"][aria-selected="true"]
   :where(span, svg) {
-  color: #121212 !important;
+  color: var(--splat-on-primary) !important;
 }
 
 /* Provider cards carry their own token surface but no rim, so stacked cards
@@ -4732,7 +4733,7 @@ html[data-dsh-splat-ui-skin]
     aside fieldset div:has(> span > button[aria-haspopup])
   ) {
   border-width: 1px;
-  background: #282826;
+  background: var(--splat-dark-input-bg, #282826);
   box-shadow: 0 2px 0 #050505;
 }
 
@@ -5558,6 +5559,13 @@ html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] [data-shortcut-moda
 
 html[data-dsh-splat-ui-skin][data-splat-edition="splatoon1"] {
   --splat-diff-dark-bg: #121520;
+  --splat-diff-dark-frame: #161926;
+  --splat-diff-dark-header: #1d2133;
+  --splat-diff-dark-border: rgba(214, 217, 232, 0.22);
+  --splat-diff-dark-divider: rgba(214, 217, 232, 0.14);
+  --splat-dark-input-bg: #22273a;
+  --splat-switch-dark-off: #2b3147;
+  --splat-switch-dark-off-hover: #363e59;
   --splat-sidebar-scrim: rgba(28, 31, 41, 0.42);
   --splat-sidebar-scrim-dark: rgba(13, 15, 23, 0.44);
   --splat-switch-off: #e7e1d5;

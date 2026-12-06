@@ -174,7 +174,7 @@ export function buildTokens(palette: Palette, mode: Mode): TokenMap {
     '--dsw-alias-interactive-bg-hover': dark ? `${primaryButton}24` : `${primaryButton}59`,
     '--dsw-alias-interactive-bg-hover-accent': alpha(accent, dark ? 0.2 : 0.32),
     '--dsw-alias-interactive-bg-hover-danger': alpha(palette.error, 0.14),
-    '--dsw-alias-interactive-bg-hover-solid': dark ? '#2b2b28' : alpha(palette.sidebarHover, 0.9),
+    '--dsw-alias-interactive-bg-hover-solid': dark ? (surface === '#232321' ? '#2b2b28' : lift(surface, fg, 0.08)) : alpha(palette.sidebarHover, 0.9),
     '--dsw-alias-interactive-bg-active': alpha(accent, 0.72),
 
     // Black ink type hierarchy.

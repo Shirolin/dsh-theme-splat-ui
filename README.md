@@ -22,7 +22,7 @@
 
 </div>
 
-`SPLAT-STREET` is a DeepSeek Harness (Web) theme plugin built on Splatoon 2's turf-war language: a near-black sidebar with a transparent masthead and a magenta new-session pill, a tri-band lime/cream/pink canvas with white squid stamps, magenta/lime splashes and halftone, a free-floating ink-battle scene for the empty-session hero, a Special Weapon Gauge boot loader, and a black-rimmed composer with a magenta ink drip. Night mode keeps the same neon ink on a charcoal plaza.
+`SPLAT-STREET` is a dual-era DeepSeek Harness (Web & Desktop) theme plugin. By default it paints the workspace in Splatoon 2's Inkopolis Square turf-war style (near-black sidebar with magenta new-session pill, tri-band lime/cream/pink canvas, Special Weapon Gauge boot loader, and black-rimmed composer with a magenta drip), and lets you switch live in Appearance to **Splatoon 1 · Inkopolis Plaza** (warm poster paper × swappable Orange/Cobalt Blue teams, Great Zapfish & Inkopolis Tower `01` Hero panorama, Super Jump radar boot loader, and Splatfest deep-indigo night grid).
 
 Live showcase & promo site: https://shirolin.github.io/dsh-theme-splat-ui/
 
@@ -59,7 +59,8 @@ The static component catalogue (`site/showcase/index.html`, live at https://shir
 - **Sidebar as home turf**: near-black surface, transparent brand masthead (magenta squid + white `SPLAT-STREET` + lime diagonal stripes), a separate magenta new-session pill, lime selected row with a splat tail and black type for contrast, a bottom hazard stripe, and hard offset shadows.
 - **Hero & Special Gauge boot loader**: an SVG Hero composition embedding a compressed transparent PNG plaza illustration derived from an Inkopolis Square screenshot reference, layered with a `2` sign, `SPLAT-STREET` tape, and ink decorations (flanking squids at night), paired with a white outlined headline and `>>>` speed block; the boot card keeps the top squid seal and styles the live progress ring as a 24-segment Splatoon Special Weapon Gauge.
 - **Composer**: 2.5px black rim with an inner hairline, halftone, hard shadow, magenta drip; a paper attach disc and a lime send disc with a magenta ripple.
-- **Appearance tab**: `Settings → Plugins → Ink Street appearance` with Paper 20% / Balanced 50% / Turf 100% presets, a `0%–100%` positive canvas ink-intensity slider (mapped to `--splat-canvas-veil`), three ink green presets (default Official `#1edc00` / Neon `#9ae528` / Lime `#d3f510`), diff syntax (neon/native), décor, grain and font toggles, and reset. Preferences are stored in the client's `localStorage`.
+- **Dual-era switching**: `Settings → Plugins → Splat appearance` lets you switch live between **Splatoon 2 (Inkopolis Square · Green/Pink)** and **Splatoon 1 (Inkopolis Plaza · Orange/Blue)**, bringing a Great Zapfish & Inkopolis Tower `01` Hero scene, warm poster paper day / Splatfest deep-indigo night grid, Super Jump radar boot loader, `TURF WAR // 01` clapperboard sticker, and instant Orange vs. Blue home-team swapping.
+- **Appearance tab**: alongside edition/team switching, provides Paper 20% / Balanced 50% / Turf 100% presets, a `0%–100%` canvas ink-intensity slider (mapped to `--splat-canvas-veil`), three Splatoon 2 green presets (default Official `#1edc00` / Neon `#9ae528` / Lime `#d3f510`), diff syntax (neon/native), décor, grain and font toggles, and reset. Preferences are stored in the client's `localStorage`.
 - **Build-time assets**: Nunito Latin WOFF2 (400–900) and the theme's SVG and PNG assets are embedded in `lib/client.js`, requiring no external network downloads at runtime.
 
 ---

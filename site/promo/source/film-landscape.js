@@ -870,7 +870,7 @@ export function drawStickerHeadline(shot, p, dark, opts = {}) {
 
 // ---------------- Top Chrome & Turf Settlement Bar ----------------
 
-function drawTopChrome(shot, _p, t, dark) {
+function drawTopChrome(shot, _p, _t, dark) {
   const badgeW = 318
   const badgeH = 52
   const badgeCX = 216

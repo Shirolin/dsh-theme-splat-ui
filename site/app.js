@@ -11,6 +11,16 @@ const GREEN_HEX = {
   lime: '#D3F510',
 }
 
+const S1_SIDE_HEX = {
+  orange: '#FF8414',
+  blue: '#2558FF',
+}
+
+const EDITION_LABEL = {
+  splatoon2: 'Splatoon 2',
+  splatoon1: 'Splatoon 1',
+}
+
 const FIXTURES = {
   'conversation-workspace': { width: 940, height: 860 },
   'appearance-panel': { width: 900, height: 900 },
@@ -42,15 +52,23 @@ const modeButtons = [...document.querySelectorAll('[data-mode-set]')]
 const density = document.querySelector('#density')
 const densityValue = document.querySelector('#density-value')
 const inkPresetButtons = [...document.querySelectorAll('[data-ink-preset]')]
+const editionPresetButtons = [...document.querySelectorAll('[data-edition-preset]')]
+const editionValue = document.querySelector('#edition-value')
 const greenPresetButtons = [...document.querySelectorAll('[data-green-preset]')]
 const greenValue = document.querySelector('#green-value')
+const greenPanel = document.querySelector('#landing-green-panel')
+const s1SidePresetButtons = [...document.querySelectorAll('[data-s1-side-preset]')]
+const s1SideValue = document.querySelector('#s1-side-value')
+const s1SidePanel = document.querySelector('#landing-s1-side-panel')
 const copyButton = document.querySelector('[data-copy]')
 
 const state = {
   mode: 'light',
   fixture: 'conversation-workspace',
   ink: 50,
+  edition: 'splatoon2',
   green: 'joycon',
+  s1Side: 'orange',
   dirty: false,
 }
 
@@ -73,8 +91,10 @@ function postAppearance() {
     {
       type: 'splat-ui:appearance',
       patch: {
+        edition: state.edition,
         veil: inkToVeil(state.ink),
         green: state.green,
+        s1Side: state.s1Side,
       },
     },
     '*',
@@ -178,6 +198,43 @@ function setGreen(green, markDirty = true) {
 
 for (const button of greenPresetButtons) {
   button.addEventListener('click', () => setGreen(button.dataset.greenPreset, true))
+}
+
+function setEdition(next, fromUser = false) {
+  if (!EDITION_LABEL[next]) return
+  state.edition = next
+  if (fromUser) state.dirty = true
+  if (editionValue) editionValue.textContent = EDITION_LABEL[next]
+  for (const button of editionPresetButtons) {
+    const active = button.dataset.editionPreset === next
+    button.classList.toggle('is-active', active)
+    button.setAttribute('aria-pressed', String(active))
+  }
+  const isS1 = next === 'splatoon1'
+  if (greenPanel) greenPanel.hidden = isS1
+  if (s1SidePanel) s1SidePanel.hidden = !isS1
+  postAppearance()
+}
+
+for (const button of editionPresetButtons) {
+  button.addEventListener('click', () => setEdition(button.dataset.editionPreset, true))
+}
+
+function setS1Side(next, fromUser = false) {
+  if (!S1_SIDE_HEX[next]) return
+  state.s1Side = next
+  if (fromUser) state.dirty = true
+  if (s1SideValue) s1SideValue.textContent = S1_SIDE_HEX[next]
+  for (const button of s1SidePresetButtons) {
+    const active = button.dataset.s1SidePreset === next
+    button.classList.toggle('is-active', active)
+    button.setAttribute('aria-pressed', String(active))
+  }
+  postAppearance()
+}
+
+for (const button of s1SidePresetButtons) {
+  button.addEventListener('click', () => setS1Side(button.dataset.s1SidePreset, true))
 }
 
 layoutStage()
