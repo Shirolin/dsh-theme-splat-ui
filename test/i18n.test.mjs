@@ -278,7 +278,7 @@ test('owned skin CSS supports boot loading CSS var and :lang() fallbacks', async
 test('site i18n dictionary covers all keys across all four site pages and showcase manifest', async () => {
   const i18nScript = await read('site/i18n.js')
   const manifest = JSON.parse(await read('site/showcase/generated/manifest.json'))
-  const pages = ['site/index.html', 'site/showcase/index.html', 'site/promo/index.html', 'site/promo/animatic-landscape.html']
+  const pages = ['site/index.html', 'site/showcase/index.html', 'site/promo/index.html', 'site/promo/animatic-landscape.html', 'site/promo/s1-animatic.html']
 
   for (const pagePath of pages) {
     const html = await read(pagePath)
@@ -386,6 +386,28 @@ test('landing page switches html lang, headings, command dir, and copy feedback 
     appearanceTab.click()
     darkModeBtn.click()
     assert.equal(frame.getAttribute('src'), 'showcase/generated/appearance-panel-dark.html')
+
+    const promoS1Tab = dom.window.document.querySelector('[data-promo-edition="s1"][role="tab"]')
+    const promoS2Tab = dom.window.document.querySelector('[data-promo-edition="s2"][role="tab"]')
+    const promoVideo = dom.window.document.querySelector('#promo-video')
+    const promoHeading = dom.window.document.querySelector('#promo-heading')
+    const promoBreakdown = dom.window.document.querySelector('#promo-breakdown-link')
+    assert.ok(promoS1Tab && promoS2Tab && promoVideo && promoHeading && promoBreakdown)
+
+    promoS1Tab.click()
+    assert.equal(promoVideo.getAttribute('src'), 'promo/splat-street-s1-landscape.mp4')
+    assert.equal(promoVideo.getAttribute('poster'), 'promo/poster-s1-landscape.webp')
+    assert.equal(promoBreakdown.getAttribute('href'), 'promo/s1-animatic.html')
+    assert.match(promoHeading.textContent, /尚兴广场/)
+
+    select.value = 'en'
+    select.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
+    assert.match(promoHeading.textContent, /Inkopolis Plaza/)
+
+    promoS2Tab.click()
+    assert.equal(promoVideo.getAttribute('src'), 'promo/splat-street-landscape-animatic.mp4')
+    assert.equal(promoVideo.getAttribute('poster'), 'promo/poster-landscape.webp')
+    assert.equal(promoBreakdown.getAttribute('href'), 'promo/animatic-landscape.html')
   } finally {
     dom.window.close()
   }

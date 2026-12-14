@@ -153,7 +153,18 @@ try {
   fail('missing promo/social-card.png')
 }
 
-// 2. Validate showcase page and generated fixture documents
+// 2. Validate showcase page, S1 promo page, and generated fixture documents
+const { tags: s1PromoTags } = await validateHtmlReferences(resolve(siteDir, 'promo/s1-animatic.html'), 'promo/s1-animatic.html')
+const s1Videos = s1PromoTags.filter((entry) => entry.name === 'video')
+if (s1Videos.length === 0) fail('promo/s1-animatic.html: expected a promo video')
+for (const video of s1Videos) {
+  for (const attribute of ['poster', 'aria-label', 'controls', 'preload', 'src']) {
+    if (!hasAttribute(video.markup, attribute)) fail(`promo/s1-animatic.html: video is missing ${attribute}`)
+  }
+  if (attr(video, 'preload') !== 'metadata') fail('promo/s1-animatic.html: video must use preload="metadata"')
+  if (hasAttribute(video.markup, 'autoplay')) fail('promo/s1-animatic.html: promo video must not autoplay')
+}
+
 const showcaseDir = resolve(siteDir, 'showcase')
 await validateHtmlReferences(resolve(showcaseDir, 'index.html'), 'showcase/index.html')
 

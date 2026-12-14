@@ -21,6 +21,27 @@ const EDITION_LABEL = {
   splatoon1: 'Splatoon 1',
 }
 
+const PROMO_EDITIONS = {
+  s2: {
+    src: 'promo/splat-street-landscape-animatic.mp4',
+    poster: 'promo/poster-landscape.webp',
+    headingKey: 'landing.promo.heading',
+    leadKey: 'landing.promo.lead',
+    videoAriaKey: 'landing.promo.videoAria',
+    breakdownHref: 'promo/animatic-landscape.html',
+    breakdownKey: 'landing.promo.landscapeLink',
+  },
+  s1: {
+    src: 'promo/splat-street-s1-landscape.mp4',
+    poster: 'promo/poster-s1-landscape.webp',
+    headingKey: 'landing.promo.s1Heading',
+    leadKey: 'landing.promo.s1Lead',
+    videoAriaKey: 'landing.promo.s1VideoAria',
+    breakdownHref: 'promo/s1-animatic.html',
+    breakdownKey: 'landing.promo.s1BreakdownLink',
+  },
+}
+
 const FIXTURES = {
   'conversation-workspace': { width: 940, height: 860 },
   'appearance-panel': { width: 900, height: 900 },
@@ -61,6 +82,76 @@ const s1SidePresetButtons = [...document.querySelectorAll('[data-s1-side-preset]
 const s1SideValue = document.querySelector('#s1-side-value')
 const s1SidePanel = document.querySelector('#landing-s1-side-panel')
 const copyButton = document.querySelector('[data-copy]')
+const promoSection = document.querySelector('#promo')
+const promoHeading = document.querySelector('#promo-heading')
+const promoLead = document.querySelector('#promo-lead')
+const promoVideo = document.querySelector('#promo-video')
+const promoBreakdownLink = document.querySelector('#promo-breakdown-link')
+const promoEditionTabs = [...document.querySelectorAll('[data-promo-edition][role="tab"]')]
+
+let activePromoEdition = 's2'
+
+function applyPromoCopy(editionKey) {
+  const cfg = PROMO_EDITIONS[editionKey] ?? PROMO_EDITIONS.s2
+  const i18n = window.splatSiteI18n
+  if (promoHeading) {
+    promoHeading.dataset.i18n = cfg.headingKey
+    const txt = i18n?.t(cfg.headingKey)
+    if (txt) promoHeading.textContent = txt
+  }
+  if (promoLead) {
+    promoLead.dataset.i18n = cfg.leadKey
+    const txt = i18n?.t(cfg.leadKey)
+    if (txt) promoLead.textContent = txt
+  }
+  if (promoVideo) {
+    promoVideo.dataset.i18nAttr = `aria-label:${cfg.videoAriaKey}`
+    const aria = i18n?.t(cfg.videoAriaKey)
+    if (aria) promoVideo.setAttribute('aria-label', aria)
+  }
+  if (promoBreakdownLink) {
+    promoBreakdownLink.setAttribute('href', cfg.breakdownHref)
+    promoBreakdownLink.dataset.i18n = cfg.breakdownKey
+    const txt = i18n?.t(cfg.breakdownKey)
+    if (txt) promoBreakdownLink.textContent = txt
+  }
+}
+
+function setPromoEdition(editionKey) {
+  const cfg = PROMO_EDITIONS[editionKey]
+  if (!cfg) return
+  activePromoEdition = editionKey
+  if (promoSection) promoSection.dataset.promoEdition = editionKey
+  for (const tab of promoEditionTabs) {
+    const active = tab.dataset.promoEdition === editionKey
+    tab.classList.toggle('is-active', active)
+    tab.setAttribute('aria-selected', String(active))
+  }
+  if (promoVideo) {
+    const canControlMedia = !/jsdom/i.test(navigator.userAgent ?? '')
+    if (canControlMedia && typeof promoVideo.pause === 'function') {
+      promoVideo.pause()
+    }
+    if (promoVideo.getAttribute('src') !== cfg.src) {
+      promoVideo.setAttribute('src', cfg.src)
+    }
+    if (promoVideo.getAttribute('poster') !== cfg.poster) {
+      promoVideo.setAttribute('poster', cfg.poster)
+    }
+    if (canControlMedia && typeof promoVideo.load === 'function') {
+      promoVideo.load()
+    }
+  }
+  applyPromoCopy(editionKey)
+}
+
+for (const tab of promoEditionTabs) {
+  tab.addEventListener('click', () => setPromoEdition(tab.dataset.promoEdition))
+}
+
+window.splatSiteI18n?.onChange(() => {
+  applyPromoCopy(activePromoEdition)
+})
 
 const state = {
   mode: 'light',

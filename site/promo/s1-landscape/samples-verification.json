@@ -1,0 +1,72 @@
+{
+  "status": "pass",
+  "mode": "samples-only",
+  "verifiedAt": "2026-12-07T15:08:03.116Z",
+  "spec": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 30,
+    "totalFrames": 900,
+    "staticEndStart": 27.5
+  },
+  "frameChecks": {
+    "checked": 24,
+    "nonTransitionChecked": 15,
+    "shotsCovered": 8,
+    "shotsSeen": [1, 2, 3, 4, 5, 6, 7, 8],
+    "transitionTypes": ["clapper-snap", "slosher-arc", "charger-beam", "super-jump-drop", "kraken-spiral", "zapfish-flash"],
+    "textSafeArea": [48, 32, 1872, 1048],
+    "textOverflowCount": 0,
+    "safeAreaViolations": 0,
+    "particleOverlaps": 0
+  },
+  "determinism": [
+    {
+      "time": 18,
+      "sha256": "6f162c87826ed10d70f80d0c157967ca8af8d7476a4cafe8f9ec682f40dd24bf"
+    },
+    {
+      "time": 8.9,
+      "sha256": "f3a36796a09f6d95322df6887a6af76f2125758afce0e3a1eb4aa0c7a260d268"
+    },
+    {
+      "time": 18,
+      "sha256": "6f162c87826ed10d70f80d0c157967ca8af8d7476a4cafe8f9ec682f40dd24bf"
+    },
+    {
+      "time": 27.5,
+      "sha256": "e3fc646ae90660476f5e0c9f0d63348b6a2b8e78b8e5105b69585a0c0340faf4"
+    },
+    {
+      "time": 28.5,
+      "sha256": "e3fc646ae90660476f5e0c9f0d63348b6a2b8e78b8e5105b69585a0c0340faf4"
+    },
+    {
+      "time": 29.9666667,
+      "sha256": "e3fc646ae90660476f5e0c9f0d63348b6a2b8e78b8e5105b69585a0c0340faf4"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Nunito",
+      "weight": "400",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "700",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "900",
+      "status": "loaded"
+    }
+  ],
+  "s2Integrity": {
+    "intact": true,
+    "checkedCount": 23,
+    "method": "git-head-diff+video-sha256"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "duration": 30.0,
+  "fps": 30,
+  "bgm": ".tmp/promo-s1-audio/bgm.wav",
+  "bgm_start": 26.7,
+  "bgm_gain_db": 0.0,
+  "intro_fade": 0.15,
+  "tail_fade": 1.35,
+  "target_lufs": -14.8,
+  "limiter_ceiling_dbfs": -1.05,
+  "cues": [
+    {
+      "name": "CueClapperSnap",
+      "time": 0.28,
+      "sfx": ".tmp/promo-s1-audio/sfx/mechanical_mechanical-shutter-heavy.wav",
+      "sync_offset": 0.01,
+      "gain_db": -1.2,
+      "duck_db": -1.8,
+      "duck_attack": 0.018,
+      "duck_hold": 0.05,
+      "duck_release": 0.16
+    },
+    {
+      "name": "CueGoSticker",
+      "time": 0.95,
+      "sfx": ".tmp/promo-s1-audio/sfx/pops_pop-large-in.wav",
+      "sync_offset": 0.011,
+      "gain_db": -3.8,
+      "duck_db": -1.2,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.15
+    },
+    {
+      "name": "CueSlosher01",
+      "time": 2.6,
+      "sfx": ".tmp/promo-s1-audio/sfx/whooshes_whoosh-medium-hard.wav",
+      "sync_offset": 0.201,
+      "gain_db": -2.2,
+      "duck_db": -1.6,
+      "duck_attack": 0.02,
+      "duck_hold": 0.05,
+      "duck_release": 0.18
+    },
+    {
+      "name": "CuePlazaZoom",
+      "time": 4.1,
+      "sfx": ".tmp/promo-s1-audio/sfx/kenney_interface-sounds_switch_002.wav",
+      "sync_offset": 0.0,
+      "gain_db": -6.5,
+      "duck_db": -1.0,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.14
+    },
+    {
+      "name": "CueChargerAim",
+      "time": 6.18,
+      "sfx": ".tmp/promo-s1-audio/sfx/reverse-whooshes_reverse-whoosh-short-strong.wav",
+      "sync_offset": 0.34,
+      "gain_db": -3.2,
+      "duck_db": -1.4,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.15
+    },
+    {
+      "name": "CueChargerFire",
+      "time": 6.2,
+      "sfx": ".tmp/promo-s1-audio/sfx/appear-and-vanish_appear-burst.wav",
+      "sync_offset": 0.01,
+      "gain_db": -1.5,
+      "duck_db": -1.8,
+      "duck_attack": 0.018,
+      "duck_hold": 0.05,
+      "duck_release": 0.18
+    },
+    {
+      "name": "CueFactionSwap",
+      "time": 8.1,
+      "sfx": ".tmp/promo-s1-audio/sfx/mechanical_toggle-on.wav",
+      "sync_offset": 0.0,
+      "gain_db": -2.5,
+      "duck_db": -1.4,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.16
+    },
+    {
+      "name": "CueJumpLock",
+      "time": 9.9,
+      "sfx": ".tmp/promo-s1-audio/sfx/arcade_lock.wav",
+      "sync_offset": 0.0,
+      "gain_db": -3.8,
+      "duck_db": -1.2,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.14
+    },
+    {
+      "name": "CueJumpLand",
+      "time": 10.2,
+      "sfx": ".tmp/promo-s1-audio/sfx/kenney_impact-sounds_impactPunch_heavy_000.wav",
+      "sync_offset": 0.024,
+      "gain_db": -1.5,
+      "duck_db": -1.8,
+      "duck_attack": 0.018,
+      "duck_hold": 0.05,
+      "duck_release": 0.18
+    },
+    {
+      "name": "CueMangaPop1",
+      "time": 10.75,
+      "sfx": ".tmp/promo-s1-audio/sfx/mechanical_press.wav",
+      "sync_offset": 0.0,
+      "gain_db": -6.0,
+      "duck_db": -1.0,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.14
+    },
+    {
+      "name": "CueMangaPop2",
+      "time": 11.45,
+      "sfx": ".tmp/promo-s1-audio/sfx/arcade_select.wav",
+      "sync_offset": 0.0,
+      "gain_db": -5.5,
+      "duck_db": -1.0,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.14
+    },
+    {
+      "name": "CueKrakenRiser",
+      "time": 13.78,
+      "sfx": ".tmp/promo-s1-audio/sfx/risers-and-fallers_riser-1s-strong.wav",
+      "sync_offset": 0.984,
+      "gain_db": -2.4,
+      "duck_db": -1.8,
+      "duck_attack": 0.02,
+      "duck_hold": 0.05,
+      "duck_release": 0.16
+    },
+    {
+      "name": "CueSplatfestHit",
+      "time": 13.8,
+      "sfx": ".tmp/promo-s1-audio/sfx/crash_bright.wav",
+      "sync_offset": 0.0,
+      "gain_db": -2.2,
+      "duck_db": -1.8,
+      "duck_attack": 0.015,
+      "duck_hold": 0.05,
+      "duck_release": 0.2
+    },
+    {
+      "name": "CueChargerNight",
+      "time": 16.0,
+      "sfx": ".tmp/promo-s1-audio/sfx/whooshes_whoosh-fast-hard.wav",
+      "sync_offset": 0.092,
+      "gain_db": -2.2,
+      "duck_db": -1.6,
+      "duck_attack": 0.02,
+      "duck_hold": 0.05,
+      "duck_release": 0.18
+    },
+    {
+      "name": "CueSwatchCascade",
+      "time": 17.4,
+      "sfx": ".tmp/promo-s1-audio/sfx/mechanical_progress-step.wav",
+      "sync_offset": 0.0,
+      "gain_db": -7.0,
+      "duck_db": -1.0,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.14
+    },
+    {
+      "name": "CueSlosherNight",
+      "time": 19.6,
+      "sfx": ".tmp/promo-s1-audio/sfx/whooshes_whoosh-medium-medium.wav",
+      "sync_offset": 0.209,
+      "gain_db": -2.4,
+      "duck_db": -1.6,
+      "duck_attack": 0.02,
+      "duck_hold": 0.05,
+      "duck_release": 0.18
+    },
+    {
+      "name": "CueRadarSwap",
+      "time": 21.7,
+      "sfx": ".tmp/promo-s1-audio/sfx/arcade_swipe.wav",
+      "sync_offset": 0.0,
+      "gain_db": -3.5,
+      "duck_db": -1.2,
+      "duck_attack": 0.02,
+      "duck_hold": 0.04,
+      "duck_release": 0.15
+    },
+    {
+      "name": "CueZapfishClash",
+      "time": 23.8,
+      "sfx": ".tmp/promo-s1-audio/sfx/hit_crit.wav",
+      "sync_offset": 0.0,
+      "gain_db": -1.5,
+      "duck_db": -2.0,
+      "duck_attack": 0.015,
+      "duck_hold": 0.05,
+      "duck_release": 0.18
+    },
+    {
+      "name": "CueTurfLock",
+      "time": 26.8,
+      "sfx": ".tmp/promo-s1-audio/sfx/celebration_celebration-popper.wav",
+      "sync_offset": 0.01,
+      "gain_db": -1.8,
+      "duck_db": -1.6,
+      "duck_attack": 0.02,
+      "duck_hold": 0.05,
+      "duck_release": 0.18
+    }
+  ]
+}

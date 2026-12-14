@@ -78,18 +78,29 @@
     </div>
   </section>
 
-  <section class="promo-stage" id="promo">
+  <section class="promo-stage" id="promo" data-promo-edition="s2">
     <div class="promo-stage__inner">
       <div class="promo-stage__head reveal">
-        <h2 data-i18n="landing.promo.heading">30 秒，看遍昼夜墨街。</h2>
-        <p class="promo-stage__lead" data-i18n="landing.promo.lead">实机渲染分镜搭配斯普拉遁 2 风格配乐与清脆音效，一次看完三色街区、斜杠指令、墨度调节与午夜祭典。</p>
+        <h2 id="promo-heading" data-i18n="landing.promo.heading">30 秒，看遍昼夜墨街。</h2>
+        <p class="promo-stage__lead" id="promo-lead" data-i18n="landing.promo.lead">实机渲染分镜搭配斯普拉遁 2 风格配乐与清脆音效，一次看完三色街区、斜杠指令、墨度调节与午夜祭典。</p>
+      </div>
+      <div class="promo-switcher reveal" role="tablist" aria-label="选择宣传片版本" data-i18n-attr="aria-label:landing.promo.switcherAria">
+        <button type="button" class="promo-switcher__tab promo-switcher__tab--s2 is-active" role="tab" aria-selected="true" data-promo-edition="s2">
+          <span class="promo-switcher__swatch promo-switcher__swatch--s2" aria-hidden="true"></span>
+          <span data-i18n="landing.promo.tabS2">斯普拉遁 2 · 墨街</span>
+        </button>
+        <button type="button" class="promo-switcher__tab promo-switcher__tab--s1" role="tab" aria-selected="false" data-promo-edition="s1">
+          <span class="promo-switcher__swatch promo-switcher__swatch--s1" aria-hidden="true"></span>
+          <span data-i18n="landing.promo.tabS1">斯普拉遁 1 · 尚兴广场</span>
+        </button>
       </div>
       <div class="promo-stage__frame reveal">
-        <video controls playsinline preload="metadata" src="promo/splat-street-landscape-animatic.mp4" poster="promo/poster-landscape.webp" aria-label="SPLAT-STREET 墨街主题 30 秒横版宣传片（含昼夜战场、斜杠指令、墨度调节与窄屏演示）" data-i18n-attr="aria-label:landing.promo.videoAria"></video>
+        <video id="promo-video" controls playsinline preload="metadata" src="promo/splat-street-landscape-animatic.mp4" poster="promo/poster-landscape.webp" aria-label="SPLAT-STREET 墨街主题 30 秒横版宣传片（含昼夜战场、斜杠指令、墨度调节与窄屏演示）" data-i18n-attr="aria-label:landing.promo.videoAria"></video>
       </div>
       <div class="promo-stage__links reveal">
         <a class="promo-link promo-link--lime" href="promo/" data-i18n="landing.promo.verticalLink">竖版（3:4）与分镜预览 →</a>
-        <a class="promo-link" href="promo/animatic-landscape.html" data-i18n="landing.promo.landscapeLink">横版分镜拆解 →</a>
+        <a class="promo-link" id="promo-breakdown-link" href="promo/animatic-landscape.html" data-i18n="landing.promo.landscapeLink">横版分镜拆解 →</a>
+        <a class="promo-link promo-link--s1" href="promo/s1-animatic.html" data-i18n="landing.promo.s1Link">斯普拉遁 1 · 尚兴广场分镜 →</a>
         <a class="promo-link promo-link--pink" href="showcase/" data-i18n="landing.promo.catalogueLink">18 组实时组件图鉴 →</a>
       </div>
     </div>

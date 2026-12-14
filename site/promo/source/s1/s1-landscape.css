@@ -1,0 +1,101 @@
+@font-face {
+  font-family: "Nunito";
+  src: url("../../../assets/fonts/nunito-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../../../assets/fonts/nunito-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../../../assets/fonts/nunito-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: #121318;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  display: grid;
+  place-items: center;
+}
+canvas {
+  display: block;
+  width: min(100vw, 177.77778vh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+#controls {
+  position: fixed;
+  bottom: 12px;
+  left: 4%;
+  width: 92%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  color: #f6f3e8;
+  background: rgba(21, 23, 34, 0.94);
+  border: 2px solid #ff8414;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #141412;
+  font:
+    700 14px "Nunito",
+    "Microsoft YaHei",
+    "PingFang SC",
+    sans-serif;
+}
+#seek {
+  flex: 1 1 240px;
+  accent-color: #ff8414;
+}
+#controls button {
+  background: #ff8414;
+  color: #141412;
+  border: 2px solid #141412;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+#controls button.shot-btn {
+  background: #1d2133;
+  color: #f6f3e8;
+  border-color: #2b5eff;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+#controls button.shot-btn:hover {
+  background: #2b5eff;
+  color: #fffbe7;
+}
+#shot-label {
+  color: #ffe119;
+  font-size: 13px;
+  min-width: 140px;
+}
+#time {
+  font-variant-numeric: tabular-nums;
+  min-width: 96px;
+  text-align: right;
+}
+html[data-capture] #controls {
+  display: none;
+}

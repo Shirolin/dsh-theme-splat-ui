@@ -1,0 +1,134 @@
+{
+  "status": "pass",
+  "edition": "splatoon1",
+  "verifiedAt": "2026-12-14T13:30:23.939Z",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "duration": 30,
+    "frames": 900,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "colorSpace": "bt709",
+    "crf": 18
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bitRate": 196733,
+    "durationSeconds": 30
+  },
+  "audioStreams": 1,
+  "embeddedCover": true,
+  "faststart": true,
+  "fullDecode": true,
+  "staticEndDecodeMad": {
+    "t27_50_to_28_50": 0.0276,
+    "t27_50_to_29_97": 0.039
+  },
+  "frameChecks": {
+    "checked": 900,
+    "nonTransitionChecked": 718,
+    "shotsCovered": 8,
+    "shotsSeen": [1, 2, 3, 4, 5, 6, 7, 8],
+    "transitionTypes": ["clapper-snap", "slosher-arc", "charger-beam", "super-jump-drop", "kraken-spiral", "zapfish-flash"],
+    "textSafeArea": [48, 32, 1872, 1048],
+    "textOverflowCount": 0,
+    "safeAreaViolations": 0,
+    "particleOverlaps": 0
+  },
+  "determinism": [
+    {
+      "time": 18,
+      "sha256": "6f162c87826ed10d70f80d0c157967ca8af8d7476a4cafe8f9ec682f40dd24bf"
+    },
+    {
+      "time": 8.9,
+      "sha256": "8836fc745fb66c84a3c1b9914bb60cf85a192c517eab2e7a6e6be2b8084de889"
+    },
+    {
+      "time": 18,
+      "sha256": "6f162c87826ed10d70f80d0c157967ca8af8d7476a4cafe8f9ec682f40dd24bf"
+    },
+    {
+      "time": 27.5,
+      "sha256": "e3fc646ae90660476f5e0c9f0d63348b6a2b8e78b8e5105b69585a0c0340faf4"
+    },
+    {
+      "time": 28.5,
+      "sha256": "e3fc646ae90660476f5e0c9f0d63348b6a2b8e78b8e5105b69585a0c0340faf4"
+    },
+    {
+      "time": 29.9666667,
+      "sha256": "e3fc646ae90660476f5e0c9f0d63348b6a2b8e78b8e5105b69585a0c0340faf4"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Nunito",
+      "weight": "400",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "700",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "900",
+      "status": "loaded"
+    }
+  ],
+  "s2Integrity": {
+    "intact": true,
+    "checkedCount": 23,
+    "method": "git-head-diff+video-sha256"
+  },
+  "endingStaticFromSeconds": 27.5,
+  "shots": [
+    {
+      "time": 1.35,
+      "title": "尚兴开涂",
+      "image": "shot-01.png"
+    },
+    {
+      "time": 4.4,
+      "title": "海螺塔主舞台",
+      "image": "shot-02.png"
+    },
+    {
+      "time": 8.9,
+      "title": "橙蓝阵营互换",
+      "image": "shot-03.png"
+    },
+    {
+      "time": 12.1,
+      "title": "漫画三格交互",
+      "image": "shot-04.png"
+    },
+    {
+      "time": 14.9,
+      "title": "祭典午夜点灯",
+      "image": "shot-05.png"
+    },
+    {
+      "time": 18,
+      "title": "电光钴蓝夜战",
+      "image": "shot-06.png"
+    },
+    {
+      "time": 20.6,
+      "title": "深靛 Diff 与窄屏",
+      "image": "shot-07.png"
+    },
+    {
+      "time": 28,
+      "title": "尚兴广场终局",
+      "image": "shot-08.png"
+    }
+  ],
+  "videoSha256": "eebac54eac8ba614c16f58a24d443e9e6756fd2333c2df00a1571a0dc1059bcd"
+}
