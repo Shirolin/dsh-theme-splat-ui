@@ -7,9 +7,12 @@ const require = createRequire(import.meta.url)
 const themePackage = '@deepseek-ai/dsh-client-ui-theme'
 const cssModulePattern = /var \w+_css_default = "((?:[^"\\]|\\.)*)";/g
 const allCssModulePattern = /(?:var \w+_css_default|const css(?:\$\d+)?) = "((?:[^"\\]|\\.)*)";/g
+const templateCssModulePattern = /"[^"]+\.css"\s*:\s*\{\s*text\s*:\s*\w+\s*=>\s*`((?:[^`\\]|\\.)*)`/g
 
 function extractCssModules(source, pattern) {
-  return [...source.matchAll(pattern)].map((match) => match[1].replaceAll('\\"', '"').replaceAll('\\\\', '\\')).join('\n')
+  const legacy = [...source.matchAll(pattern)].map((match) => match[1].replaceAll('\\"', '"').replaceAll('\\\\', '\\'))
+  const modern = [...source.matchAll(templateCssModulePattern)].map((match) => match[1].replaceAll('\\`', '`').replaceAll('\\$', '$').replaceAll('\\\\', '\\'))
+  return [...legacy, ...modern].join('\n')
 }
 
 export const REQUIRED_RUNTIME_PATHS = [

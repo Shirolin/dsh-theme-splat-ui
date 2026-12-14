@@ -117,7 +117,7 @@ export const PUBLIC_SLOTS = [
   ['sidebarBrandMark', 'sidebar.brand.mark', 'sidebar', 'single', 'root', true],
   ['sidebarBrandName', 'sidebar.brand.name', 'sidebar', 'single', 'root', true],
   ['heroBrandMark', 'conversation.hero.brand.mark', 'conversation', 'single', 'root', true],
-  ['appearanceTab', 'settings.plugins.tab', 'settings-plugins', null, null, false],
+  ['appearanceTab', 'settings.section', 'settings', null, null, false],
 ].map(([key, name, shortName, kind, scope, required]) => {
   const evidence = source(shortName, name, kind === null ? 'lib/client.js' : 'lib/types/client/contract/slots.d.ts')
   return { key, name, kind, scope, required, priority: kind === null ? null : -100, purpose: '品牌或墨街外观的公开 Slot', evidence, probe: evidence }

@@ -100,7 +100,7 @@ test('client runtime tracks host locale switches and cleans up CSS vars on dispo
             return typeof clean === 'function' ? clean : () => {}
           },
           register(options) {
-            if (options.name === 'settings.plugins.tab') {
+            if (options.name === 'settings.section') {
               registeredTabOptions = options
               injectedLocaleStore = options.inject?.().locale
             }
@@ -190,7 +190,7 @@ test('client runtime falls back to ja/ko when host locale is en or absent, and t
               return typeof clean === 'function' ? clean : () => {}
             },
             register(options) {
-              if (options.name === 'settings.plugins.tab') {
+              if (options.name === 'settings.section') {
                 registeredTabOptions = options
                 injectedLocaleStore = options.inject?.().locale
               }
@@ -242,7 +242,7 @@ test('client runtime tolerates Cordis-style throwing ctx.locale getter without i
             return typeof clean === 'function' ? clean : () => {}
           },
           register(options) {
-            if (options.name === 'settings.plugins.tab') {
+            if (options.name === 'settings.section') {
               registeredTabOptions = options
             }
             return () => {}

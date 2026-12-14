@@ -199,7 +199,7 @@ test('appearance green switching sets data-splat-green, updates ThemeRuntime lay
           return typeof clean === 'function' ? clean : () => {}
         },
         register(options) {
-          if (options.name === 'settings.plugins.tab' && typeof options.inject === 'function') {
+          if (options.name === 'settings.section' && typeof options.inject === 'function') {
             appearanceStore = options.inject().appearance
           }
           return () => {}
@@ -213,7 +213,7 @@ test('appearance green switching sets data-splat-green, updates ThemeRuntime lay
 
     loadedModule.apply(ctx)
     const html = dom.window.document.documentElement
-    assert.ok(appearanceStore, 'appearance store should be injected into settings.plugins.tab')
+    assert.ok(appearanceStore, 'appearance store should be injected into settings.section')
     assert.equal(html.getAttribute('data-splat-green'), 'joycon')
     assert.equal(activeLayers.has('dsh-theme-splat-ui:appearance'), false)
 
@@ -288,7 +288,7 @@ test('appearance edition switching sets data-splat-edition/s1-side, updates Them
           return typeof clean === 'function' ? clean : () => {}
         },
         register(options) {
-          if (options.name === 'settings.plugins.tab' && typeof options.inject === 'function') {
+          if (options.name === 'settings.section' && typeof options.inject === 'function') {
             appearanceStore = options.inject().appearance
           }
           return () => {}
@@ -302,7 +302,7 @@ test('appearance edition switching sets data-splat-edition/s1-side, updates Them
 
     loadedModule.apply(ctx)
     const html = dom.window.document.documentElement
-    assert.ok(appearanceStore, 'appearance store should be injected into settings.plugins.tab')
+    assert.ok(appearanceStore, 'appearance store should be injected into settings.section')
     assert.equal(html.getAttribute('data-splat-edition'), 'splatoon2')
     assert.equal(html.getAttribute('data-splat-s1-side'), 'orange')
     assert.equal(activeLayers.has('dsh-theme-splat-ui:appearance'), false)

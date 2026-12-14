@@ -17,7 +17,7 @@ interface SlotRegistrationOptions {
   name: string
   locale?: string
   priority?: number
-  /** List-slot entry id (`settings.plugins.tab` and friends). */
+  /** List-slot entry id (`settings.section` and friends). */
   id?: string
   /** Optional ordering among a list slot's entries. */
   order?: number
