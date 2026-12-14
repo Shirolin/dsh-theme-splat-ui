@@ -1,6 +1,6 @@
 {
   "name": "dsh-theme-splat-ui",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "SPLAT-STREET, a dual-era Splatoon 2 (Inkopolis Square green/pink) & Splatoon 1 (Inkopolis Plaza orange/blue) DSH theme with continuous canvas ink density and day/night palettes",
   "icon": "./assets/icon-256.png",
   "repository": {
