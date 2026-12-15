@@ -1,0 +1,75 @@
+{
+  "status": "pass",
+  "mode": "samples-only",
+  "edition": "splatoon1-vertical",
+  "verifiedAt": "2026-12-15T06:06:23.951Z",
+  "spec": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 30,
+    "totalFrames": 900,
+    "staticEndStart": 27.5
+  },
+  "frameChecks": {
+    "checked": 24,
+    "nonTransitionChecked": 15,
+    "shotsCovered": 8,
+    "shotsSeen": [1, 2, 3, 4, 5, 6, 7, 8],
+    "transitionTypes": ["clapper-snap", "slosher-arc", "charger-beam", "super-jump-drop", "kraken-spiral", "zapfish-flash"],
+    "textSafeArea": [40, 44, 1040, 1396],
+    "textOverflowCount": 0,
+    "safeAreaViolations": 0,
+    "nonTxParticleOverlaps": 0
+  },
+  "determinism": [
+    {
+      "time": 18,
+      "sha256": "85c77ee774fe89e954fbacb54a2f06ffb22301cefb8adbacc202b2e32381ed59"
+    },
+    {
+      "time": 8.9,
+      "sha256": "1f3f10658297cfffdc7f1482fe4dde5feab51d871f8cf5e20fe8769f92d11061"
+    },
+    {
+      "time": 18,
+      "sha256": "85c77ee774fe89e954fbacb54a2f06ffb22301cefb8adbacc202b2e32381ed59"
+    },
+    {
+      "time": 27.5,
+      "sha256": "08964b27d9aab20ce7cfd958f79ccd181469ba483316b43d55f78a0bb54bebf3"
+    },
+    {
+      "time": 28.5,
+      "sha256": "08964b27d9aab20ce7cfd958f79ccd181469ba483316b43d55f78a0bb54bebf3"
+    },
+    {
+      "time": 29.9666667,
+      "sha256": "08964b27d9aab20ce7cfd958f79ccd181469ba483316b43d55f78a0bb54bebf3"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Nunito",
+      "weight": "400",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "700",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "900",
+      "status": "loaded"
+    }
+  ],
+  "protectedIntegrity": {
+    "intact": true,
+    "s2CheckedCount": 23,
+    "s1LandscapeCheckedCount": 13,
+    "checkedCount": 36,
+    "method": "git-head-diff+video-sha256"
+  }
+}

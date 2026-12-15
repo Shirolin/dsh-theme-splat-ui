@@ -1,0 +1,81 @@
+{
+  "width": 1080,
+  "height": 1440,
+  "logicalStage": {
+    "width": 1080,
+    "height": 1440
+  },
+  "sampling": {
+    "width": 2160,
+    "height": 2880,
+    "dsf": 2
+  },
+  "fps": 30,
+  "duration": 30,
+  "frames": 900,
+  "elapsedSeconds": 176.55,
+  "determinism": [
+    {
+      "time": 18,
+      "sha256": "85c77ee774fe89e954fbacb54a2f06ffb22301cefb8adbacc202b2e32381ed59"
+    },
+    {
+      "time": 8.9,
+      "sha256": "1f3f10658297cfffdc7f1482fe4dde5feab51d871f8cf5e20fe8769f92d11061"
+    },
+    {
+      "time": 18,
+      "sha256": "85c77ee774fe89e954fbacb54a2f06ffb22301cefb8adbacc202b2e32381ed59"
+    },
+    {
+      "time": 27.5,
+      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+    },
+    {
+      "time": 28.5,
+      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+    },
+    {
+      "time": 29.9666667,
+      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Nunito",
+      "weight": "400",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "700",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "900",
+      "status": "loaded"
+    }
+  ],
+  "consoleErrors": [],
+  "sourceSha256": {
+    "stage-s1-vertical.html": "85a2945f70b086ad4f00f12b993da5e1aba684bfb3ac0d9b6fce9fa8be2f41a3",
+    "s1-vertical.css": "1f52ea0ff3dd2d7970ea88daca415bff4083a2a51e4a0cb4f4d4372541525745",
+    "film-s1-vertical.js": "ffae94f3a8330d9351ad6ea7245f69ea299d66225f4d7100cf03415055246c3b",
+    "s1-copy.js": "901811a33cbf20129c1a99e2749573e6c4e02fab8c2d0046f49015852b10bf14",
+    "s1-vertical-transitions.js": "43b85b8ac66b747e6d0d7b8c13d46fdff0dd8840314083a414b491761d028dc8",
+    "s1-transitions.js": "0e1f73fe4e70575a6ee9ba94b6fadd6b988fcc7c4aca332e6ac9e70610c74c31"
+  },
+  "summary": {
+    "totalFrames": 900,
+    "safeAreaViolationCount": 0,
+    "textOverflowCount": 0,
+    "particleOverlapCount": 0,
+    "nonTransitionParticleOverlapCount": 0,
+    "maxSafeAreaViolations": 0,
+    "maxTextOverflowCount": 0,
+    "maxParticleOverlaps": 0,
+    "shotsSeen": [1, 2, 3, 4, 5, 6, 7, 8],
+    "transitionsSeen": ["clapper-snap", "slosher-arc", "charger-beam", "super-jump-drop", "kraken-spiral", "zapfish-flash"]
+  }
+}

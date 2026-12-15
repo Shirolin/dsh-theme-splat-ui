@@ -1,0 +1,4313 @@
+{
+  "mode": "samples",
+  "generatedAt": "2026-12-15T06:06:08.985Z",
+  "elapsedSeconds": 14.579,
+  "width": 1080,
+  "height": 1440,
+  "sampling": {
+    "width": 2160,
+    "height": 2880,
+    "dsf": 2
+  },
+  "spec": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 30,
+    "totalFrames": 900,
+    "staticEndStart": 27.5,
+    "shots": [
+      {
+        "id": 1,
+        "code": "01",
+        "start": 0,
+        "end": 2.6,
+        "cutStart": 0,
+        "cutEnd": 2.6,
+        "mode": "light",
+        "team": "orange",
+        "layoutPreset": "clapper-open",
+        "headline": "尚兴广场，开涂！",
+        "headlineLines": ["尚兴广场，开涂！"],
+        "arcadeTag": "INKOPOLIS TV // LIVE 01",
+        "subCopy": "2015 尚兴广场 · 大鲶鱼海螺塔 01 实况",
+        "goStickerAt": 0.95,
+        "transitionIn": {
+          "id": "00-01",
+          "start": 0,
+          "end": 0.45,
+          "cutAt": 0.28,
+          "type": "clapper-snap",
+          "fromShot": 1,
+          "toShot": 1,
+          "primaryColor": "#FFE119",
+          "secondaryColor": "#FF8414",
+          "tertiaryColor": "#2558FF",
+          "hasFullCover": true,
+          "hasClipReveal": false,
+          "cardAreaOnly": false,
+          "angleDeg": -8
+        },
+        "transitionOut": {
+          "id": "01-02",
+          "start": 2.3,
+          "end": 2.85,
+          "cutAt": 2.6,
+          "type": "slosher-arc",
+          "fromShot": 1,
+          "toShot": 2,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#2558FF",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": -16
+        }
+      },
+      {
+        "id": 2,
+        "code": "02",
+        "start": 2.6,
+        "end": 6.2,
+        "cutStart": 2.6,
+        "cutEnd": 6.2,
+        "mode": "light",
+        "team": "orange",
+        "layoutPreset": "plaza-pan",
+        "headline": "暖纸街头，2015 满涂。",
+        "headlineLines": ["暖纸街头，", "2015 满涂。"],
+        "arcadeTag": "STAGE 01 // 尚兴白昼",
+        "subCopy": "暖纸海报质感 × 45° 丝网斜纹 × 干刷双墨",
+        "zoomAt": 4.1,
+        "specs": [
+          {
+            "code": "01",
+            "label": "暖纸画布",
+            "value": "#F6F3E8 海报纸底"
+          },
+          {
+            "code": "02",
+            "label": "45° 丝网",
+            "value": "复古杂志印刷斜纹"
+          },
+          {
+            "code": "03",
+            "label": "干刷双墨",
+            "value": "活力橙 × 电光钴蓝"
+          }
+        ],
+        "transitionIn": {
+          "id": "01-02",
+          "start": 2.3,
+          "end": 2.85,
+          "cutAt": 2.6,
+          "type": "slosher-arc",
+          "fromShot": 1,
+          "toShot": 2,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#2558FF",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": -16
+        },
+        "transitionOut": {
+          "id": "02-03",
+          "start": 5.85,
+          "end": 6.55,
+          "cutAt": 6.2,
+          "aimAt": 5.95,
+          "type": "charger-beam",
+          "fromShot": 2,
+          "toShot": 3,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#2558FF",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": -12
+        }
+      },
+      {
+        "id": 3,
+        "code": "03",
+        "start": 6.2,
+        "end": 10.2,
+        "cutStart": 6.2,
+        "cutEnd": 10.2,
+        "mode": "light",
+        "team": "versus",
+        "layoutPreset": "faction-split",
+        "headline": "橙方还是蓝方？主场你来选。",
+        "headlineLines": ["橙方还是蓝方？主场你来选。"],
+        "arcadeTag": "TEAM SWAP // 橙 × 钴蓝",
+        "subCopy": "S1 独有双阵营实时互换 · 一键切换整套主墨色",
+        "swapAt": 8.1,
+        "transitionIn": {
+          "id": "02-03",
+          "start": 5.85,
+          "end": 6.55,
+          "cutAt": 6.2,
+          "aimAt": 5.95,
+          "type": "charger-beam",
+          "fromShot": 2,
+          "toShot": 3,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#2558FF",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": -12
+        },
+        "transitionOut": {
+          "id": "03-04",
+          "start": 9.8,
+          "end": 10.6,
+          "cutAt": 10.2,
+          "lockAt": 9.9,
+          "type": "super-jump-drop",
+          "fromShot": 3,
+          "toShot": 4,
+          "primaryColor": "#2558FF",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#FF8414",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": 4,
+        "code": "04",
+        "start": 10.2,
+        "end": 13.8,
+        "cutStart": 10.2,
+        "cutEnd": 13.8,
+        "mode": "light",
+        "team": "blue",
+        "layoutPreset": "manga-triptych",
+        "headline": "斜杠、输入、设置，一格不漏。",
+        "headlineLines": ["斜杠、输入、设置，一格不漏。"],
+        "arcadeTag": "GAMEPAD UI // 交互细节",
+        "subCopy": "3px 粗黑框漫画分格 · 迷你 GamePad 战术雷达",
+        "panel1At": 10.75,
+        "panel2At": 11.45,
+        "transitionIn": {
+          "id": "03-04",
+          "start": 9.8,
+          "end": 10.6,
+          "cutAt": 10.2,
+          "lockAt": 9.9,
+          "type": "super-jump-drop",
+          "fromShot": 3,
+          "toShot": 4,
+          "primaryColor": "#2558FF",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#FF8414",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": 0
+        },
+        "transitionOut": {
+          "id": "04-05",
+          "start": 13.35,
+          "end": 14.3,
+          "cutAt": 13.8,
+          "buildupAt": 13.45,
+          "type": "kraken-spiral",
+          "fromShot": 4,
+          "toShot": 5,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#2B5EFF",
+          "tertiaryColor": "#FFE119",
+          "hasFullCover": true,
+          "hasClipReveal": false,
+          "cardAreaOnly": false,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": 5,
+        "code": "05",
+        "start": 13.8,
+        "end": 16,
+        "cutStart": 13.8,
+        "cutEnd": 16,
+        "mode": "dark",
+        "team": "fest",
+        "layoutPreset": "fest-beacon",
+        "headline": "祭典点灯！尚兴入夜！",
+        "headlineLines": ["祭典点灯！尚兴入夜！"],
+        "arcadeTag": "SPLATFEST // 橙 VS 蓝",
+        "beaconTitle": "SPLATFEST // 午夜尚兴",
+        "subCopy": "#151722 深靛网格夜空 · 霓虹海螺塔 01 点亮",
+        "transitionIn": {
+          "id": "04-05",
+          "start": 13.35,
+          "end": 14.3,
+          "cutAt": 13.8,
+          "buildupAt": 13.45,
+          "type": "kraken-spiral",
+          "fromShot": 4,
+          "toShot": 5,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#2B5EFF",
+          "tertiaryColor": "#FFE119",
+          "hasFullCover": true,
+          "hasClipReveal": false,
+          "cardAreaOnly": false,
+          "angleDeg": 0
+        },
+        "transitionOut": {
+          "id": "05-06",
+          "start": 15.7,
+          "end": 16.3,
+          "cutAt": 16,
+          "aimAt": 15.78,
+          "type": "charger-beam",
+          "fromShot": 5,
+          "toShot": 6,
+          "primaryColor": "#2B5EFF",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#FF8414",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": 14
+        }
+      },
+      {
+        "id": 6,
+        "code": "06",
+        "start": 16,
+        "end": 19.6,
+        "cutStart": 16,
+        "cutEnd": 19.6,
+        "mode": "dark",
+        "team": "blue",
+        "layoutPreset": "cobalt-night",
+        "headline": "深靛夜空，电光钴蓝全开。",
+        "headlineLines": ["深靛夜空，", "电光钴蓝全开。"],
+        "arcadeTag": "NIGHT ARENA // 零反相调校",
+        "subCopy": "深靛夜幕独立校色，电光钴蓝与暖白字阶清晰并存。",
+        "captionLines": ["深靛底色零反相独立校色，", "电光钴蓝与暖白字阶锐利清晰。"],
+        "swatchesAt": 17.4,
+        "swatches": [
+          {
+            "hex": "#151722",
+            "name": "祭典深靛",
+            "tag": "NIGHT INDIGO",
+            "fg": "#FFFBE7"
+          },
+          {
+            "hex": "#2B5EFF",
+            "name": "电光钴蓝",
+            "tag": "ELECTRIC COBALT",
+            "fg": "#FFFBE7"
+          },
+          {
+            "hex": "#FF8414",
+            "name": "祭典热橙",
+            "tag": "SPLAT ORANGE",
+            "fg": "#141412"
+          }
+        ],
+        "transitionIn": {
+          "id": "05-06",
+          "start": 15.7,
+          "end": 16.3,
+          "cutAt": 16,
+          "aimAt": 15.78,
+          "type": "charger-beam",
+          "fromShot": 5,
+          "toShot": 6,
+          "primaryColor": "#2B5EFF",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#FF8414",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": 14
+        },
+        "transitionOut": {
+          "id": "06-07",
+          "start": 19.25,
+          "end": 19.95,
+          "cutAt": 19.6,
+          "type": "slosher-arc",
+          "fromShot": 6,
+          "toShot": 7,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#2B5EFF",
+          "tertiaryColor": "#FFE119",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": 16
+        }
+      },
+      {
+        "id": 7,
+        "code": "07",
+        "start": 19.6,
+        "end": 23.8,
+        "cutStart": 19.6,
+        "cutEnd": 23.8,
+        "mode": "dark",
+        "team": "versus",
+        "layoutPreset": "radar-focus",
+        "headline": "代码、Diff、窄屏，夜战一样清。",
+        "headlineLines": ["代码、Diff、窄屏，", "夜战一样清。"],
+        "arcadeTag": "PRO LOG // 全组件深靛统一",
+        "subCopy": "#1D2133 标题栏 · #121520 正文 · 390px 窄屏响应",
+        "swapAt": 21.7,
+        "internalTransition": {
+          "id": "07-swap",
+          "start": 21.45,
+          "end": 21.95,
+          "cutAt": 21.7,
+          "lockAt": 21.52,
+          "type": "super-jump-drop",
+          "fromShot": 7,
+          "toShot": 7,
+          "primaryColor": "#2B5EFF",
+          "secondaryColor": "#FFE119",
+          "tertiaryColor": "#FF8414",
+          "hasFullCover": false,
+          "hasClipReveal": false,
+          "cardAreaOnly": true,
+          "angleDeg": 0
+        },
+        "transitionIn": {
+          "id": "06-07",
+          "start": 19.25,
+          "end": 19.95,
+          "cutAt": 19.6,
+          "type": "slosher-arc",
+          "fromShot": 6,
+          "toShot": 7,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#2B5EFF",
+          "tertiaryColor": "#FFE119",
+          "hasFullCover": false,
+          "hasClipReveal": true,
+          "cardAreaOnly": false,
+          "angleDeg": 16
+        },
+        "transitionOut": {
+          "id": "07-08",
+          "start": 23.4,
+          "end": 24.2,
+          "cutAt": 23.8,
+          "type": "zapfish-flash",
+          "fromShot": 7,
+          "toShot": 8,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#2B5EFF",
+          "tertiaryColor": "#FFE119",
+          "hasFullCover": true,
+          "hasClipReveal": false,
+          "cardAreaOnly": false,
+          "angleDeg": 14
+        }
+      },
+      {
+        "id": 8,
+        "code": "08",
+        "start": 23.8,
+        "end": 30,
+        "cutStart": 23.8,
+        "cutEnd": 30,
+        "mode": "split",
+        "team": "versus",
+        "layoutPreset": "plaza-finale",
+        "headline": "尚兴广场 01 · 一键开涂！",
+        "headlineLines": ["尚兴广场 01 · 一键开涂！"],
+        "arcadeTag": "GAME! // S1 & S2 双世代支持",
+        "brandTitle": "SPLAT-STREET · 01",
+        "dualGenBadge": "S1 & S2 双世代支持",
+        "turfFightStart": 24.1,
+        "turfLockAt": 26.8,
+        "transitionIn": {
+          "id": "07-08",
+          "start": 23.4,
+          "end": 24.2,
+          "cutAt": 23.8,
+          "type": "zapfish-flash",
+          "fromShot": 7,
+          "toShot": 8,
+          "primaryColor": "#FF8414",
+          "secondaryColor": "#2B5EFF",
+          "tertiaryColor": "#FFE119",
+          "hasFullCover": true,
+          "hasClipReveal": false,
+          "cardAreaOnly": false,
+          "angleDeg": 14
+        },
+        "transitionOut": null
+      }
+    ],
+    "transitions": [
+      {
+        "id": "00-01",
+        "start": 0,
+        "end": 0.45,
+        "cutAt": 0.28,
+        "type": "clapper-snap",
+        "fromShot": 1,
+        "toShot": 1,
+        "primaryColor": "#FFE119",
+        "secondaryColor": "#FF8414",
+        "tertiaryColor": "#2558FF",
+        "hasFullCover": true,
+        "hasClipReveal": false,
+        "cardAreaOnly": false,
+        "angleDeg": -8
+      },
+      {
+        "id": "01-02",
+        "start": 2.3,
+        "end": 2.85,
+        "cutAt": 2.6,
+        "type": "slosher-arc",
+        "fromShot": 1,
+        "toShot": 2,
+        "primaryColor": "#FF8414",
+        "secondaryColor": "#FFE119",
+        "tertiaryColor": "#2558FF",
+        "hasFullCover": false,
+        "hasClipReveal": true,
+        "cardAreaOnly": false,
+        "angleDeg": -16
+      },
+      {
+        "id": "02-03",
+        "start": 5.85,
+        "end": 6.55,
+        "cutAt": 6.2,
+        "aimAt": 5.95,
+        "type": "charger-beam",
+        "fromShot": 2,
+        "toShot": 3,
+        "primaryColor": "#FF8414",
+        "secondaryColor": "#FFE119",
+        "tertiaryColor": "#2558FF",
+        "hasFullCover": false,
+        "hasClipReveal": true,
+        "cardAreaOnly": false,
+        "angleDeg": -12
+      },
+      {
+        "id": "03-04",
+        "start": 9.8,
+        "end": 10.6,
+        "cutAt": 10.2,
+        "lockAt": 9.9,
+        "type": "super-jump-drop",
+        "fromShot": 3,
+        "toShot": 4,
+        "primaryColor": "#2558FF",
+        "secondaryColor": "#FFE119",
+        "tertiaryColor": "#FF8414",
+        "hasFullCover": false,
+        "hasClipReveal": true,
+        "cardAreaOnly": false,
+        "angleDeg": 0
+      },
+      {
+        "id": "04-05",
+        "start": 13.35,
+        "end": 14.3,
+        "cutAt": 13.8,
+        "buildupAt": 13.45,
+        "type": "kraken-spiral",
+        "fromShot": 4,
+        "toShot": 5,
+        "primaryColor": "#FF8414",
+        "secondaryColor": "#2B5EFF",
+        "tertiaryColor": "#FFE119",
+        "hasFullCover": true,
+        "hasClipReveal": false,
+        "cardAreaOnly": false,
+        "angleDeg": 0
+      },
+      {
+        "id": "05-06",
+        "start": 15.7,
+        "end": 16.3,
+        "cutAt": 16,
+        "aimAt": 15.78,
+        "type": "charger-beam",
+        "fromShot": 5,
+        "toShot": 6,
+        "primaryColor": "#2B5EFF",
+        "secondaryColor": "#FFE119",
+        "tertiaryColor": "#FF8414",
+        "hasFullCover": false,
+        "hasClipReveal": true,
+        "cardAreaOnly": false,
+        "angleDeg": 14
+      },
+      {
+        "id": "06-07",
+        "start": 19.25,
+        "end": 19.95,
+        "cutAt": 19.6,
+        "type": "slosher-arc",
+        "fromShot": 6,
+        "toShot": 7,
+        "primaryColor": "#FF8414",
+        "secondaryColor": "#2B5EFF",
+        "tertiaryColor": "#FFE119",
+        "hasFullCover": false,
+        "hasClipReveal": true,
+        "cardAreaOnly": false,
+        "angleDeg": 16
+      },
+      {
+        "id": "07-swap",
+        "start": 21.45,
+        "end": 21.95,
+        "cutAt": 21.7,
+        "lockAt": 21.52,
+        "type": "super-jump-drop",
+        "fromShot": 7,
+        "toShot": 7,
+        "primaryColor": "#2B5EFF",
+        "secondaryColor": "#FFE119",
+        "tertiaryColor": "#FF8414",
+        "hasFullCover": false,
+        "hasClipReveal": false,
+        "cardAreaOnly": true,
+        "angleDeg": 0
+      },
+      {
+        "id": "07-08",
+        "start": 23.4,
+        "end": 24.2,
+        "cutAt": 23.8,
+        "type": "zapfish-flash",
+        "fromShot": 7,
+        "toShot": 8,
+        "primaryColor": "#FF8414",
+        "secondaryColor": "#2B5EFF",
+        "tertiaryColor": "#FFE119",
+        "hasFullCover": true,
+        "hasClipReveal": false,
+        "cardAreaOnly": false,
+        "angleDeg": 14
+      }
+    ]
+  },
+  "fonts": [
+    {
+      "family": "Nunito",
+      "weight": "400",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "700",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "weight": "900",
+      "status": "loaded"
+    }
+  ],
+  "consoleErrors": [],
+  "sourceSha256": {
+    "stage-s1-vertical.html": "85a2945f70b086ad4f00f12b993da5e1aba684bfb3ac0d9b6fce9fa8be2f41a3",
+    "s1-vertical.css": "1f52ea0ff3dd2d7970ea88daca415bff4083a2a51e4a0cb4f4d4372541525745",
+    "film-s1-vertical.js": "28dfc31e6420911021190372e698e472bedcf445b2d66e88064a88070730282a",
+    "s1-copy.js": "901811a33cbf20129c1a99e2749573e6c4e02fab8c2d0046f49015852b10bf14",
+    "s1-vertical-transitions.js": "43b85b8ac66b747e6d0d7b8c13d46fdff0dd8840314083a414b491761d028dc8",
+    "s1-transitions.js": "0e1f73fe4e70575a6ee9ba94b6fadd6b988fcc7c4aca332e6ac9e70610c74c31"
+  },
+  "summary": {
+    "totalFrames": 16,
+    "safeAreaViolationCount": 0,
+    "textOverflowCount": 0,
+    "particleOverlapCount": 0,
+    "nonTransitionParticleOverlapCount": 0,
+    "maxSafeAreaViolations": 0,
+    "maxTextOverflowCount": 0,
+    "maxParticleOverlaps": 0,
+    "shotsSeen": [1, 2, 3, 4, 5, 6, 7, 8],
+    "transitionsSeen": ["clapper-snap", "slosher-arc", "charger-beam", "super-jump-drop", "kraken-spiral", "zapfish-flash"]
+  },
+  "samples": [
+    {
+      "id": "shot-01-clapper",
+      "file": "shot-01-clapper.png",
+      "t": 1.35,
+      "kind": "shot",
+      "label": "Shot 01 · 尚兴开涂",
+      "diagnostics": {
+        "t": 1.35,
+        "shotId": 1,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 44,
+            "y": 100,
+            "w": 286.4,
+            "h": 58
+          },
+          {
+            "x": 42,
+            "y": 166.7,
+            "w": 1006,
+            "h": 510
+          },
+          {
+            "x": 786,
+            "y": 96,
+            "w": 252,
+            "h": 110
+          },
+          {
+            "x": 50,
+            "y": 698,
+            "w": 980,
+            "h": 182
+          },
+          {
+            "x": 60,
+            "y": 888,
+            "w": 960,
+            "h": 56
+          },
+          {
+            "x": 44,
+            "y": 972,
+            "w": 1002,
+            "h": 192
+          },
+          {
+            "x": 44,
+            "y": 1176,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 377,
+            "y": 1176,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 710,
+            "y": 1176,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "clapper-open",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 52,
+            "y": 176.7,
+            "w": 976,
+            "h": 480,
+            "name": "s1-hero-orange-light"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "INKOPOLIS TV // LIVE 01",
+            "x": 78.8,
+            "y": 113.87,
+            "w": 224.94,
+            "h": 24.7
+          },
+          {
+            "value": "LIVE // 01",
+            "x": 824.62,
+            "y": 119.29,
+            "w": 173.56,
+            "h": 54.1
+          },
+          {
+            "value": "尚兴广场，开涂！",
+            "x": 176,
+            "y": 713,
+            "w": 674,
+            "h": 94
+          },
+          {
+            "value": "2015 尚兴广场 · 大鲶鱼海螺塔 01 实况",
+            "x": 278.47,
+            "y": 896.23,
+            "w": 523.06,
+            "h": 34
+          },
+          {
+            "value": "SPLATOON 1 · INKOPOLIS PLAZA EDITION",
+            "x": 212,
+            "y": 1020.75,
+            "w": 592.79,
+            "h": 25
+          },
+          {
+            "value": "暖纸街头海报 × 活力橙电光钴蓝双主场 × 午夜祭典",
+            "x": 213,
+            "y": 1073.03,
+            "w": 561.6,
+            "h": 29
+          },
+          {
+            "value": "尚兴广场",
+            "x": 146,
+            "y": 1258.23,
+            "w": 122,
+            "h": 34
+          },
+          {
+            "value": "暖纸丝网白昼",
+            "x": 145,
+            "y": 1307.83,
+            "w": 125,
+            "h": 24
+          },
+          {
+            "value": "海螺塔视觉",
+            "x": 463,
+            "y": 1257.23,
+            "w": 154,
+            "h": 35
+          },
+          {
+            "value": "大鲶鱼主题灯牌",
+            "x": 468,
+            "y": 1307.83,
+            "w": 144,
+            "h": 24
+          },
+          {
+            "value": "双阵营涂墨",
+            "x": 796,
+            "y": 1257.23,
+            "w": 154,
+            "h": 34
+          },
+          {
+            "value": "活力橙 × 钴蓝",
+            "x": 809.58,
+            "y": 1307.83,
+            "w": 126.84,
+            "h": 24
+          },
+          {
+            "value": "ORANGE 59.2%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "40.8% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:29",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "01",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 1,
+          "rejected": 25,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-02-plaza",
+      "file": "shot-02-plaza.png",
+      "t": 4.4,
+      "kind": "shot",
+      "label": "Shot 02 · 海螺塔主舞台",
+      "diagnostics": {
+        "t": 4.4,
+        "shotId": 2,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 42,
+            "y": 92,
+            "w": 246.3,
+            "h": 56
+          },
+          {
+            "x": 38,
+            "y": 138,
+            "w": 1000,
+            "h": 124
+          },
+          {
+            "x": 40,
+            "y": 262.4,
+            "w": 1010,
+            "h": 740
+          },
+          {
+            "x": 40,
+            "y": 1010,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 375,
+            "y": 1010,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 710,
+            "y": 1010,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 42,
+            "y": 1244,
+            "w": 1000,
+            "h": 138
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "plaza-pan",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 50,
+            "y": 272.4,
+            "w": 980,
+            "h": 710,
+            "name": "s1-workspace-orange-light"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "STAGE 01 // 尚兴白昼",
+            "x": 76.77,
+            "y": 104.27,
+            "w": 185.69,
+            "h": 25.88
+          },
+          {
+            "value": "暖纸街头，2015 满涂。",
+            "x": 51,
+            "y": 150,
+            "w": 641.9,
+            "h": 67
+          },
+          {
+            "value": "暖纸画布",
+            "x": 139.89,
+            "y": 1110.68,
+            "w": 131.55,
+            "h": 38.05
+          },
+          {
+            "value": "#F6F3E8 海报纸底",
+            "x": 119.84,
+            "y": 1165.47,
+            "w": 172.2,
+            "h": 26.7
+          },
+          {
+            "value": "45° 丝网",
+            "x": 475.67,
+            "y": 1110.94,
+            "w": 127.42,
+            "h": 36.55
+          },
+          {
+            "value": "复古杂志印刷斜纹",
+            "x": 456.13,
+            "y": 1165.81,
+            "w": 165.28,
+            "h": 26.01
+          },
+          {
+            "value": "干刷双墨",
+            "x": 808.93,
+            "y": 1111.03,
+            "w": 132.37,
+            "h": 37.38
+          },
+          {
+            "value": "活力橙 × 电光钴蓝",
+            "x": 792.09,
+            "y": 1165.95,
+            "w": 167.08,
+            "h": 25.75
+          },
+          {
+            "value": "INKOPOLIS // 2015",
+            "x": 173,
+            "y": 1276.27,
+            "w": 242.96,
+            "h": 26
+          },
+          {
+            "value": "暖纸印刷质感 × 45° 复古丝网 × 高反差街头双墨",
+            "x": 172,
+            "y": 1315.06,
+            "w": 447.81,
+            "h": 25
+          },
+          {
+            "value": "ORANGE 60.2%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "39.8% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:26",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "02",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 26,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-03-split-a",
+      "file": "shot-03-split-a.png",
+      "t": 7.2,
+      "kind": "shot",
+      "label": "Shot 03A · 橙蓝分屏",
+      "diagnostics": {
+        "t": 7.2,
+        "shotId": 3,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 42,
+            "y": 90,
+            "w": 276.8,
+            "h": 56
+          },
+          {
+            "x": 686,
+            "y": 90,
+            "w": 289.3,
+            "h": 56
+          },
+          {
+            "x": 42,
+            "y": 88,
+            "w": 996,
+            "h": 136
+          },
+          {
+            "x": 40,
+            "y": 219.3,
+            "w": 1008,
+            "h": 736
+          },
+          {
+            "x": 40,
+            "y": 953.6,
+            "w": 370,
+            "h": 440
+          },
+          {
+            "x": 408,
+            "y": 956,
+            "w": 638,
+            "h": 270
+          },
+          {
+            "x": 408,
+            "y": 1226,
+            "w": 318,
+            "h": 164
+          },
+          {
+            "x": 726,
+            "y": 1226,
+            "w": 318,
+            "h": 164
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "faction-split",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 50,
+            "y": 229.26676112647706,
+            "w": 980,
+            "h": 708,
+            "name": "s1-faction-ink-wash"
+          },
+          {
+            "x": 50,
+            "y": 963.6,
+            "w": 342,
+            "h": 412,
+            "name": "s1-appearance-s1-orange"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "TEAM SWAP // 橙 × 钴蓝",
+            "x": 75.81,
+            "y": 102.37,
+            "w": 216.17,
+            "h": 25.76
+          },
+          {
+            "value": "TEAM ORANGE · 点击切换",
+            "x": 719.82,
+            "y": 102.26,
+            "w": 228.67,
+            "h": 26.38
+          },
+          {
+            "value": "橙方还是蓝方？主场你来选。",
+            "x": 48,
+            "y": 147,
+            "w": 720,
+            "h": 61
+          },
+          {
+            "value": "STEP 01 // 点击切换对战阵营",
+            "x": 560,
+            "y": 1007.83,
+            "w": 269.56,
+            "h": 24
+          },
+          {
+            "value": "橙方主场 → 蓝方主场",
+            "x": 560,
+            "y": 1061.17,
+            "w": 366.74,
+            "h": 42
+          },
+          {
+            "value": "侧栏、海螺塔主视觉与输入框同步换色",
+            "x": 560,
+            "y": 1132.31,
+            "w": 378,
+            "h": 26
+          },
+          {
+            "value": "橙方主场",
+            "x": 436,
+            "y": 1289.23,
+            "w": 123,
+            "h": 35
+          },
+          {
+            "value": "#FF8414",
+            "x": 436,
+            "y": 1337.97,
+            "w": 86.31,
+            "h": 18
+          },
+          {
+            "value": "蓝方主场",
+            "x": 754,
+            "y": 1289.23,
+            "w": 123,
+            "h": 35
+          },
+          {
+            "value": "#2B5EFF",
+            "x": 754,
+            "y": 1337.97,
+            "w": 86.31,
+            "h": 18
+          },
+          {
+            "value": "ORANGE 56.1%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "43.9% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:22",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "03",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 26,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-03-split-swap",
+      "file": "shot-03-split-swap.png",
+      "t": 8.42,
+      "kind": "shot",
+      "label": "Shot 03B · 钴蓝涂墨波",
+      "diagnostics": {
+        "t": 8.42,
+        "shotId": 3,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 42,
+            "y": 90,
+            "w": 276.8,
+            "h": 56
+          },
+          {
+            "x": 686,
+            "y": 90,
+            "w": 257.6,
+            "h": 56
+          },
+          {
+            "x": 42,
+            "y": 88,
+            "w": 996,
+            "h": 136
+          },
+          {
+            "x": 40,
+            "y": 221.5,
+            "w": 1008,
+            "h": 736
+          },
+          {
+            "x": 40,
+            "y": 954.8,
+            "w": 370,
+            "h": 440
+          },
+          {
+            "x": 408,
+            "y": 956,
+            "w": 638,
+            "h": 270
+          },
+          {
+            "x": 408,
+            "y": 1226,
+            "w": 318,
+            "h": 164
+          },
+          {
+            "x": 726,
+            "y": 1226,
+            "w": 318,
+            "h": 164
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "faction-split",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 50,
+            "y": 231.51381917547343,
+            "w": 980,
+            "h": 708,
+            "name": "s1-faction-ink-wash"
+          },
+          {
+            "x": 50,
+            "y": 964.8,
+            "w": 342,
+            "h": 412,
+            "name": "s1-appearance-s1-blue"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "TEAM SWAP // 橙 × 钴蓝",
+            "x": 75.81,
+            "y": 102.37,
+            "w": 216.17,
+            "h": 25.76
+          },
+          {
+            "value": "TEAM BLUE · 蓝方主场",
+            "x": 719.82,
+            "y": 101.56,
+            "w": 197,
+            "h": 26.77
+          },
+          {
+            "value": "橙方还是蓝方？主场你来选。",
+            "x": 48,
+            "y": 147,
+            "w": 720,
+            "h": 61
+          },
+          {
+            "value": "LIVE INK-WASH // 蓝方已接管",
+            "x": 561,
+            "y": 1007.83,
+            "w": 286.08,
+            "h": 24
+          },
+          {
+            "value": "钴蓝涂墨波实时扫屏",
+            "x": 560,
+            "y": 1061.17,
+            "w": 346,
+            "h": 42
+          },
+          {
+            "value": "侧栏、海螺塔主视觉与输入框同步换色",
+            "x": 560,
+            "y": 1132.31,
+            "w": 378,
+            "h": 26
+          },
+          {
+            "value": "橙方主场",
+            "x": 436,
+            "y": 1289.23,
+            "w": 123,
+            "h": 35
+          },
+          {
+            "value": "#FF8414",
+            "x": 436,
+            "y": 1337.97,
+            "w": 86.31,
+            "h": 18
+          },
+          {
+            "value": "蓝方主场",
+            "x": 754,
+            "y": 1289.23,
+            "w": 123,
+            "h": 35
+          },
+          {
+            "value": "#2B5EFF",
+            "x": 754,
+            "y": 1337.97,
+            "w": 86.31,
+            "h": 18
+          },
+          {
+            "value": "ORANGE 36.5%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "63.5% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:21",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "03",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 26,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-04-manga",
+      "file": "shot-04-manga.png",
+      "t": 12.1,
+      "kind": "shot",
+      "label": "Shot 04 · 漫画三格",
+      "diagnostics": {
+        "t": 12.1,
+        "shotId": 4,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 42,
+            "y": 90,
+            "w": 277.1,
+            "h": 56
+          },
+          {
+            "x": 790,
+            "y": 90,
+            "w": 220.2,
+            "h": 56
+          },
+          {
+            "x": 42,
+            "y": 88,
+            "w": 996,
+            "h": 128
+          },
+          {
+            "x": 40,
+            "y": 212.9,
+            "w": 464,
+            "h": 496
+          },
+          {
+            "x": 502,
+            "y": 214.7,
+            "w": 544,
+            "h": 492
+          },
+          {
+            "x": 40,
+            "y": 705.2,
+            "w": 1008,
+            "h": 296
+          },
+          {
+            "x": 40,
+            "y": 997.1,
+            "w": 330,
+            "h": 398
+          },
+          {
+            "x": 368,
+            "y": 1000,
+            "w": 678,
+            "h": 394
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "manga-triptych",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 50,
+            "y": 222.9,
+            "w": 436,
+            "h": 468,
+            "name": "s1-input-menu-blue-light"
+          },
+          {
+            "x": 50,
+            "y": 715.2,
+            "w": 980,
+            "h": 268,
+            "name": "s1-composer-blue-light"
+          },
+          {
+            "x": 50,
+            "y": 1007.1,
+            "w": 302,
+            "h": 370,
+            "name": "s1-appearance-s1-orange"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "GAMEPAD UI // 交互细节",
+            "x": 76.79,
+            "y": 102.17,
+            "w": 215.47,
+            "h": 26.13
+          },
+          {
+            "value": "MANGA 3-PANEL",
+            "x": 824.82,
+            "y": 104.56,
+            "w": 159.09,
+            "h": 21.87
+          },
+          {
+            "value": "斜杠、输入、设置，一格不漏。",
+            "x": 48,
+            "y": 145,
+            "w": 751,
+            "h": 59
+          },
+          {
+            "value": "INKOPOLIS MANGA SPEC // 3PX 粗黑框分格",
+            "x": 397,
+            "y": 1023.83,
+            "w": 426.24,
+            "h": 24
+          },
+          {
+            "value": "斜杠指令菜单",
+            "x": 459,
+            "y": 1095.78,
+            "w": 149,
+            "h": 28
+          },
+          {
+            "value": "蓝方高亮选中条与快捷提示",
+            "x": 460,
+            "y": 1128.09,
+            "w": 209,
+            "h": 22
+          },
+          {
+            "value": "20px 滴墨输入框",
+            "x": 460,
+            "y": 1186.78,
+            "w": 187.94,
+            "h": 30
+          },
+          {
+            "value": "粗黑轮廓 + 蓝橙液态饰条",
+            "x": 459,
+            "y": 1220.09,
+            "w": 194.41,
+            "h": 22
+          },
+          {
+            "value": "墨度与阵营开关",
+            "x": 460,
+            "y": 1278.78,
+            "w": 172,
+            "h": 29
+          },
+          {
+            "value": "克制 / 标准 / 浓郁实时可调",
+            "x": 460,
+            "y": 1312.09,
+            "w": 203.07,
+            "h": 22
+          },
+          {
+            "value": "ORANGE 30.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "70.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:17",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "04",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 26,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-05-fest",
+      "file": "shot-05-fest.png",
+      "t": 14.9,
+      "kind": "shot",
+      "label": "Shot 05 · 祭典点灯",
+      "diagnostics": {
+        "t": 14.9,
+        "shotId": 5,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 162,
+            "y": 112,
+            "w": 756,
+            "h": 92
+          },
+          {
+            "x": 40,
+            "y": 228.6,
+            "w": 1000,
+            "h": 514
+          },
+          {
+            "x": 48,
+            "y": 768,
+            "w": 984,
+            "h": 178
+          },
+          {
+            "x": 60,
+            "y": 952,
+            "w": 960,
+            "h": 60
+          },
+          {
+            "x": 352,
+            "y": 1092,
+            "w": 305.1,
+            "h": 66
+          },
+          {
+            "x": 42,
+            "y": 1046,
+            "w": 998,
+            "h": 322
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "fest-beacon",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 50,
+            "y": 238.6,
+            "w": 980,
+            "h": 482,
+            "name": "s1-hero-orange-dark"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "SPLATFEST // 午夜尚兴",
+            "x": 340.35,
+            "y": 133.53,
+            "w": 400.3,
+            "h": 44.32
+          },
+          {
+            "value": "祭典点灯！尚兴入夜！",
+            "x": 125.12,
+            "y": 782.12,
+            "w": 776.76,
+            "h": 90.76
+          },
+          {
+            "value": "#151722 深靛网格夜空 · 霓虹海螺塔 01 点亮",
+            "x": 256.52,
+            "y": 961.31,
+            "w": 566.96,
+            "h": 34.88
+          },
+          {
+            "value": "SPLATFEST // 橙 VS 蓝",
+            "x": 386.72,
+            "y": 1105.64,
+            "w": 243.57,
+            "h": 31.08
+          },
+          {
+            "value": "INKOPOLIS NIGHT ARENA",
+            "x": 290.56,
+            "y": 1181.01,
+            "w": 500.9,
+            "h": 37.32
+          },
+          {
+            "value": "#151722 深靛夜空 · 霓虹海螺塔 01 全开",
+            "x": 321.96,
+            "y": 1254.78,
+            "w": 436.07,
+            "h": 29
+          },
+          {
+            "value": "ORANGE 55.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "45.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:14",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "05",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 1,
+          "rejected": 25,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-06-cobalt",
+      "file": "shot-06-cobalt.png",
+      "t": 18,
+      "kind": "shot",
+      "label": "Shot 06 · 电光钴蓝",
+      "diagnostics": {
+        "t": 18,
+        "shotId": 6,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 42,
+            "y": 90,
+            "w": 306.5,
+            "h": 56
+          },
+          {
+            "x": 38,
+            "y": 138,
+            "w": 1000,
+            "h": 126
+          },
+          {
+            "x": 40,
+            "y": 262.7,
+            "w": 1010,
+            "h": 740
+          },
+          {
+            "x": 42,
+            "y": 1000,
+            "w": 330,
+            "h": 180
+          },
+          {
+            "x": 377,
+            "y": 1000,
+            "w": 330,
+            "h": 180
+          },
+          {
+            "x": 712,
+            "y": 1000,
+            "w": 330,
+            "h": 180
+          },
+          {
+            "x": 42,
+            "y": 1188,
+            "w": 996,
+            "h": 190
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "cobalt-night",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 50,
+            "y": 272.7,
+            "w": 980,
+            "h": 708,
+            "name": "s1-workspace-blue-dark"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "NIGHT ARENA // 零反相调校",
+            "x": 76.78,
+            "y": 101.64,
+            "w": 245.87,
+            "h": 27.14
+          },
+          {
+            "value": "深靛夜空，电光钴蓝全开。",
+            "x": 45.12,
+            "y": 148.12,
+            "w": 689.76,
+            "h": 69.76
+          },
+          {
+            "value": "#151722",
+            "x": 145.58,
+            "y": 1080.36,
+            "w": 118.44,
+            "h": 23
+          },
+          {
+            "value": "祭典深靛 · NIGHT INDIGO",
+            "x": 107.47,
+            "y": 1120.86,
+            "w": 193.5,
+            "h": 20
+          },
+          {
+            "value": "#2B5EFF",
+            "x": 480.58,
+            "y": 1080.36,
+            "w": 118.44,
+            "h": 23
+          },
+          {
+            "value": "电光钴蓝 · ELECTRIC COBALT",
+            "x": 428.58,
+            "y": 1120.86,
+            "w": 223.9,
+            "h": 20
+          },
+          {
+            "value": "#FF8414",
+            "x": 815.58,
+            "y": 1080.36,
+            "w": 118.44,
+            "h": 23
+          },
+          {
+            "value": "祭典热橙 · SPLAT ORANGE",
+            "x": 772.31,
+            "y": 1120.86,
+            "w": 204.82,
+            "h": 20
+          },
+          {
+            "value": "深靛底色零反相独立校色，",
+            "x": 270.56,
+            "y": 1235.79,
+            "w": 346.88,
+            "h": 37.88
+          },
+          {
+            "value": "电光钴蓝与暖白字阶锐利清晰。",
+            "x": 271.56,
+            "y": 1283.79,
+            "w": 405.88,
+            "h": 37.88
+          },
+          {
+            "value": "ORANGE 33.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "67.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:10",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "06",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 26,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-07-diff",
+      "file": "shot-07-diff.png",
+      "t": 20.6,
+      "kind": "shot",
+      "label": "Shot 07A · 深靛 Diff",
+      "diagnostics": {
+        "t": 20.6,
+        "shotId": 7,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 42,
+            "y": 90,
+            "w": 296.3,
+            "h": 56
+          },
+          {
+            "x": 714,
+            "y": 90,
+            "w": 200.3,
+            "h": 56
+          },
+          {
+            "x": 38,
+            "y": 134,
+            "w": 1000,
+            "h": 110
+          },
+          {
+            "x": 40,
+            "y": 239.2,
+            "w": 1010,
+            "h": 621
+          },
+          {
+            "x": 42,
+            "y": 868,
+            "w": 996,
+            "h": 126
+          },
+          {
+            "x": 42,
+            "y": 998,
+            "w": 996,
+            "h": 126
+          },
+          {
+            "x": 42,
+            "y": 1128,
+            "w": 996,
+            "h": 126
+          },
+          {
+            "x": 42,
+            "y": 1278,
+            "w": 307.5,
+            "h": 66
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "radar-focus",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 50,
+            "y": 249.2,
+            "w": 980,
+            "h": 589,
+            "name": "s1-diff-dark"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "PRO LOG // 全组件深靛统一",
+            "x": 76.78,
+            "y": 101.77,
+            "w": 234.67,
+            "h": 26.9
+          },
+          {
+            "value": "01 / DIFF VIEW",
+            "x": 748.85,
+            "y": 104.24,
+            "w": 139.32,
+            "h": 22.42
+          },
+          {
+            "value": "代码、Diff、窄屏，夜战一样清。",
+            "x": 45.48,
+            "y": 145.48,
+            "w": 746.72,
+            "h": 61.04
+          },
+          {
+            "value": "HEADER #1D2133",
+            "x": 83,
+            "y": 902.16,
+            "w": 198.81,
+            "h": 21
+          },
+          {
+            "value": "深靛标题栏零偏色，与夜空网格无缝统一",
+            "x": 82,
+            "y": 937.55,
+            "w": 418,
+            "h": 28
+          },
+          {
+            "value": "BODY #121520",
+            "x": 83,
+            "y": 1032.16,
+            "w": 171.69,
+            "h": 21
+          },
+          {
+            "value": "纯净暗夜代码基底，长段 Diff 审阅不刺眼",
+            "x": 82,
+            "y": 1067.55,
+            "w": 424.07,
+            "h": 28
+          },
+          {
+            "value": "WCAG AA+",
+            "x": 81,
+            "y": 1162.16,
+            "w": 117.44,
+            "h": 21
+          },
+          {
+            "value": "增删行高亮清晰分明，暗色可读性拉满",
+            "x": 82,
+            "y": 1197.55,
+            "w": 395,
+            "h": 28
+          },
+          {
+            "value": "#1D2133 · #121520 · 390PX",
+            "x": 76.82,
+            "y": 1296.64,
+            "w": 246.28,
+            "h": 23.15
+          },
+          {
+            "value": "ORANGE 36.8%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "63.2% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:07",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "07",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 1,
+          "rejected": 25,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-07-mobile",
+      "file": "shot-07-mobile.png",
+      "t": 22.6,
+      "kind": "shot",
+      "label": "Shot 07B · 窄屏与设置",
+      "diagnostics": {
+        "t": 22.6,
+        "shotId": 7,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 42,
+            "y": 90,
+            "w": 296.3,
+            "h": 56
+          },
+          {
+            "x": 714,
+            "y": 90,
+            "w": 272.6,
+            "h": 56
+          },
+          {
+            "x": 38,
+            "y": 134,
+            "w": 1000,
+            "h": 110
+          },
+          {
+            "x": 90,
+            "y": 224.2,
+            "w": 910,
+            "h": 643
+          },
+          {
+            "x": 42,
+            "y": 868,
+            "w": 732,
+            "h": 132
+          },
+          {
+            "x": 42,
+            "y": 1006,
+            "w": 732,
+            "h": 132
+          },
+          {
+            "x": 42,
+            "y": 1144,
+            "w": 732,
+            "h": 132
+          },
+          {
+            "x": 42,
+            "y": 1296,
+            "w": 307.5,
+            "h": 66
+          },
+          {
+            "x": 786,
+            "y": 850.4,
+            "w": 258,
+            "h": 546
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "radar-focus",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 100,
+            "y": 234.2,
+            "w": 880,
+            "h": 611,
+            "name": "s1-model-settings-blue-dark"
+          },
+          {
+            "x": 796,
+            "y": 870.4067941702903,
+            "w": 232,
+            "h": 510,
+            "name": "s1-mobile-orange-dark"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "PRO LOG // 全组件深靛统一",
+            "x": 76.78,
+            "y": 101.77,
+            "w": 234.67,
+            "h": 26.9
+          },
+          {
+            "value": "02 / SETTINGS + 390PX",
+            "x": 748.85,
+            "y": 103.61,
+            "w": 211.34,
+            "h": 23.68
+          },
+          {
+            "value": "代码、Diff、窄屏，夜战一样清。",
+            "x": 45.48,
+            "y": 145.48,
+            "w": 746.72,
+            "h": 61.04
+          },
+          {
+            "value": "FOCUS #2B5EFF",
+            "x": 77,
+            "y": 903.56,
+            "w": 170.69,
+            "h": 19
+          },
+          {
+            "value": "电光钴蓝焦点框与弹窗统一",
+            "x": 77,
+            "y": 940.31,
+            "w": 267,
+            "h": 27
+          },
+          {
+            "value": "TEXT #FFFBE7",
+            "x": 76,
+            "y": 1041.56,
+            "w": 158.8,
+            "h": 19
+          },
+          {
+            "value": "暖白高可读字阶 · 零反相调校",
+            "x": 76,
+            "y": 1078.31,
+            "w": 286.38,
+            "h": 27
+          },
+          {
+            "value": "MOBILE 390PX",
+            "x": 76,
+            "y": 1179.56,
+            "w": 158.8,
+            "h": 19
+          },
+          {
+            "value": "深靛窄屏贴边响应与原生体验",
+            "x": 76,
+            "y": 1216.31,
+            "w": 291,
+            "h": 26
+          },
+          {
+            "value": "#1D2133 · #121520 · 390PX",
+            "x": 76.82,
+            "y": 1314.64,
+            "w": 246.28,
+            "h": 23.15
+          },
+          {
+            "value": "ORANGE 49.5%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "50.5% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:05",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "07",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 2,
+          "rejected": 24,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "shot-08-finale",
+      "file": "shot-08-finale.png",
+      "t": 28,
+      "kind": "shot",
+      "label": "Shot 08 · 尚兴终局",
+      "diagnostics": {
+        "t": 28,
+        "shotId": 8,
+        "inTransition": false,
+        "transitionType": null,
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 42,
+            "y": 90,
+            "w": 996,
+            "h": 84
+          },
+          {
+            "x": 42,
+            "y": 170,
+            "w": 1004,
+            "h": 138
+          },
+          {
+            "x": 44,
+            "y": 304,
+            "w": 581,
+            "h": 439
+          },
+          {
+            "x": 636,
+            "y": 360,
+            "w": 404,
+            "h": 286
+          },
+          {
+            "x": 464,
+            "y": 794,
+            "w": 581,
+            "h": 439
+          },
+          {
+            "x": 46,
+            "y": 882,
+            "w": 404,
+            "h": 286
+          },
+          {
+            "x": 332,
+            "y": 690,
+            "w": 172,
+            "h": 172
+          },
+          {
+            "x": 42,
+            "y": 1226,
+            "w": 1004,
+            "h": 172
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "plaza-finale",
+        "transition": {
+          "active": false,
+          "type": null,
+          "fullCover": false,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 54,
+            "y": 314,
+            "w": 552,
+            "h": 409,
+            "name": "s1-workspace-orange-light"
+          },
+          {
+            "x": 474,
+            "y": 804,
+            "w": 552,
+            "h": 409,
+            "name": "s1-workspace-blue-dark"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "SPLAT-STREET · 01",
+            "x": 131,
+            "y": 108.03,
+            "w": 516.36,
+            "h": 44
+          },
+          {
+            "value": "尚兴广场 01 · 一键开涂！",
+            "x": 757.08,
+            "y": 119.78,
+            "w": 259.92,
+            "h": 28
+          },
+          {
+            "value": "$ dsh plugin add dsh-theme-splat-ui",
+            "x": 85,
+            "y": 208.75,
+            "w": 535.97,
+            "h": 32
+          },
+          {
+            "value": "github.com/Shirolin/dsh-theme-splat-ui",
+            "x": 70,
+            "y": 257.58,
+            "w": 370.74,
+            "h": 23
+          },
+          {
+            "value": "SPLATOON 1 & 2",
+            "x": 863.44,
+            "y": 259.09,
+            "w": 146.36,
+            "h": 18
+          },
+          {
+            "value": "DAYLIGHT PLAZA",
+            "x": 718.24,
+            "y": 531.27,
+            "w": 234.69,
+            "h": 24
+          },
+          {
+            "value": "暖纸白昼 · 橙蓝自由切换",
+            "x": 719.71,
+            "y": 573.06,
+            "w": 230.59,
+            "h": 25
+          },
+          {
+            "value": "SPLATFEST NIGHT",
+            "x": 123.05,
+            "y": 1053.27,
+            "w": 245.16,
+            "h": 24
+          },
+          {
+            "value": "深靛夜空 · 全组件霓虹校准",
+            "x": 119.21,
+            "y": 1095.06,
+            "w": 251.59,
+            "h": 25
+          },
+          {
+            "value": "01",
+            "x": 391.31,
+            "y": 748.92,
+            "w": 52.23,
+            "h": 37.91
+          },
+          {
+            "value": "ORANGE 50.0% · 1500p",
+            "x": 74,
+            "y": 1253.78,
+            "w": 281.73,
+            "h": 27
+          },
+          {
+            "value": "1500p · 50.0% BLUE",
+            "x": 767.66,
+            "y": 1253.78,
+            "w": 237.61,
+            "h": 27
+          },
+          {
+            "value": "S1 & S2 双世代支持",
+            "x": 446.74,
+            "y": 1252.83,
+            "w": 187.52,
+            "h": 24
+          },
+          {
+            "value": "ORANGE 50.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "50.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:00",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "08",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 0,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "tx-01-clapper",
+      "file": "tx-01-clapper.png",
+      "t": 0.28,
+      "kind": "transition",
+      "label": "TX 01 · 场记板打板",
+      "diagnostics": {
+        "t": 0.28,
+        "shotId": 1,
+        "inTransition": true,
+        "transitionType": "clapper-snap",
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 48.6,
+            "y": 94.9,
+            "w": 286.4,
+            "h": 58
+          },
+          {
+            "x": 46.6,
+            "y": 164.6,
+            "w": 1006,
+            "h": 510
+          },
+          {
+            "x": 50,
+            "y": 698,
+            "w": 980,
+            "h": 182
+          },
+          {
+            "x": 60,
+            "y": 888,
+            "w": 960,
+            "h": 56
+          },
+          {
+            "x": 48.6,
+            "y": 966.9,
+            "w": 1002,
+            "h": 192
+          },
+          {
+            "x": 48.6,
+            "y": 1170.9,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 381.6,
+            "y": 1170.9,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 714.6,
+            "y": 1170.9,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "clapper-open",
+        "transition": {
+          "active": true,
+          "type": "clapper-snap",
+          "fullCover": true,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 56.6,
+            "y": 174.6,
+            "w": 976,
+            "h": 480,
+            "name": "s1-hero-orange-light"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "INKOPOLIS TV // LIVE 01",
+            "x": 83.36,
+            "y": 108.73,
+            "w": 224.94,
+            "h": 24.7
+          },
+          {
+            "value": "尚兴广场，开涂！",
+            "x": 180.56,
+            "y": 725.86,
+            "w": 674,
+            "h": 94
+          },
+          {
+            "value": "2015 尚兴广场 · 大鲶鱼海螺塔 01 实况",
+            "x": 283.03,
+            "y": 891.09,
+            "w": 523.06,
+            "h": 34
+          },
+          {
+            "value": "SPLATOON 1 · INKOPOLIS PLAZA EDITION",
+            "x": 216.56,
+            "y": 1015.61,
+            "w": 592.79,
+            "h": 25
+          },
+          {
+            "value": "暖纸街头海报 × 活力橙电光钴蓝双主场 × 午夜祭典",
+            "x": 217.56,
+            "y": 1067.89,
+            "w": 561.6,
+            "h": 29
+          },
+          {
+            "value": "尚兴广场",
+            "x": 150.56,
+            "y": 1253.09,
+            "w": 122,
+            "h": 34
+          },
+          {
+            "value": "暖纸丝网白昼",
+            "x": 149.56,
+            "y": 1302.69,
+            "w": 125,
+            "h": 24
+          },
+          {
+            "value": "海螺塔视觉",
+            "x": 467.56,
+            "y": 1252.09,
+            "w": 154,
+            "h": 35
+          },
+          {
+            "value": "大鲶鱼主题灯牌",
+            "x": 472.56,
+            "y": 1302.69,
+            "w": 144,
+            "h": 24
+          },
+          {
+            "value": "双阵营涂墨",
+            "x": 800.56,
+            "y": 1252.09,
+            "w": 154,
+            "h": 34
+          },
+          {
+            "value": "活力橙 × 钴蓝",
+            "x": 814.14,
+            "y": 1302.69,
+            "w": 126.84,
+            "h": 24
+          },
+          {
+            "value": "ORANGE 56.2%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "43.8% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:30",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "01",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 0,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "tx-02-slosher",
+      "file": "tx-02-slosher.png",
+      "t": 2.6,
+      "kind": "transition",
+      "label": "TX 02 · 水桶泼墨",
+      "diagnostics": {
+        "t": 2.6,
+        "shotId": 2,
+        "inTransition": true,
+        "transitionType": "slosher-arc",
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 48.6,
+            "y": 100.9,
+            "w": 286.4,
+            "h": 58
+          },
+          {
+            "x": 46.6,
+            "y": 169.4,
+            "w": 1006,
+            "h": 510
+          },
+          {
+            "x": 790.6,
+            "y": 96.9,
+            "w": 252,
+            "h": 110
+          },
+          {
+            "x": 50,
+            "y": 698,
+            "w": 980,
+            "h": 182
+          },
+          {
+            "x": 60,
+            "y": 888,
+            "w": 960,
+            "h": 56
+          },
+          {
+            "x": 48.6,
+            "y": 972.9,
+            "w": 1002,
+            "h": 192
+          },
+          {
+            "x": 48.6,
+            "y": 1176.9,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 381.6,
+            "y": 1176.9,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 714.6,
+            "y": 1176.9,
+            "w": 332,
+            "h": 200
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          },
+          {
+            "x": 46.6,
+            "y": 92.9,
+            "w": 246.3,
+            "h": 56
+          },
+          {
+            "x": 42.6,
+            "y": 138,
+            "w": 1000,
+            "h": 124
+          },
+          {
+            "x": 44.6,
+            "y": 266.7,
+            "w": 1010,
+            "h": 740
+          },
+          {
+            "x": 44.6,
+            "y": 1010.9,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 379.6,
+            "y": 1010.9,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 714.6,
+            "y": 1010.9,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 46.6,
+            "y": 1244.9,
+            "w": 1000,
+            "h": 138
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "plaza-pan",
+        "transition": {
+          "active": true,
+          "type": "slosher-arc",
+          "fullCover": false,
+          "clipReveal": true
+        },
+        "uiRects": [
+          {
+            "x": 56.6,
+            "y": 179.4,
+            "w": 976,
+            "h": 480,
+            "name": "s1-hero-orange-light"
+          },
+          {
+            "x": 54.6,
+            "y": 276.7,
+            "w": 980,
+            "h": 710,
+            "name": "s1-workspace-orange-light"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "INKOPOLIS TV // LIVE 01",
+            "x": 83.37,
+            "y": 114.81,
+            "w": 224.94,
+            "h": 24.7
+          },
+          {
+            "value": "LIVE // 01",
+            "x": 829.19,
+            "y": 120.22,
+            "w": 173.56,
+            "h": 54.1
+          },
+          {
+            "value": "尚兴广场，开涂！",
+            "x": 180.57,
+            "y": 713.94,
+            "w": 674,
+            "h": 94
+          },
+          {
+            "value": "2015 尚兴广场 · 大鲶鱼海螺塔 01 实况",
+            "x": 283.04,
+            "y": 897.17,
+            "w": 523.06,
+            "h": 34
+          },
+          {
+            "value": "SPLATOON 1 · INKOPOLIS PLAZA EDITION",
+            "x": 216.57,
+            "y": 1021.69,
+            "w": 592.79,
+            "h": 25
+          },
+          {
+            "value": "暖纸街头海报 × 活力橙电光钴蓝双主场 × 午夜祭典",
+            "x": 217.57,
+            "y": 1073.97,
+            "w": 561.6,
+            "h": 29
+          },
+          {
+            "value": "尚兴广场",
+            "x": 150.57,
+            "y": 1259.17,
+            "w": 122,
+            "h": 34
+          },
+          {
+            "value": "暖纸丝网白昼",
+            "x": 149.57,
+            "y": 1308.77,
+            "w": 125,
+            "h": 24
+          },
+          {
+            "value": "海螺塔视觉",
+            "x": 467.57,
+            "y": 1258.17,
+            "w": 154,
+            "h": 35
+          },
+          {
+            "value": "大鲶鱼主题灯牌",
+            "x": 472.57,
+            "y": 1308.77,
+            "w": 144,
+            "h": 24
+          },
+          {
+            "value": "双阵营涂墨",
+            "x": 800.57,
+            "y": 1258.17,
+            "w": 154,
+            "h": 34
+          },
+          {
+            "value": "活力橙 × 钴蓝",
+            "x": 814.15,
+            "y": 1308.77,
+            "w": 126.84,
+            "h": 24
+          },
+          {
+            "value": "ORANGE 62.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "38.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:28",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "01",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          },
+          {
+            "value": "STAGE 01 // 尚兴白昼",
+            "x": 81.35,
+            "y": 105.21,
+            "w": 185.69,
+            "h": 25.88
+          },
+          {
+            "value": "暖纸街头，2015 满涂。",
+            "x": 55.57,
+            "y": 164.94,
+            "w": 641.9,
+            "h": 67
+          },
+          {
+            "value": "暖纸画布",
+            "x": 149.68,
+            "y": 1112.29,
+            "w": 121.03,
+            "h": 35.01
+          },
+          {
+            "value": "#F6F3E8 海报纸底",
+            "x": 131.23,
+            "y": 1162.69,
+            "w": 158.42,
+            "h": 24.56
+          },
+          {
+            "value": "45° 丝网",
+            "x": 485.39,
+            "y": 1112.52,
+            "w": 117.22,
+            "h": 33.63
+          },
+          {
+            "value": "复古杂志印刷斜纹",
+            "x": 467.41,
+            "y": 1163,
+            "w": 152.06,
+            "h": 23.93
+          },
+          {
+            "value": "干刷双墨",
+            "x": 818.79,
+            "y": 1112.6,
+            "w": 121.78,
+            "h": 34.39
+          },
+          {
+            "value": "活力橙 × 电光钴蓝",
+            "x": 803.29,
+            "y": 1163.13,
+            "w": 153.72,
+            "h": 23.69
+          },
+          {
+            "value": "INKOPOLIS // 2015",
+            "x": 177.57,
+            "y": 1277.2,
+            "w": 242.96,
+            "h": 26
+          },
+          {
+            "value": "暖纸印刷质感 × 45° 复古丝网 × 高反差街头双墨",
+            "x": 176.57,
+            "y": 1316,
+            "w": 447.81,
+            "h": 25
+          },
+          {
+            "value": "ORANGE 62.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "38.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:28",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "02",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 26,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "tx-03-charger",
+      "file": "tx-03-charger.png",
+      "t": 6.2,
+      "kind": "transition",
+      "label": "TX 03 · 狙击激光",
+      "diagnostics": {
+        "t": 6.2,
+        "shotId": 3,
+        "inTransition": true,
+        "transitionType": "charger-beam",
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 40.2,
+            "y": 97.5,
+            "w": 246.3,
+            "h": 56
+          },
+          {
+            "x": 36.2,
+            "y": 138,
+            "w": 1000,
+            "h": 124
+          },
+          {
+            "x": 38.2,
+            "y": 270.4,
+            "w": 1010,
+            "h": 740
+          },
+          {
+            "x": 38.2,
+            "y": 1015.5,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 373.2,
+            "y": 1015.5,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 708.2,
+            "y": 1015.5,
+            "w": 338,
+            "h": 226
+          },
+          {
+            "x": 40.2,
+            "y": 1249.5,
+            "w": 1000,
+            "h": 138
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          },
+          {
+            "x": 40.2,
+            "y": 95.5,
+            "w": 276.8,
+            "h": 56
+          },
+          {
+            "x": 684.2,
+            "y": 95.5,
+            "w": 289.3,
+            "h": 56
+          },
+          {
+            "x": 42,
+            "y": 88,
+            "w": 996,
+            "h": 136
+          },
+          {
+            "x": 38.2,
+            "y": 224.5,
+            "w": 1008,
+            "h": 736
+          },
+          {
+            "x": 38.2,
+            "y": 959,
+            "w": 370,
+            "h": 440
+          },
+          {
+            "x": 406.2,
+            "y": 961.5,
+            "w": 638,
+            "h": 270
+          },
+          {
+            "x": 406.2,
+            "y": 1231.5,
+            "w": 318,
+            "h": 164
+          },
+          {
+            "x": 724.2,
+            "y": 1231.5,
+            "w": 318,
+            "h": 164
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "faction-split",
+        "transition": {
+          "active": true,
+          "type": "charger-beam",
+          "fullCover": false,
+          "clipReveal": true
+        },
+        "uiRects": [
+          {
+            "x": 48.2,
+            "y": 280.4,
+            "w": 980,
+            "h": 710,
+            "name": "s1-workspace-orange-light"
+          },
+          {
+            "x": 48.24468147251313,
+            "y": 234.47870181795236,
+            "w": 980,
+            "h": 708,
+            "name": "s1-faction-ink-wash"
+          },
+          {
+            "x": 48.2,
+            "y": 969,
+            "w": 342,
+            "h": 412,
+            "name": "s1-appearance-s1-orange"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "STAGE 01 // 尚兴白昼",
+            "x": 75.02,
+            "y": 109.8,
+            "w": 185.69,
+            "h": 25.88
+          },
+          {
+            "value": "暖纸街头，2015 满涂。",
+            "x": 49.24,
+            "y": 155.53,
+            "w": 641.9,
+            "h": 67
+          },
+          {
+            "value": "暖纸画布",
+            "x": 138.14,
+            "y": 1116.21,
+            "w": 131.55,
+            "h": 38.05
+          },
+          {
+            "value": "#F6F3E8 海报纸底",
+            "x": 118.09,
+            "y": 1171,
+            "w": 172.2,
+            "h": 26.7
+          },
+          {
+            "value": "45° 丝网",
+            "x": 473.91,
+            "y": 1116.46,
+            "w": 127.42,
+            "h": 36.55
+          },
+          {
+            "value": "复古杂志印刷斜纹",
+            "x": 454.37,
+            "y": 1171.34,
+            "w": 165.28,
+            "h": 26.01
+          },
+          {
+            "value": "干刷双墨",
+            "x": 807.17,
+            "y": 1116.56,
+            "w": 132.37,
+            "h": 37.38
+          },
+          {
+            "value": "活力橙 × 电光钴蓝",
+            "x": 790.33,
+            "y": 1171.48,
+            "w": 167.08,
+            "h": 25.75
+          },
+          {
+            "value": "INKOPOLIS // 2015",
+            "x": 171.24,
+            "y": 1281.79,
+            "w": 242.96,
+            "h": 26
+          },
+          {
+            "value": "暖纸印刷质感 × 45° 复古丝网 × 高反差街头双墨",
+            "x": 170.24,
+            "y": 1320.59,
+            "w": 447.81,
+            "h": 25
+          },
+          {
+            "value": "ORANGE 61.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "39.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:24",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "02",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          },
+          {
+            "value": "TEAM SWAP // 橙 × 钴蓝",
+            "x": 74.06,
+            "y": 107.89,
+            "w": 216.17,
+            "h": 25.76
+          },
+          {
+            "value": "TEAM ORANGE · 点击切换",
+            "x": 718.07,
+            "y": 107.79,
+            "w": 228.67,
+            "h": 26.38
+          },
+          {
+            "value": "橙方还是蓝方？主场你来选。",
+            "x": 46.24,
+            "y": 152.53,
+            "w": 720,
+            "h": 61
+          },
+          {
+            "value": "STEP 01 // 点击切换对战阵营",
+            "x": 558.24,
+            "y": 1013.36,
+            "w": 269.56,
+            "h": 24
+          },
+          {
+            "value": "橙方主场 → 蓝方主场",
+            "x": 558.24,
+            "y": 1066.7,
+            "w": 366.74,
+            "h": 42
+          },
+          {
+            "value": "侧栏、海螺塔主视觉与输入框同步换色",
+            "x": 558.24,
+            "y": 1137.84,
+            "w": 378,
+            "h": 26
+          },
+          {
+            "value": "橙方主场",
+            "x": 434.24,
+            "y": 1294.76,
+            "w": 123,
+            "h": 35
+          },
+          {
+            "value": "#FF8414",
+            "x": 434.24,
+            "y": 1343.5,
+            "w": 86.31,
+            "h": 18
+          },
+          {
+            "value": "蓝方主场",
+            "x": 752.24,
+            "y": 1294.76,
+            "w": 123,
+            "h": 35
+          },
+          {
+            "value": "#2B5EFF",
+            "x": 752.24,
+            "y": 1343.5,
+            "w": 86.31,
+            "h": 18
+          },
+          {
+            "value": "ORANGE 61.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "39.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:24",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "03",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 26,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "tx-04-superjump",
+      "file": "tx-04-superjump.png",
+      "t": 10.2,
+      "kind": "transition",
+      "label": "TX 04 · 超级跳着陆",
+      "diagnostics": {
+        "t": 10.2,
+        "shotId": 4,
+        "inTransition": true,
+        "transitionType": "super-jump-drop",
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 34.9,
+            "y": 90.1,
+            "w": 276.8,
+            "h": 56
+          },
+          {
+            "x": 678.9,
+            "y": 90.1,
+            "w": 257.6,
+            "h": 56
+          },
+          {
+            "x": 42,
+            "y": 88,
+            "w": 996,
+            "h": 136
+          },
+          {
+            "x": 32.9,
+            "y": 219.4,
+            "w": 1008,
+            "h": 736
+          },
+          {
+            "x": 32.9,
+            "y": 953.7,
+            "w": 370,
+            "h": 440
+          },
+          {
+            "x": 400.9,
+            "y": 956.1,
+            "w": 638,
+            "h": 270
+          },
+          {
+            "x": 400.9,
+            "y": 1226.1,
+            "w": 318,
+            "h": 164
+          },
+          {
+            "x": 718.9,
+            "y": 1226.1,
+            "w": 318,
+            "h": 164
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          },
+          {
+            "x": 34.9,
+            "y": 90.1,
+            "w": 277.1,
+            "h": 56
+          },
+          {
+            "x": 782.9,
+            "y": 90.1,
+            "w": 220.2,
+            "h": 56
+          },
+          {
+            "x": 42,
+            "y": 88,
+            "w": 996,
+            "h": 128
+          },
+          {
+            "x": 32.9,
+            "y": 214.7,
+            "w": 464,
+            "h": 496
+          },
+          {
+            "x": 494.9,
+            "y": 216.9,
+            "w": 544,
+            "h": 492
+          },
+          {
+            "x": 32.9,
+            "y": 706.6,
+            "w": 1008,
+            "h": 296
+          },
+          {
+            "x": 32.9,
+            "y": 998.6,
+            "w": 330,
+            "h": 398
+          },
+          {
+            "x": 360.9,
+            "y": 1000.1,
+            "w": 678,
+            "h": 394
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "manga-triptych",
+        "transition": {
+          "active": true,
+          "type": "super-jump-drop",
+          "fullCover": false,
+          "clipReveal": true
+        },
+        "uiRects": [
+          {
+            "x": 42.93799672525155,
+            "y": 229.356058843199,
+            "w": 980,
+            "h": 708,
+            "name": "s1-faction-ink-wash"
+          },
+          {
+            "x": 42.9,
+            "y": 963.7,
+            "w": 342,
+            "h": 412,
+            "name": "s1-appearance-s1-blue"
+          },
+          {
+            "x": 42.9,
+            "y": 224.7,
+            "w": 436,
+            "h": 468,
+            "name": "s1-input-menu-blue-light"
+          },
+          {
+            "x": 42.9,
+            "y": 716.6,
+            "w": 980,
+            "h": 268,
+            "name": "s1-composer-blue-light"
+          },
+          {
+            "x": 42.9,
+            "y": 1008.6,
+            "w": 302,
+            "h": 370,
+            "name": "s1-appearance-s1-orange"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "TEAM SWAP // 橙 × 钴蓝",
+            "x": 68.75,
+            "y": 102.43,
+            "w": 216.17,
+            "h": 25.76
+          },
+          {
+            "value": "TEAM BLUE · 蓝方主场",
+            "x": 712.76,
+            "y": 101.63,
+            "w": 197,
+            "h": 26.77
+          },
+          {
+            "value": "橙方还是蓝方？主场你来选。",
+            "x": 40.94,
+            "y": 147.06,
+            "w": 720,
+            "h": 61
+          },
+          {
+            "value": "LIVE INK-WASH // 蓝方已接管",
+            "x": 553.94,
+            "y": 1007.89,
+            "w": 286.08,
+            "h": 24
+          },
+          {
+            "value": "钴蓝涂墨波实时扫屏",
+            "x": 552.94,
+            "y": 1061.23,
+            "w": 346,
+            "h": 42
+          },
+          {
+            "value": "侧栏、海螺塔主视觉与输入框同步换色",
+            "x": 552.94,
+            "y": 1132.37,
+            "w": 378,
+            "h": 26
+          },
+          {
+            "value": "橙方主场",
+            "x": 428.94,
+            "y": 1289.3,
+            "w": 123,
+            "h": 35
+          },
+          {
+            "value": "#FF8414",
+            "x": 428.94,
+            "y": 1338.03,
+            "w": 86.31,
+            "h": 18
+          },
+          {
+            "value": "蓝方主场",
+            "x": 746.94,
+            "y": 1289.3,
+            "w": 123,
+            "h": 35
+          },
+          {
+            "value": "#2B5EFF",
+            "x": 746.94,
+            "y": 1338.03,
+            "w": 86.31,
+            "h": 18
+          },
+          {
+            "value": "ORANGE 34.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "66.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:19",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "03",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          },
+          {
+            "value": "GAMEPAD UI // 交互细节",
+            "x": 69.73,
+            "y": 102.23,
+            "w": 215.47,
+            "h": 26.13
+          },
+          {
+            "value": "MANGA 3-PANEL",
+            "x": 817.76,
+            "y": 104.62,
+            "w": 159.09,
+            "h": 21.87
+          },
+          {
+            "value": "斜杠、输入、设置，一格不漏。",
+            "x": 40.94,
+            "y": 145.06,
+            "w": 751,
+            "h": 59
+          },
+          {
+            "value": "INKOPOLIS MANGA SPEC // 3PX 粗黑框分格",
+            "x": 389.94,
+            "y": 1023.89,
+            "w": 426.24,
+            "h": 24
+          },
+          {
+            "value": "斜杠指令菜单",
+            "x": 451.94,
+            "y": 1095.84,
+            "w": 149,
+            "h": 28
+          },
+          {
+            "value": "蓝方高亮选中条与快捷提示",
+            "x": 452.94,
+            "y": 1128.16,
+            "w": 209,
+            "h": 22
+          },
+          {
+            "value": "20px 滴墨输入框",
+            "x": 452.94,
+            "y": 1186.84,
+            "w": 187.94,
+            "h": 30
+          },
+          {
+            "value": "粗黑轮廓 + 蓝橙液态饰条",
+            "x": 451.94,
+            "y": 1220.16,
+            "w": 194.41,
+            "h": 22
+          },
+          {
+            "value": "墨度与阵营开关",
+            "x": 452.94,
+            "y": 1278.84,
+            "w": 172,
+            "h": 29
+          },
+          {
+            "value": "克制 / 标准 / 浓郁实时可调",
+            "x": 452.94,
+            "y": 1312.16,
+            "w": 203.07,
+            "h": 22
+          },
+          {
+            "value": "ORANGE 34.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "66.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:19",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "04",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 26,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "tx-05-kraken",
+      "file": "tx-05-kraken.png",
+      "t": 13.8,
+      "kind": "transition",
+      "label": "TX 05 · 大王乌贼旋涡",
+      "diagnostics": {
+        "t": 13.8,
+        "shotId": 5,
+        "inTransition": true,
+        "transitionType": "kraken-spiral",
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 152.6,
+            "y": 104.5,
+            "w": 756,
+            "h": 92
+          },
+          {
+            "x": 30.6,
+            "y": 222.6,
+            "w": 1000,
+            "h": 514
+          },
+          {
+            "x": 48,
+            "y": 768,
+            "w": 984,
+            "h": 178
+          },
+          {
+            "x": 60,
+            "y": 952,
+            "w": 960,
+            "h": 60
+          },
+          {
+            "x": 342.6,
+            "y": 1084.5,
+            "w": 305.1,
+            "h": 66
+          },
+          {
+            "x": 32.6,
+            "y": 1038.5,
+            "w": 998,
+            "h": 322
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "fest-beacon",
+        "transition": {
+          "active": true,
+          "type": "kraken-spiral",
+          "fullCover": true,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 40.6,
+            "y": 232.6,
+            "w": 980,
+            "h": 482,
+            "name": "s1-hero-orange-dark"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "SPLATFEST // 午夜尚兴",
+            "x": 330.97,
+            "y": 126.02,
+            "w": 400.3,
+            "h": 44.32
+          },
+          {
+            "value": "祭典点灯！尚兴入夜！",
+            "x": 115.73,
+            "y": 774.61,
+            "w": 776.76,
+            "h": 90.76
+          },
+          {
+            "value": "#151722 深靛网格夜空 · 霓虹海螺塔 01 点亮",
+            "x": 247.13,
+            "y": 953.8,
+            "w": 566.96,
+            "h": 34.88
+          },
+          {
+            "value": "SPLATFEST // 橙 VS 蓝",
+            "x": 377.33,
+            "y": 1098.14,
+            "w": 243.57,
+            "h": 31.08
+          },
+          {
+            "value": "INKOPOLIS NIGHT ARENA",
+            "x": 281.17,
+            "y": 1173.5,
+            "w": 500.9,
+            "h": 37.32
+          },
+          {
+            "value": "#151722 深靛夜空 · 霓虹海螺塔 01 全开",
+            "x": 312.58,
+            "y": 1247.27,
+            "w": 436.07,
+            "h": 29
+          },
+          {
+            "value": "ORANGE 36.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "64.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:15",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "05",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 0,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    },
+    {
+      "id": "tx-06-zapfish",
+      "file": "tx-06-zapfish.png",
+      "t": 23.8,
+      "kind": "transition",
+      "label": "TX 06 · 大鲶鱼闪电",
+      "diagnostics": {
+        "t": 23.8,
+        "shotId": 8,
+        "inTransition": true,
+        "transitionType": "zapfish-flash",
+        "textOverflowCount": 0,
+        "safeAreaViolations": [],
+        "safeAreaViolationCount": 0,
+        "protectedRects": [
+          {
+            "x": 52.9,
+            "y": 90,
+            "w": 996,
+            "h": 84
+          },
+          {
+            "x": 52.9,
+            "y": 166,
+            "w": 1004,
+            "h": 138
+          },
+          {
+            "x": 16.9,
+            "y": 301.4,
+            "w": 581,
+            "h": 439
+          },
+          {
+            "x": 646.9,
+            "y": 356,
+            "w": 404,
+            "h": 286
+          },
+          {
+            "x": 512.9,
+            "y": 788.6,
+            "w": 581,
+            "h": 439
+          },
+          {
+            "x": 56.9,
+            "y": 878,
+            "w": 404,
+            "h": 286
+          },
+          {
+            "x": 342.9,
+            "y": 686.6,
+            "w": 172,
+            "h": 172
+          },
+          {
+            "x": 52.9,
+            "y": 1222,
+            "w": 1004,
+            "h": 172
+          },
+          {
+            "x": 38,
+            "y": 40,
+            "w": 1004,
+            "h": 52
+          }
+        ],
+        "particleOverlaps": 0,
+        "layoutPreset": "plaza-finale",
+        "transition": {
+          "active": true,
+          "type": "zapfish-flash",
+          "fullCover": true,
+          "clipReveal": false
+        },
+        "uiRects": [
+          {
+            "x": 26.9,
+            "y": 311.4,
+            "w": 552,
+            "h": 409,
+            "name": "s1-workspace-orange-light"
+          },
+          {
+            "x": 522.9,
+            "y": 798.6,
+            "w": 552,
+            "h": 409,
+            "name": "s1-workspace-blue-dark"
+          }
+        ],
+        "textBoxes": [
+          {
+            "value": "SPLAT-STREET · 01",
+            "x": 141.93,
+            "y": 104.05,
+            "w": 516.36,
+            "h": 44
+          },
+          {
+            "value": "尚兴广场 01 · 一键开涂！",
+            "x": 768.01,
+            "y": 115.8,
+            "w": 259.92,
+            "h": 28
+          },
+          {
+            "value": "$ dsh plugin add dsh-theme-splat-ui",
+            "x": 95.93,
+            "y": 204.77,
+            "w": 535.97,
+            "h": 32
+          },
+          {
+            "value": "github.com/Shirolin/dsh-theme-splat-ui",
+            "x": 80.93,
+            "y": 253.59,
+            "w": 370.74,
+            "h": 23
+          },
+          {
+            "value": "SPLATOON 1 & 2",
+            "x": 874.37,
+            "y": 255.11,
+            "w": 146.36,
+            "h": 18
+          },
+          {
+            "value": "DAYLIGHT PLAZA",
+            "x": 729.16,
+            "y": 527.28,
+            "w": 234.69,
+            "h": 24
+          },
+          {
+            "value": "暖纸白昼 · 橙蓝自由切换",
+            "x": 730.63,
+            "y": 569.08,
+            "w": 230.59,
+            "h": 25
+          },
+          {
+            "value": "SPLATFEST NIGHT",
+            "x": 133.98,
+            "y": 1049.28,
+            "w": 245.16,
+            "h": 24
+          },
+          {
+            "value": "深靛夜空 · 全组件霓虹校准",
+            "x": 130.13,
+            "y": 1091.08,
+            "w": 251.59,
+            "h": 25
+          },
+          {
+            "value": "01",
+            "x": 428.93,
+            "y": 772.58,
+            "w": 0,
+            "h": 0
+          },
+          {
+            "value": "ORANGE 54.0% · 1620p",
+            "x": 84.93,
+            "y": 1249.8,
+            "w": 281.73,
+            "h": 27
+          },
+          {
+            "value": "1380p · 46.0% BLUE",
+            "x": 778.58,
+            "y": 1249.8,
+            "w": 237.61,
+            "h": 27
+          },
+          {
+            "value": "S1 & S2 双世代支持",
+            "x": 465.13,
+            "y": 1249.9,
+            "w": 172.52,
+            "h": 22.08
+          },
+          {
+            "value": "ORANGE 54.0%",
+            "x": 76,
+            "y": 54.86,
+            "w": 127.82,
+            "h": 17
+          },
+          {
+            "value": "46.0% BLUE",
+            "x": 904.93,
+            "y": 54.86,
+            "w": 99.25,
+            "h": 17
+          },
+          {
+            "value": "0:04",
+            "x": 500.35,
+            "y": 54.34,
+            "w": 41.5,
+            "h": 18
+          },
+          {
+            "value": "08",
+            "x": 561.2,
+            "y": 56.14,
+            "w": 19.8,
+            "h": 15
+          }
+        ],
+        "particles": {
+          "drawn": 0,
+          "rejected": 0,
+          "overlaps": 0
+        },
+        "safeArea": [40, 44, 1040, 1396]
+      }
+    }
+  ]
+}
