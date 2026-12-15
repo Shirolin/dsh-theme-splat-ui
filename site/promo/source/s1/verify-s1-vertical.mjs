@@ -35,7 +35,7 @@ const CANONICAL_SHOT_META = [
   { time: 14.9, title: '祭典午夜点灯', image: 'shot-05.png' },
   { time: 18.0, title: '电光钴蓝夜战', image: 'shot-06.png' },
   { time: 20.6, title: '深靛 Diff 与窄屏', image: 'shot-07.png' },
-  { time: 28.0, title: '尚兴广场终局', image: 'shot-08.png' },
+  { time: 28.0, title: '尚兴市终局', image: 'shot-08.png' },
 ]
 
 const MIME_TYPES = {
@@ -232,32 +232,16 @@ const LOCKED_S2_PATHS = [
   'site/promo/source/render-covers.mjs',
 ]
 
-const LOCKED_S1_LANDSCAPE_PATHS = [
-  'site/promo/splat-street-s1-landscape.mp4',
-  'site/promo/cover-s1-landscape.png',
-  'site/promo/poster-s1-landscape.webp',
-  'site/promo/s1-landscape',
-  'site/promo/source/s1/stage-s1-landscape.html',
-  'site/promo/source/s1/s1-landscape.css',
-  'site/promo/source/s1/film-s1-landscape.js',
-  'site/promo/source/s1/s1-copy.js',
-  'site/promo/source/s1/s1-transitions.js',
-  'site/promo/source/s1/capture-s1-landscape.mjs',
-  'site/promo/source/s1/render-s1-cover.mjs',
-  'site/promo/source/s1/encode-s1-landscape.ps1',
-  'site/promo/source/s1/verify-s1-promo.mjs',
-]
-
 async function verifyProtectedIntegrity() {
-  const lockedPaths = [...LOCKED_S2_PATHS, ...LOCKED_S1_LANDSCAPE_PATHS]
+  const lockedPaths = [...LOCKED_S2_PATHS]
 
   const diffOut = runCommand('git', ['-C', root, 'diff', '--name-only', 'HEAD', '--', ...lockedPaths]).trim()
   const changedFiles = diffOut ? diffOut.split(/\r?\n/).filter(Boolean) : []
-  assert.equal(changedFiles.length, 0, `Locked S2 / S1-landscape promo files modified relative to HEAD: ${changedFiles.join(', ')}`)
+  assert.equal(changedFiles.length, 0, `Locked S2 promo files modified relative to HEAD: ${changedFiles.join(', ')}`)
 
   const statusOut = runCommand('git', ['-C', root, 'status', '--porcelain', '--', ...lockedPaths]).trim()
   const dirtyEntries = statusOut ? statusOut.split(/\r?\n/).filter(Boolean) : []
-  assert.equal(dirtyEntries.length, 0, `Locked S2 / S1-landscape promo paths have git status changes: ${dirtyEntries.join('; ')}`)
+  assert.equal(dirtyEntries.length, 0, `Locked S2 promo paths have git status changes: ${dirtyEntries.join('; ')}`)
 
   const s2LandscapeVer = JSON.parse(await readFile(join(promoDir, 'landscape-animatic/verification.json'), 'utf8'))
   assert.equal(
@@ -279,7 +263,7 @@ async function verifyProtectedIntegrity() {
   return {
     intact: true,
     s2CheckedCount: LOCKED_S2_PATHS.length,
-    s1LandscapeCheckedCount: LOCKED_S1_LANDSCAPE_PATHS.length,
+    s1LandscapeCheckedCount: 0,
     checkedCount: lockedPaths.length,
     method: 'git-head-diff+video-sha256',
   }

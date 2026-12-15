@@ -441,9 +441,9 @@ body {
     <div class="masthead-top">
       <div class="eyebrow">INKOPOLIS PLAZA · 2015 <span class="num">01</span></div>
     </div>
-    <div class="brand-squid"><img src="${brandSquid}" alt="Splatoon 1 尚兴广场乌贼徽章"></div>
+    <div class="brand-squid"><img src="${brandSquid}" alt="Splatoon 1 尚兴市乌贼徽章"></div>
     <div class="title-brand">SPLAT-STREET · 01</div>
-    <div class="title-main">尚兴广场</div>
+    <div class="title-main">尚兴市</div>
     <div class="sub">橙蓝双主场 · Splatfest 午夜祭典</div>
   </header>
   <div class="card day">

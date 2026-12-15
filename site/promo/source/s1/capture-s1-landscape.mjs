@@ -10,6 +10,13 @@ const root = resolve(here, '../../../..')
 const samplesOnly = process.argv.includes('--samples')
 const fullMode = !samplesOnly || process.argv.includes('--full')
 const outArg = process.argv.find((v) => v.startsWith('--out='))?.slice(6)
+const rangesArg = process.argv.find((v) => v.startsWith('--ranges='))?.slice(9)
+const frameRanges = rangesArg
+  ? rangesArg.split(',').map((part) => {
+      const [a, b] = part.split('-').map((n) => Number.parseInt(n, 10))
+      return [a, Number.isNaN(b) ? a : b]
+    })
+  : null
 const renderDir = resolve(root, outArg ?? '.tmp/promo-s1-landscape/render')
 const promoOutDir = resolve(root, 'site/promo/s1-landscape')
 const samplesDir = join(promoOutDir, 'samples')
@@ -427,13 +434,14 @@ try {
   } else {
     const totalFrames = Number(spec?.totalFrames ?? 900)
     const fps = Number(spec?.fps ?? 30)
-    const diagnostics = []
+    const diagnostics = frameRanges ? JSON.parse(await readFile(join(renderDir, 'frame-diagnostics.json'), 'utf8')) : []
 
     for (let i = 0; i < totalFrames; i++) {
+      if (frameRanges && !frameRanges.some(([a, b]) => i >= a && i <= b)) continue
       const t = i / fps
       const { png, diagnostics: diag } = await renderAt(t)
       await writeFile(join(renderDir, `frame_${String(i).padStart(4, '0')}.png`), png)
-      diagnostics.push(diag)
+      diagnostics[i] = diag
       if (i % 30 === 0 || i === totalFrames - 1) {
         console.log(`Captured ${i + 1}/${totalFrames} (${t.toFixed(2)}s)`)
       }

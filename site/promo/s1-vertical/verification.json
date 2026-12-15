@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "edition": "splatoon1-vertical",
-  "verifiedAt": "2026-12-15T07:05:58.836Z",
+  "verifiedAt": "2026-12-15T09:11:43.412Z",
   "video": {
     "width": 1080,
     "height": 1440,
@@ -25,8 +25,8 @@
   "faststart": true,
   "fullDecode": true,
   "staticEndDecodeMad": {
-    "t27_50_to_28_50": 0.0111,
-    "t27_50_to_29_97": 0.0195
+    "t27_50_to_28_50": 0.0141,
+    "t27_50_to_29_97": 0.0241
   },
   "frameChecks": {
     "checked": 900,
@@ -54,15 +54,15 @@
     },
     {
       "time": 27.5,
-      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
     },
     {
       "time": 28.5,
-      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
     },
     {
       "time": 29.9666667,
-      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
     }
   ],
   "fonts": [
@@ -85,8 +85,8 @@
   "protectedIntegrity": {
     "intact": true,
     "s2CheckedCount": 23,
-    "s1LandscapeCheckedCount": 13,
-    "checkedCount": 36,
+    "s1LandscapeCheckedCount": 0,
+    "checkedCount": 23,
     "method": "git-head-diff+video-sha256"
   },
   "endingStaticFromSeconds": 27.5,
@@ -128,9 +128,9 @@
     },
     {
       "time": 28,
-      "title": "尚兴广场终局",
+      "title": "尚兴市终局",
       "image": "shot-08.png"
     }
   ],
-  "videoSha256": "53a18bc2dcecb7f8a903149937e79d4f897585c542f307197d2e126b244da9fe"
+  "videoSha256": "f65ba62f502b8096418de2001e04d501d9669ec938a27038844acc76cbfcaf4b"
 }

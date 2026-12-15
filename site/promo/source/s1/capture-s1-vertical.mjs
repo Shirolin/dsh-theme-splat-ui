@@ -12,6 +12,13 @@ const fullMode = !samplesOnly || process.argv.includes('--full')
 const outArg = process.argv.find((v) => v.startsWith('--out='))?.slice(6)
 const fromFrameArg = process.argv.find((v) => v.startsWith('--from-frame='))?.slice(13)
 const fromFrame = fromFrameArg ? Math.max(0, Number.parseInt(fromFrameArg, 10) || 0) : 0
+const rangesArg = process.argv.find((v) => v.startsWith('--ranges='))?.slice(9)
+const frameRanges = rangesArg
+  ? rangesArg.split(',').map((part) => {
+      const [a, b] = part.split('-').map((n) => Number.parseInt(n, 10))
+      return [a, Number.isNaN(b) ? a : b]
+    })
+  : null
 const renderDir = resolve(root, outArg ?? '.tmp/promo-s1-vertical/render')
 const promoOutDir = resolve(root, 'site/promo/s1-vertical')
 const samplesDir = join(promoOutDir, 'samples')
@@ -443,20 +450,23 @@ try {
     const totalFrames = Number(spec?.totalFrames ?? 900)
     const fps = Number(spec?.fps ?? 30)
     let diagnostics = []
-    if (fromFrame > 0) {
+    if (frameRanges || fromFrame > 0) {
       const existingDiag = JSON.parse(await readFile(join(renderDir, 'frame-diagnostics.json'), 'utf8'))
-      if (!Array.isArray(existingDiag) || existingDiag.length < fromFrame) {
-        throw Error(`Cannot resume from frame ${fromFrame}: existing frame-diagnostics.json has ${existingDiag?.length ?? 0} entries`)
+      if (!Array.isArray(existingDiag) || existingDiag.length < totalFrames) {
+        throw Error(`Cannot run incremental capture: existing frame-diagnostics.json has ${existingDiag?.length ?? 0} entries`)
       }
-      diagnostics = existingDiag.slice(0, fromFrame)
-      console.log(`Reusing cached frames 0..${fromFrame - 1}; re-rendering frames ${fromFrame}..${totalFrames - 1}`)
+      diagnostics = frameRanges ? existingDiag.slice() : existingDiag.slice(0, fromFrame)
+      console.log(
+        frameRanges ? `Re-rendering ranges ${rangesArg}` : `Reusing cached frames 0..${fromFrame - 1}; re-rendering frames ${fromFrame}..${totalFrames - 1}`,
+      )
     }
 
     for (let i = fromFrame; i < totalFrames; i++) {
+      if (frameRanges && !frameRanges.some(([a, b]) => i >= a && i <= b)) continue
       const t = i / fps
       const { png, diagnostics: diag } = await renderAt(t)
       await writeFile(join(renderDir, `frame_${String(i).padStart(4, '0')}.png`), png)
-      diagnostics.push(diag)
+      diagnostics[i] = diag
       if (i % 30 === 0 || i === totalFrames - 1) {
         console.log(`Captured ${i + 1}/${totalFrames} (${t.toFixed(2)}s)`)
       }

@@ -13,7 +13,7 @@
   "fps": 30,
   "duration": 30,
   "frames": 900,
-  "elapsedSeconds": 176.55,
+  "elapsedSeconds": 168.011,
   "determinism": [
     {
       "time": 18,
@@ -29,15 +29,15 @@
     },
     {
       "time": 27.5,
-      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
     },
     {
       "time": 28.5,
-      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
     },
     {
       "time": 29.9666667,
-      "sha256": "c5fb3691b6b4801be8d2561689e81d860ba33f71fa83b8491436296780ce08ce"
+      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
     }
   ],
   "fonts": [
@@ -59,10 +59,10 @@
   ],
   "consoleErrors": [],
   "sourceSha256": {
-    "stage-s1-vertical.html": "85a2945f70b086ad4f00f12b993da5e1aba684bfb3ac0d9b6fce9fa8be2f41a3",
+    "stage-s1-vertical.html": "2f97eaa6c179b06c01dfb683a95aef65fd2ffb112fcd056f8e9fb7030bf09a73",
     "s1-vertical.css": "1f52ea0ff3dd2d7970ea88daca415bff4083a2a51e4a0cb4f4d4372541525745",
-    "film-s1-vertical.js": "ffae94f3a8330d9351ad6ea7245f69ea299d66225f4d7100cf03415055246c3b",
-    "s1-copy.js": "901811a33cbf20129c1a99e2749573e6c4e02fab8c2d0046f49015852b10bf14",
+    "film-s1-vertical.js": "06ba6290c83a106814ee3449c659c76e269768f5b42ae0aec6c798e01202e627",
+    "s1-copy.js": "15e802b80da83bea81e2ba418341c147338164b676ec206ab3f1b7e97c3e6b8d",
     "s1-vertical-transitions.js": "43b85b8ac66b747e6d0d7b8c13d46fdff0dd8840314083a414b491761d028dc8",
     "s1-transitions.js": "0e1f73fe4e70575a6ee9ba94b6fadd6b988fcc7c4aca332e6ac9e70610c74c31"
   },

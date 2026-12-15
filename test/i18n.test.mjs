@@ -398,7 +398,7 @@ test('landing page switches html lang, headings, command dir, and copy feedback 
     assert.equal(promoVideo.getAttribute('src'), 'promo/splat-street-s1-landscape.mp4')
     assert.equal(promoVideo.getAttribute('poster'), 'promo/poster-s1-landscape.webp')
     assert.equal(promoBreakdown.getAttribute('href'), 'promo/s1-animatic.html')
-    assert.match(promoHeading.textContent, /尚兴广场/)
+    assert.match(promoHeading.textContent, /尚兴市/)
 
     select.value = 'en'
     select.dispatchEvent(new dom.window.Event('change', { bubbles: true }))

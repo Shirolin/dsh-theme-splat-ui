@@ -98,7 +98,7 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
     previewAriaLabel: (ink) => `画布浓度预览，当前 ${ink}%`,
     previewTagline: '把灵感，涂满全场。',
     previewBadge: '战场预览',
-    previewTaglineS1: '尚兴广场 · 橙蓝开战，涂满街头。',
+    previewTaglineS1: '尚兴市 · 橙蓝开战，涂满街头。',
     previewBadgeS1: '尚兴 01',
     editionAriaLabel: '主题样式',
     editionTitle: '主题样式',
@@ -106,7 +106,7 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
     editionOptionsAriaLabel: '主题样式选项',
     editionOptions: {
       splatoon2: { label: '斯普拉遁 2', hint: '潮色广场 · 绿/粉' },
-      splatoon1: { label: '斯普拉遁 1', hint: '尚兴广场 · 橙/蓝' },
+      splatoon1: { label: '斯普拉遁 1', hint: '尚兴市 · 橙/蓝' },
     },
     presetsAriaLabel: '外观预设',
     presets: {

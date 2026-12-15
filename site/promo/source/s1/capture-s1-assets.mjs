@@ -219,7 +219,7 @@ function buildSidebarMarkup() {
           <div class="GAkraW_treeBody GAkraW_wide">
             <div class="GAkraW_list" role="tree" aria-label="会话">
               <div class="GAkraW_groupSection" style="--dsh-workspace-indent:0px">
-                <span class="_root_bgejw_3"><div class="wnFoaW_projectRow" role="treeitem" aria-expanded="true"><span class="wnFoaW_slot wnFoaW_folder wnFoaW_folderActive"><svg width="16" height="16" data-icon="dsw-icon-folder-open-regular" aria-hidden="true"><use href="#dsw-icon-folder-open-regular"></use></svg></span><span class="wnFoaW_slot wnFoaW_chevron"><svg width="14" height="14" class="wnFoaW_arrow wnFoaW_arrowOpen" data-icon="dsw-icon-triangle-right-fill-regular" aria-hidden="true"><use href="#dsw-icon-triangle-right-fill-regular"></use></svg></span><span class="wnFoaW_projectText"><span class="wnFoaW_title">尚兴广场工作室</span></span></div></span>
+                <span class="_root_bgejw_3"><div class="wnFoaW_projectRow" role="treeitem" aria-expanded="true"><span class="wnFoaW_slot wnFoaW_folder wnFoaW_folderActive"><svg width="16" height="16" data-icon="dsw-icon-folder-open-regular" aria-hidden="true"><use href="#dsw-icon-folder-open-regular"></use></svg></span><span class="wnFoaW_slot wnFoaW_chevron"><svg width="14" height="14" class="wnFoaW_arrow wnFoaW_arrowOpen" data-icon="dsw-icon-triangle-right-fill-regular" aria-hidden="true"><use href="#dsw-icon-triangle-right-fill-regular"></use></svg></span><span class="wnFoaW_projectText"><span class="wnFoaW_title">尚兴市工作室</span></span></div></span>
                 <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow wnFoaW_selected" role="treeitem" aria-selected="true"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">新会话</span></div></span>
                 <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow" role="treeitem" aria-selected="false"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">橙蓝阵营主题调校</span><span class="wnFoaW_rowResting"><span class="wnFoaW_time wnFoaW_timestamp">3分钟</span></span></div></span>
                 <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow" role="treeitem" aria-selected="false"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">Splatfest 夜战</span><span class="wnFoaW_rowResting"><span class="wnFoaW_time wnFoaW_timestamp">24分钟</span></span></div></span>
@@ -349,7 +349,7 @@ function buildWorkspacePage({ side, mode, tokens, plazaDataUri }) {
                   <div class="s1-workspace-row">
                     <span class="s1-workspace-pill">
                       <svg width="14" height="14" data-icon="dsw-icon-folder-open-regular"><use href="#dsw-icon-folder-open-regular"></use></svg>
-                      尚兴广场工作室
+                      尚兴市工作室
                       <svg width="11" height="11" data-icon="dsw-icon-chevron-down-outline-regular"><use href="#dsw-icon-chevron-down-outline-regular"></use></svg>
                     </span>
                     <span class="s1-workspace-pill">
@@ -523,7 +523,7 @@ function buildAppearancePanelPage({ side, tokens }) {
             <div class="splat-ui-appearance__preview" role="img" aria-label="画布浓度预览，当前 50%">
               <div class="splat-ui-appearance__preview-sheet">
                 <strong>SPLAT-STREET</strong>
-                <span>尚兴广场 · 橙蓝开战，涂满街头。</span>
+                <span>尚兴市 · 橙蓝开战，涂满街头。</span>
               </div>
               <small class="splat-ui-appearance__preview-tag">尚兴 01</small>
             </div>
@@ -549,7 +549,7 @@ function buildAppearancePanelPage({ side, tokens }) {
                     </span>
                     斯普拉遁 1
                   </span>
-                  <small>尚兴广场 · 橙/蓝</small>
+                  <small>尚兴市 · 橙/蓝</small>
                 </button>
               </fieldset>
             </fieldset>
@@ -916,7 +916,7 @@ function buildModelSettingsBlueDarkPage({ tokens }) {
               </div>
               <div role="menu" aria-label="模型" class="_9r0rkG_groups">
                 <section role="group" data-menu-group="">
-                  <div data-menu-group-heading="">尚兴广场 · 可用模型</div>
+                  <div data-menu-group-heading="">尚兴市 · 可用模型</div>
                   <button role="menuitemradio" aria-checked="true" class="_9r0rkG_option _9r0rkG_modelOption">
                     <span class="_9r0rkG_modelName">DeepSeek-V4.1-Flash</span>
                     <span class="_9r0rkG_check">✓</span>

@@ -408,7 +408,7 @@ body {
   <div class="left">
     <div class="eyebrow">INKOPOLIS PLAZA · 2015 <span class="num">01</span></div>
     <div class="title-brand">SPLAT-STREET · 01</div>
-    <div class="title-main">尚兴广场</div>
+    <div class="title-main">尚兴市</div>
     <div><div class="sub">橙蓝双主场 · Splatfest 午夜祭典</div></div>
     <div class="pills">
       <div class="pill orange">橙方 #FF8414</div>

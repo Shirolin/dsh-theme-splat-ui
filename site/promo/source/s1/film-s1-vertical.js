@@ -1363,7 +1363,7 @@ function renderShot01(shot, t, shake) {
   const stripW = 310
   const stripGap = 23
   const posterSpecs = [
-    { code: '2015', title: '尚兴广场', desc: '暖纸丝网白昼', accent: S1_PALETTE.orange, fg: S1_PALETTE.ink },
+    { code: '2015', title: '尚兴市', desc: '暖纸丝网白昼', accent: S1_PALETTE.orange, fg: S1_PALETTE.ink },
     { code: '01', title: '海螺塔视觉', desc: '大鲶鱼主题灯牌', accent: S1_PALETTE.yellow, fg: S1_PALETTE.ink },
     { code: '2×', title: '双阵营涂墨', desc: '活力橙 × 钴蓝', accent: S1_PALETTE.cobalt, fg: S1_PALETTE.cream },
   ]

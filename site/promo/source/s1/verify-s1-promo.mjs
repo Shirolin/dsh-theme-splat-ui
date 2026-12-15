@@ -35,7 +35,7 @@ const CANONICAL_SHOT_META = [
   { time: 14.9, title: '祭典午夜点灯', image: 'shot-05.png' },
   { time: 18.0, title: '电光钴蓝夜战', image: 'shot-06.png' },
   { time: 20.6, title: '深靛 Diff 与窄屏', image: 'shot-07.png' },
-  { time: 28.0, title: '尚兴广场终局', image: 'shot-08.png' },
+  { time: 28.0, title: '尚兴市终局', image: 'shot-08.png' },
 ]
 
 const MIME_TYPES = {
