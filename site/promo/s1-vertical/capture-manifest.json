@@ -13,31 +13,31 @@
   "fps": 30,
   "duration": 30,
   "frames": 900,
-  "elapsedSeconds": 168.011,
+  "elapsedSeconds": 747.732,
   "determinism": [
     {
       "time": 18,
-      "sha256": "85c77ee774fe89e954fbacb54a2f06ffb22301cefb8adbacc202b2e32381ed59"
+      "sha256": "c2c25c1875125d34dc065a50e294e32ddf51aedb061e5b3a4dfb9633cd04502c"
     },
     {
       "time": 8.9,
-      "sha256": "1f3f10658297cfffdc7f1482fe4dde5feab51d871f8cf5e20fe8769f92d11061"
+      "sha256": "921c2853de694c1f63356812d54ed463d1ba210cf36d9ffec2aa5ad88e6f10a6"
     },
     {
       "time": 18,
-      "sha256": "85c77ee774fe89e954fbacb54a2f06ffb22301cefb8adbacc202b2e32381ed59"
+      "sha256": "c2c25c1875125d34dc065a50e294e32ddf51aedb061e5b3a4dfb9633cd04502c"
     },
     {
       "time": 27.5,
-      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
+      "sha256": "40c254ce244f83691a964ef9fd50e9bcd4b607bef95e4a6a4d86c9a7b528434f"
     },
     {
       "time": 28.5,
-      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
+      "sha256": "40c254ce244f83691a964ef9fd50e9bcd4b607bef95e4a6a4d86c9a7b528434f"
     },
     {
       "time": 29.9666667,
-      "sha256": "18f9ed6bc570ea539d4d0a2a7845fd796d21bc9ac5b2ca7aa55ba736e4f18617"
+      "sha256": "40c254ce244f83691a964ef9fd50e9bcd4b607bef95e4a6a4d86c9a7b528434f"
     }
   ],
   "fonts": [
@@ -61,8 +61,8 @@
   "sourceSha256": {
     "stage-s1-vertical.html": "2f97eaa6c179b06c01dfb683a95aef65fd2ffb112fcd056f8e9fb7030bf09a73",
     "s1-vertical.css": "1f52ea0ff3dd2d7970ea88daca415bff4083a2a51e4a0cb4f4d4372541525745",
-    "film-s1-vertical.js": "06ba6290c83a106814ee3449c659c76e269768f5b42ae0aec6c798e01202e627",
-    "s1-copy.js": "15e802b80da83bea81e2ba418341c147338164b676ec206ab3f1b7e97c3e6b8d",
+    "film-s1-vertical.js": "5a61fe3ecdc982f053f3a9e35118eb984ba2993c26eb936a3dfb4af9496e5f3b",
+    "s1-copy.js": "78301df9ecaacb90963c40e5a25653a3db99865e6149938717012357f5289c42",
     "s1-vertical-transitions.js": "43b85b8ac66b747e6d0d7b8c13d46fdff0dd8840314083a414b491761d028dc8",
     "s1-transitions.js": "0e1f73fe4e70575a6ee9ba94b6fadd6b988fcc7c4aca332e6ac9e70610c74c31"
   },

@@ -105,7 +105,7 @@ const MESSAGES: Record<SupportedLocale, ClientMessages> = {
     editionHint: '切换斯普拉遁世代主题，广场插画、配色与街头细节同步切换。',
     editionOptionsAriaLabel: '主题样式选项',
     editionOptions: {
-      splatoon2: { label: '斯普拉遁 2', hint: '潮色广场 · 绿/粉' },
+      splatoon2: { label: '斯普拉遁 2', hint: '尚兴广场 · 绿/粉' },
       splatoon1: { label: '斯普拉遁 1', hint: '尚兴市 · 橙/蓝' },
     },
     presetsAriaLabel: '外观预设',

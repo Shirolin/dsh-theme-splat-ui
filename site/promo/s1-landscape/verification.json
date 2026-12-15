@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "edition": "splatoon1",
-  "verifiedAt": "2026-12-15T09:10:13.383Z",
+  "verifiedAt": "2026-12-15T09:34:57.939Z",
   "video": {
     "width": 1280,
     "height": 720,
@@ -25,8 +25,8 @@
   "faststart": true,
   "fullDecode": true,
   "staticEndDecodeMad": {
-    "t27_50_to_28_50": 0.0192,
-    "t27_50_to_29_97": 0.0302
+    "t27_50_to_28_50": 0.0173,
+    "t27_50_to_29_97": 0.0343
   },
   "frameChecks": {
     "checked": 900,
@@ -42,27 +42,27 @@
   "determinism": [
     {
       "time": 18,
-      "sha256": "6f162c87826ed10d70f80d0c157967ca8af8d7476a4cafe8f9ec682f40dd24bf"
+      "sha256": "e02fe2097079fe0ce5706c11692be2298d7a306b65fe9e0798766fb00ae3fc24"
     },
     {
       "time": 8.9,
-      "sha256": "8836fc745fb66c84a3c1b9914bb60cf85a192c517eab2e7a6e6be2b8084de889"
+      "sha256": "9c72488039152541bf035af326c8617e1b33c266f4c5201ebb76e6e88fae11ba"
     },
     {
       "time": 18,
-      "sha256": "6f162c87826ed10d70f80d0c157967ca8af8d7476a4cafe8f9ec682f40dd24bf"
+      "sha256": "e02fe2097079fe0ce5706c11692be2298d7a306b65fe9e0798766fb00ae3fc24"
     },
     {
       "time": 27.5,
-      "sha256": "a22dd309c99abe3bf16b80bc029b871a6369aae2deeecd743417460f32798cab"
+      "sha256": "d44420bed0a2d0d677bfedd7ff0628b018d977a805f4205729c49376b6620a76"
     },
     {
       "time": 28.5,
-      "sha256": "a22dd309c99abe3bf16b80bc029b871a6369aae2deeecd743417460f32798cab"
+      "sha256": "d44420bed0a2d0d677bfedd7ff0628b018d977a805f4205729c49376b6620a76"
     },
     {
       "time": 29.9666667,
-      "sha256": "a22dd309c99abe3bf16b80bc029b871a6369aae2deeecd743417460f32798cab"
+      "sha256": "d44420bed0a2d0d677bfedd7ff0628b018d977a805f4205729c49376b6620a76"
     }
   ],
   "fonts": [
@@ -96,7 +96,7 @@
     },
     {
       "time": 4.4,
-      "title": "海螺塔主舞台",
+      "title": "尚兴塔主舞台",
       "image": "shot-02.png"
     },
     {
@@ -130,5 +130,5 @@
       "image": "shot-08.png"
     }
   ],
-  "videoSha256": "73e53579124794b4011bef95665493e76243333cc9cb39f64a71ce8d3b5ca26d"
+  "videoSha256": "944098cd4923fd19ef54919cb6af5d606fdd26d4769882dd7f4ade04bf460c63"
 }

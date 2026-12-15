@@ -29,7 +29,7 @@ const SAMPLE_CHECK_TIMES = [
 
 const CANONICAL_SHOT_META = [
   { time: 1.35, title: '尚兴开涂', image: 'shot-01.png' },
-  { time: 4.4, title: '海螺塔主舞台', image: 'shot-02.png' },
+  { time: 4.4, title: '尚兴塔主舞台', image: 'shot-02.png' },
   { time: 8.9, title: '橙蓝阵营互换', image: 'shot-03.png' },
   { time: 12.1, title: '漫画三格交互', image: 'shot-04.png' },
   { time: 14.9, title: '祭典午夜点灯', image: 'shot-05.png' },

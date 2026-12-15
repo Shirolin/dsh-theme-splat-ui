@@ -90,7 +90,7 @@
         hero: {
           eyebrowHtml: 'DEEPSEEK HARNESS 主题插件 · <span>官方绿 #1EDC00</span>',
           headingHtml: '<span class="hero__name">SPLAT-STREET</span>涂满工作台。',
-          lead: '支持斯普拉遁 2（潮色广场绿/粉）与斯普拉遁 1（尚兴市橙/蓝）双世代切换的 DeepSeek Harness 主题：昼夜双战场、阵营/墨色切换与连续画布墨度，原生功能零改动。',
+          lead: '支持斯普拉遁 2（尚兴广场绿/粉）与斯普拉遁 1（尚兴市橙/蓝）双世代切换的 DeepSeek Harness 主题：昼夜双战场、阵营/墨色切换与连续画布墨度，原生功能零改动。',
           installCta: '安装主题',
           promoCta: '看 30 秒宣传片',
           dayBadge: 'DAY TURF · 白昼涂地',
@@ -434,7 +434,7 @@
         shotsAria: '镜头跳转',
         shots: [
           { alt: '01 尚兴市，开涂！', label: '1.35s · 01 尚兴开涂' },
-          { alt: '02 暖纸街头，2015 满涂。', label: '4.40s · 02 海螺塔主舞台' },
+          { alt: '02 暖纸街头，2015 满涂。', label: '4.40s · 02 尚兴塔主舞台' },
           { alt: '03 橙方还是蓝方？主场你来选。', label: '8.90s · 03 橙蓝阵营互换' },
           { alt: '04 斜杠、输入、设置，一格不漏。', label: '12.10s · 04 漫画三格交互' },
           { alt: '05 祭典点灯！尚兴入夜！', label: '14.90s · 05 祭典午夜点灯' },
@@ -472,8 +472,8 @@
           },
           {
             badge: '23.80s · zapfish-flash',
-            title: '大鲶鱼高能电弧 + GAME! // 01',
-            desc: '14° 橙蓝墨浪对撞，大鲶鱼亮黄闪电贯通斜轴弹出终局街机印章。',
+            title: '大电池鲶鱼高能电弧 + GAME! // 01',
+            desc: '14° 橙蓝墨浪对撞，大电池鲶鱼亮黄闪电贯通斜轴弹出终局街机印章。',
           },
         ],
         contactHeading: '16 帧关键帧与转场联系表',

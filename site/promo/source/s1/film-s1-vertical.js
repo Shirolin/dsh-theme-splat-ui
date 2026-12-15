@@ -1364,7 +1364,7 @@ function renderShot01(shot, t, shake) {
   const stripGap = 23
   const posterSpecs = [
     { code: '2015', title: '尚兴市', desc: '暖纸丝网白昼', accent: S1_PALETTE.orange, fg: S1_PALETTE.ink },
-    { code: '01', title: '海螺塔视觉', desc: '大鲶鱼主题灯牌', accent: S1_PALETTE.yellow, fg: S1_PALETTE.ink },
+    { code: '01', title: '尚兴塔视觉', desc: '大电池鲶鱼主题灯牌', accent: S1_PALETTE.yellow, fg: S1_PALETTE.ink },
     { code: '2×', title: '双阵营涂墨', desc: '活力橙 × 钴蓝', accent: S1_PALETTE.cobalt, fg: S1_PALETTE.cream },
   ]
   posterSpecs.forEach((sp, i) => {
@@ -2000,7 +2000,7 @@ function renderShot03(shot, t, shake) {
     baseline: 'middle',
     maxWidth: rcW - 166,
   })
-  drawText('侧栏、海螺塔主视觉与输入框同步换色', rcX + 146, rcY + 184, {
+  drawText('侧栏、尚兴塔主视觉与输入框同步换色', rcX + 146, rcY + 184, {
     size: 22,
     weight: 700,
     color: isBlue ? S1_PALETTE.paper : '#43413B',
@@ -2408,7 +2408,7 @@ function renderShot05(shot, t, shake) {
     strokeWidth: 6,
     maxWidth: 520,
   })
-  drawText('#151722 深靛夜空 · 霓虹海螺塔 01 全开', W / 2 + shake.dx, nfY + 218, {
+  drawText('#151722 深靛夜空 · 霓虹尚兴塔 01 全开', W / 2 + shake.dx, nfY + 218, {
     size: 24,
     weight: 700,
     color: S1_PALETTE.cream,

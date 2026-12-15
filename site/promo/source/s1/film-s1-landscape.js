@@ -1743,7 +1743,7 @@ function renderShot03(shot, t, shake) {
     color: isBlue ? S1_PALETTE.cream : S1_PALETTE.ink,
     maxWidth: apW - 146,
   })
-  drawText('侧栏、海螺塔主视觉与输入框同步换色', apX + 126, cardY + 132, {
+  drawText('侧栏、尚兴塔主视觉与输入框同步换色', apX + 126, cardY + 132, {
     size: 19,
     weight: 700,
     color: isBlue ? S1_PALETTE.paper : '#43413B',
@@ -2781,7 +2781,7 @@ function renderShot08(shot, t, shake) {
   pushProtectedRect(icX - 4, icY - 4, icW + 18, icH + 18, 4)
 
   // 3. Center diagonal hero confrontation — EXACT 1.44:1 edge-to-edge frames (800x556 viewport + 32px header = 800x588!)
-  // Wide 192px center gap (864..1056) guarantees ZERO occlusion of right sidebar text (`大鲶鱼海螺塔 Hero`)!
+  // Wide 192px center gap (864..1056) guarantees ZERO occlusion of right sidebar text (`大电池鲶鱼尚兴塔 Hero`)!
   const slide = (1 - enterU) * 44
   drawComicFrame('s1-workspace-orange-light', 64 - slide + shake.dx, 254 + shake.dy + breath.by, 800, 588, {
     fit: 'cover',

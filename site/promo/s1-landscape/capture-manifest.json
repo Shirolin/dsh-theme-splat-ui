@@ -13,31 +13,31 @@
   "fps": 30,
   "duration": 30,
   "frames": 900,
-  "elapsedSeconds": 128.118,
+  "elapsedSeconds": 540.744,
   "determinism": [
     {
       "time": 18,
-      "sha256": "6f162c87826ed10d70f80d0c157967ca8af8d7476a4cafe8f9ec682f40dd24bf"
+      "sha256": "e02fe2097079fe0ce5706c11692be2298d7a306b65fe9e0798766fb00ae3fc24"
     },
     {
       "time": 8.9,
-      "sha256": "8836fc745fb66c84a3c1b9914bb60cf85a192c517eab2e7a6e6be2b8084de889"
+      "sha256": "9c72488039152541bf035af326c8617e1b33c266f4c5201ebb76e6e88fae11ba"
     },
     {
       "time": 18,
-      "sha256": "6f162c87826ed10d70f80d0c157967ca8af8d7476a4cafe8f9ec682f40dd24bf"
+      "sha256": "e02fe2097079fe0ce5706c11692be2298d7a306b65fe9e0798766fb00ae3fc24"
     },
     {
       "time": 27.5,
-      "sha256": "a22dd309c99abe3bf16b80bc029b871a6369aae2deeecd743417460f32798cab"
+      "sha256": "d44420bed0a2d0d677bfedd7ff0628b018d977a805f4205729c49376b6620a76"
     },
     {
       "time": 28.5,
-      "sha256": "a22dd309c99abe3bf16b80bc029b871a6369aae2deeecd743417460f32798cab"
+      "sha256": "d44420bed0a2d0d677bfedd7ff0628b018d977a805f4205729c49376b6620a76"
     },
     {
       "time": 29.9666667,
-      "sha256": "a22dd309c99abe3bf16b80bc029b871a6369aae2deeecd743417460f32798cab"
+      "sha256": "d44420bed0a2d0d677bfedd7ff0628b018d977a805f4205729c49376b6620a76"
     }
   ],
   "fonts": [
@@ -61,8 +61,8 @@
   "sourceSha256": {
     "stage-s1-landscape.html": "0259d7838b47b9f89378ad2ef60aea05b54b3ed922bbdb0ecdc0bbffffda3b49",
     "s1-landscape.css": "f5a219a89ce208012b14d57c1513eb418acd1763a854f4eb2f014ecf2efcf43e",
-    "film-s1-landscape.js": "c3b95828e810e70c4221799fd763d155e52f984dde7d02c6f4f6f11cb9b138b3",
-    "s1-copy.js": "15e802b80da83bea81e2ba418341c147338164b676ec206ab3f1b7e97c3e6b8d",
+    "film-s1-landscape.js": "c113bfb4f6f4627b5457b48a9ad4000bb03c62086ab8f895027b15f82920901c",
+    "s1-copy.js": "78301df9ecaacb90963c40e5a25653a3db99865e6149938717012357f5289c42",
     "s1-transitions.js": "0e1f73fe4e70575a6ee9ba94b6fadd6b988fcc7c4aca332e6ac9e70610c74c31"
   },
   "summary": {

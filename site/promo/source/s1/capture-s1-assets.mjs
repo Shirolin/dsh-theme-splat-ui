@@ -223,7 +223,7 @@ function buildSidebarMarkup() {
                 <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow wnFoaW_selected" role="treeitem" aria-selected="true"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">新会话</span></div></span>
                 <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow" role="treeitem" aria-selected="false"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">橙蓝阵营主题调校</span><span class="wnFoaW_rowResting"><span class="wnFoaW_time wnFoaW_timestamp">3分钟</span></span></div></span>
                 <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow" role="treeitem" aria-selected="false"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">Splatfest 夜战</span><span class="wnFoaW_rowResting"><span class="wnFoaW_time wnFoaW_timestamp">24分钟</span></span></div></span>
-                <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow" role="treeitem" aria-selected="false"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">大鲶鱼海螺塔 Hero</span><span class="wnFoaW_rowResting"><span class="wnFoaW_time wnFoaW_timestamp">1小时</span></span></div></span>
+                <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow" role="treeitem" aria-selected="false"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">大电池鲶鱼尚兴塔 Hero</span><span class="wnFoaW_rowResting"><span class="wnFoaW_time wnFoaW_timestamp">1小时</span></span></div></span>
                 <span class="_root_bgejw_3"><div class="wnFoaW_sessionRow" role="treeitem" aria-selected="false"><span class="wnFoaW_slot"></span><span class="wnFoaW_title">发布前兼容验收</span><span class="wnFoaW_rowResting"><span class="wnFoaW_time wnFoaW_timestamp">3小时</span></span></div></span>
               </div>
             </div>
@@ -539,7 +539,7 @@ function buildAppearancePanelPage({ side, tokens }) {
                     </span>
                     斯普拉遁 2
                   </span>
-                  <small>潮色广场 · 绿/粉</small>
+                  <small>尚兴广场 · 绿/粉</small>
                 </button>
                 <button type="button" class="splat-ui-appearance__preset splat-ui-appearance__edition-card" aria-pressed="true">
                   <span class="splat-ui-appearance__edition-head">

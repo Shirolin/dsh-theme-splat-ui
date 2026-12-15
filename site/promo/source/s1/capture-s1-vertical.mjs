@@ -47,7 +47,7 @@ const S1_VERTICAL_OPTIONAL_SOURCES = ['s1-vertical-transitions.js', 's1-transiti
 
 const SAMPLE_FRAMES = [
   { id: 'shot-01-clapper', file: 'shot-01-clapper.png', t: 1.35, kind: 'shot', label: 'Shot 01 · 尚兴开涂' },
-  { id: 'shot-02-plaza', file: 'shot-02-plaza.png', t: 4.4, kind: 'shot', label: 'Shot 02 · 海螺塔主舞台' },
+  { id: 'shot-02-plaza', file: 'shot-02-plaza.png', t: 4.4, kind: 'shot', label: 'Shot 02 · 尚兴塔主舞台' },
   { id: 'shot-03-split-a', file: 'shot-03-split-a.png', t: 7.2, kind: 'shot', label: 'Shot 03A · 橙蓝分屏' },
   { id: 'shot-03-split-swap', file: 'shot-03-split-swap.png', t: 8.42, kind: 'shot', label: 'Shot 03B · 钴蓝涂墨波' },
   { id: 'shot-04-manga', file: 'shot-04-manga.png', t: 12.1, kind: 'shot', label: 'Shot 04 · 漫画三格' },
@@ -57,11 +57,11 @@ const SAMPLE_FRAMES = [
   { id: 'shot-07-mobile', file: 'shot-07-mobile.png', t: 22.6, kind: 'shot', label: 'Shot 07B · 窄屏与设置' },
   { id: 'shot-08-finale', file: 'shot-08-finale.png', t: 28.0, kind: 'shot', label: 'Shot 08 · 尚兴终局' },
   { id: 'tx-01-clapper', file: 'tx-01-clapper.png', t: 0.28, kind: 'transition', label: 'TX 01 · 场记板打板' },
-  { id: 'tx-02-slosher', file: 'tx-02-slosher.png', t: 2.6, kind: 'transition', label: 'TX 02 · 水桶泼墨' },
+  { id: 'tx-02-slosher', file: 'tx-02-slosher.png', t: 2.6, kind: 'transition', label: 'TX 02 · 泼桶泼墨' },
   { id: 'tx-03-charger', file: 'tx-03-charger.png', t: 6.2, kind: 'transition', label: 'TX 03 · 狙击激光' },
   { id: 'tx-04-superjump', file: 'tx-04-superjump.png', t: 10.2, kind: 'transition', label: 'TX 04 · 超级跳着陆' },
   { id: 'tx-05-kraken', file: 'tx-05-kraken.png', t: 13.8, kind: 'transition', label: 'TX 05 · 大王乌贼旋涡' },
-  { id: 'tx-06-zapfish', file: 'tx-06-zapfish.png', t: 23.8, kind: 'transition', label: 'TX 06 · 大鲶鱼闪电' },
+  { id: 'tx-06-zapfish', file: 'tx-06-zapfish.png', t: 23.8, kind: 'transition', label: 'TX 06 · 大电池鲶鱼闪电' },
 ]
 
 const CANONICAL_SHOTS = [
